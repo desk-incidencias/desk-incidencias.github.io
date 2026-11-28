@@ -206,7 +206,8 @@
   <div class="modal-content">
     <div class="modal-head"><h2 id="incomplete-report-title">Reporte de pedidos incompletos</h2><button id="incomplete-report-close" class="icon-dismiss" type="button" aria-label="Cerrar reporte de pedidos incompletos">✕</button></div>
     <p id="incomplete-report-day"></p><div id="incomplete-report-table" class="table-scroll"></div>
-    <button id="incomplete-report-copy" class="btn btn-primary" type="button">Copiar tabla</button>
+    <p id="incomplete-report-selection" role="status"></p>
+    <button id="incomplete-report-copy" class="btn btn-primary" type="button">Copiar seleccionados</button>
   </div>
 </dialog>
 <section class="view" id="view-tiendas" aria-labelledby="stores-title" hidden>
@@ -1784,6 +1785,7 @@
 
   const incompleteHeaders=['Tienda','Número del pedido','Fecha del sistema','Fecha del pedido','Nombre del cliente','Detalle'];
   let incompleteReportRows=[];
+  let incompleteReportCopyPending=false;
   function normalizeIncompleteOrder(row){
     if(!row||row.kind!=='incomplete-order'||typeof row.id!=='string'||!row.id.startsWith('incomplete-')||!isIsoDate(row.date))return null;
     return {
@@ -1797,12 +1799,12 @@
   function incompleteCells(row){
     return [storeName(row.brand),row.order,dateForExcel(row.date),dateForExcel(row.orderDate),row.customerName,row.detail];
   }
-  function incompleteTable(rows,actions=false){
-    return '<table class="data-table"><thead><tr>'+incompleteHeaders.map(header=>'<th>'+escape(header)+'</th>').join('')+
+  function incompleteTable(rows,actions=false,selection=false){
+    return '<table class="data-table"><thead><tr>'+(selection?'<th><input id="incomplete-select-all" type="checkbox" aria-label="Seleccionar todos los pedidos" checked></th>':'')+incompleteHeaders.map(header=>'<th>'+escape(header)+'</th>').join('')+
       (actions?'<th>Acciones</th>':'')+'</tr></thead><tbody>'+
-      rows.map(row=>'<tr>'+incompleteCells(row).map(cell=>'<td>'+escape(cell)+'</td>').join('')+
+      rows.map((row,index)=>'<tr>'+(selection?'<td><input type="checkbox" data-incomplete-report-index="'+index+'" aria-label="Seleccionar pedido '+escape(row.order)+'" checked></td>':'')+incompleteCells(row).map(cell=>'<td>'+escape(cell)+'</td>').join('')+
         (actions?'<td><div class="table-actions"><button class="btn btn-outline btn-tiny" type="button" data-incomplete-edit="'+escape(row.id)+'">Modificar</button><button class="btn btn-ghost btn-tiny" type="button" data-incomplete-delete="'+escape(row.id)+'">Eliminar</button></div></td>':'')+'</tr>').join('')+
-      (rows.length?'':'<tr><td colspan="'+(actions?7:6)+'">No hay pedidos registrados.</td></tr>')+'</tbody></table>';
+      (rows.length?'':'<tr><td colspan="'+(6+Number(actions)+Number(selection))+'">No hay pedidos registrados.</td></tr>')+'</tbody></table>';
   }
   function renderIncompleteOrders(){
     const select=$('incomplete-store'),previous=select.value;
@@ -1884,18 +1886,35 @@
     const rows=sorted(incompleteOrders.filter(row=>row.date===incompleteReportDate));
     incompleteReportRows=rows.map(incompleteCells);
     $('incomplete-report-day').textContent='Reporte del '+displayDate(incompleteReportDate);
-    $('incomplete-report-table').innerHTML=incompleteTable(rows);
-    $('incomplete-report-copy').disabled=!rows.length;
+    $('incomplete-report-table').innerHTML=incompleteTable(rows,false,true);
+    updateIncompleteReportSelection();
     $('incomplete-report-dialog').showModal();
   }
+  function selectedIncompleteReportRows(){
+    return Array.from($('incomplete-report-table').querySelectorAll('[data-incomplete-report-index]:checked'),
+      checkbox=>incompleteReportRows[Number(checkbox.dataset.incompleteReportIndex)]).filter(Boolean);
+  }
+  function updateIncompleteReportSelection(){
+    const selected=selectedIncompleteReportRows().length,total=incompleteReportRows.length;
+    const all=$('incomplete-select-all');
+    if(all){
+      all.checked=total>0&&selected===total;
+      all.indeterminate=selected>0&&selected<total;
+      all.disabled=!total;
+    }
+    $('incomplete-report-selection').textContent=selected+' de '+total+' pedidos seleccionados';
+    $('incomplete-report-copy').disabled=!selected||incompleteReportCopyPending;
+  }
   async function copyIncompleteReport(){
-    if(!incompleteReportRows.length)return;
-    const rows=[incompleteHeaders,...incompleteReportRows].map(row=>row.map(spreadsheetCell));
+    if(incompleteReportCopyPending)return;
+    const selected=selectedIncompleteReportRows();
+    if(!selected.length){toast('Selecciona al menos un pedido para copiar.',true);return;}
+    const rows=[incompleteHeaders,...selected].map(row=>row.map(spreadsheetCell));
     const plain=rows.map(row=>row.join('\t')).join('\n');
     const table='<table><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>`<td style="mso-number-format:'\\@'">${escape(cell)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
-    $('incomplete-report-copy').disabled=true;
+    incompleteReportCopyPending=true;updateIncompleteReportSelection();
     try{await copy(plain,table);}
-    finally{$('incomplete-report-copy').disabled=!incompleteReportRows.length;}
+    finally{incompleteReportCopyPending=false;updateIncompleteReportSelection();}
   }
   function bindIncompleteOrders(){
     clearIncompleteForm();renderIncompleteOrders();
@@ -1908,6 +1927,12 @@
     $('incomplete-clear').addEventListener('click',clearIncompleteForm);
     $('incomplete-report').addEventListener('click',openIncompleteReport);
     $('incomplete-report-copy').addEventListener('click',copyIncompleteReport);
+    $('incomplete-report-table').addEventListener('change',event=>{
+      if(event.target.id==='incomplete-select-all'){
+        $('incomplete-report-table').querySelectorAll('[data-incomplete-report-index]').forEach(checkbox=>checkbox.checked=event.target.checked);
+      }
+      updateIncompleteReportSelection();
+    });
     $('incomplete-report-close').addEventListener('click',()=>$('incomplete-report-dialog').close());
     $('incomplete-records').addEventListener('click',event=>{
       const button=event.target.closest('button');
