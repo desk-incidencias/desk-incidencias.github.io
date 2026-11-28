@@ -192,7 +192,8 @@
       <label for="incomplete-date">Fecha del sistema</label><input id="incomplete-date" type="date" readonly>
       <label for="incomplete-order-date">Fecha del pedido</label><input id="incomplete-order-date" type="date">
       <label for="incomplete-name">Nombre del cliente</label><input id="incomplete-name" type="text" maxlength="160">
-      <label for="incomplete-detail">Detalle</label><textarea id="incomplete-detail" maxlength="5000"></textarea>
+      <label for="incomplete-detail">Detalle</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
+      <small>Haz doble clic para editar. Haz clic fuera del formulario para bloquear el texto.</small>
       <button id="incomplete-save" class="btn btn-primary" type="submit">Guardar registro</button>
     </form>
     <article class="card-panel library-panel"><h2>Pedidos registrados</h2>
@@ -1817,6 +1818,7 @@
     incompleteRevision++;
     incompleteEditingId=null;
     $('incomplete-form').reset();
+    $('incomplete-detail').readOnly=true;
     $('incomplete-date').value=today();
     $('incomplete-store').value='';
     $('incomplete-form-title').textContent='Nuevo registro';
@@ -1860,6 +1862,7 @@
       'incomplete-store':row.brand,'incomplete-number':row.order,'incomplete-date':row.date,
       'incomplete-order-date':row.orderDate,'incomplete-name':row.customerName,'incomplete-detail':row.detail
     }))$(field).value=value;
+    $('incomplete-detail').readOnly=true;
     $('incomplete-form-title').textContent='Modificar registro';$('incomplete-save').textContent='Guardar cambios';
     $('incomplete-form').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -1896,6 +1899,11 @@
   }
   function bindIncompleteOrders(){
     clearIncompleteForm();renderIncompleteOrders();
+    const detail=$('incomplete-detail');
+    detail.addEventListener('dblclick',()=>{detail.readOnly=false;detail.focus();});
+    document.addEventListener('click',event=>{
+      if(!event.target.closest('#incomplete-form'))detail.readOnly=true;
+    });
     $('incomplete-form').addEventListener('submit',saveIncompleteOrder);
     $('incomplete-clear').addEventListener('click',clearIncompleteForm);
     $('incomplete-report').addEventListener('click',openIncompleteReport);
