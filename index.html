@@ -636,7 +636,7 @@
     $('tx-custom-label').textContent='Porcentaje de reembolso en '+(country.currency==='EUR'?'€':country.currency);
     $('tx-custom-hint').textContent='Introduce un porcentaje entre 0 y 100.';
     $('tx-base').placeholder=country.currency==='COP'||country.currency==='CLP'?'Ej. 200.000':'Ej. 59,90';
-    $('tx-conversion').hidden=country.currency==='EUR';
+    $('tx-conversion').hidden=state.txType==='Reembolso'||country.currency==='EUR';
     $('tx-manual-toggle').hidden=country.currency==='EUR'||['custom','custom-percent'].includes(state.refundMode);
     if(['custom','custom-percent'].includes(state.refundMode))$('tx-manual-mode').checked=false;
     if(country.currency==='EUR')$('tx-manual-mode').checked=false;
