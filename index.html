@@ -182,18 +182,17 @@
   </div>
 </section>
 <section class="view" id="view-logistica" aria-labelledby="incomplete-title" hidden>
-  <div class="section-intro"><div><h1 id="incomplete-title">Pedidos <span class="accent-text">Incompletos</span></h1><p>Registra los pedidos y prepara el reporte del día.</p></div></div>
+  <div class="section-intro"><div><h1 id="incomplete-title">Pedidos <span class="accent-text">Incompletos</span></h1><p>Registra los pedidos y prepara el reporte del día.</p></div><button id="incomplete-clear" class="btn btn-outline" type="button">Limpiar datos</button></div>
   <div class="logistics-layout">
     <form id="incomplete-form" class="card-panel library-panel logistics-form" novalidate>
-      <h2 id="incomplete-form-title">Nuevo registro</h2>
-      <button id="incomplete-clear" class="btn btn-outline" type="button">Limpiar datos</button>
+      <h2 id="incomplete-form-title">Pedidos incompletos</h2>
+      <button id="incomplete-response-new" class="btn btn-primary" type="button">＋ Nuevo registro</button>
       <label for="incomplete-store">Tienda</label><select id="incomplete-store"></select>
       <label for="incomplete-number">Número del pedido</label><input id="incomplete-number" type="text" maxlength="200">
       <label for="incomplete-date">Fecha del sistema</label><input id="incomplete-date" type="date" readonly>
       <label for="incomplete-status">Estado</label><select id="incomplete-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
-      <button id="incomplete-response-new" class="btn btn-primary" type="button">＋ Nueva respuesta</button>
-      <label for="incomplete-response-search">Buscar respuestas</label><input id="incomplete-response-search" type="search" placeholder="Escribe para filtrar la lista…">
-      <label for="incomplete-response-select">Respuesta</label><select id="incomplete-response-select"></select>
+      <label for="incomplete-response-search">Buscar tipos de incidencia</label><input id="incomplete-response-search" type="search" placeholder="Escribe para filtrar la lista…">
+      <label for="incomplete-response-select">Tipo de incidencia</label><select id="incomplete-response-select"></select>
       <div class="library-actions"><button id="incomplete-response-edit" class="btn btn-outline" type="button" disabled>Modificar</button><button id="incomplete-response-delete" class="btn btn-ghost" type="button" disabled>Eliminar</button></div>
       <label for="incomplete-detail">Texto de la respuesta</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
       <small>Haz doble clic para editar. Haz clic fuera del formulario para bloquear el texto.</small>
@@ -1328,6 +1327,7 @@
   let libraryChanges={templates:{},products:{}};
   let libraryForm={kind:'templates',id:null};
   function libraryItems(kind){
+    if(kind==='incompleteTypes')return Object.entries(libraryChanges.incompleteTypes||{}).filter(([,item])=>item&&!item.deleted&&typeof item.title==='string'&&typeof item.text==='string').map(([id,item])=>({...item,id}));
     const originals=kind==='templates'
       ? seed.templates.map(item=>({...item,text:templateOverrides[item.id]??item.text}))
       : partProducts.map(item=>({...item,title:item.singular}));
@@ -1371,7 +1371,7 @@
   function openLibraryForm(kind,item,preferredStore,origin='management'){
     libraryForm={kind,id:item?.id??null,origin};
     const isProduct=kind==='products';
-    $('library-title').textContent=item?(isProduct?'Modificar repuesto':'Modificar respuesta'):(isProduct?'Nuevo repuesto':'Nueva respuesta');
+    $('library-title').textContent=kind==='incompleteTypes'?(item?'Modificar registro':'Nuevo registro'):(item?(isProduct?'Modificar repuesto':'Modificar respuesta'):(isProduct?'Nuevo repuesto':'Nueva respuesta'));
     $('library-name').value=item?.title??'';
     const brand=$('library-brand');
     const ids=activeStores().map(store=>store.id);
@@ -1394,13 +1394,13 @@
     const {kind,id,origin}=libraryForm;
     const title=$('library-name').value.trim();
     const body=$('library-text').value.trim();
-    if(!title||(kind==='templates'&&!body)||(kind==='products'&&!activeStores().some(store=>store.id===$('library-brand').value))){
+    if(!title||(kind!=='products'&&!body)||(kind==='products'&&!activeStores().some(store=>store.id===$('library-brand').value))){
       $('library-error').textContent='Completa los campos.';
       return;
     }
     const itemId=id||'entry-'+uid();
     const previous=id?libraryItems(kind).find(item=>item.id===id):null;
-    const change=kind==='templates'
+    const change=kind!=='products'
       ? {title,text:body,brand:$('library-brand').value,deleted:false}
       : {title,brand:$('library-brand').value,singular:title,plural:previous?.title===title?previous.plural:title,deleted:false};
     $('library-save').disabled=true;
@@ -1436,14 +1436,15 @@
   async function removeLibraryItem(kind,item=selectedLibraryItem(kind)){
     const api=cloudApi;
     if(!item||!api||!confirm(`¿Eliminar «${item.title}» de la lista?`))return;
-    const clearIncompleteResponse=kind==='templates'&&$('incomplete-response-select').value===item.id;
+    const clearIncompleteResponse=kind==='incompleteTypes'&&$('incomplete-response-select').value===item.id;
     try{
       await api.saveLibraryItem(kind,item.id,{deleted:true});
       if(api!==cloudApi)return;
       libraryChanges[kind]??={};
       libraryChanges[kind][item.id]={deleted:true};
       renderLibraries();renderStores();renderIncompleteProducts();
-      if(kind==='templates'){$('answer-draft').value='';if(clearIncompleteResponse)applyIncompleteResponse();}
+      if(kind==='incompleteTypes'){if(clearIncompleteResponse)applyIncompleteResponse();}
+      else if(kind==='templates')$('answer-draft').value='';
       else{
         state.partCart=state.partCart.filter(entry=>entry.id!==item.id);
         generateProductDraft();
@@ -1933,7 +1934,7 @@
   }
 
   function incompleteResponse(){
-    return libraryItems('templates').find(item=>item.id===$('incomplete-response-select').value);
+    return libraryItems('incompleteTypes').find(item=>item.id===$('incomplete-response-select').value);
   }
   function updateIncompleteResponseActions(){
     const missing=!incompleteResponse();
@@ -1946,8 +1947,8 @@
   function renderIncompleteResponses(){
     const select=$('incomplete-response-select'),previous=select.value;
     const query=norm($('incomplete-response-search').value).trim();
-    const items=libraryItems('templates').filter(item=>norm([item.title,item.text,item.category,item.brand?storeName(item.brand):''].join(' ')).includes(query));
-    select.replaceChildren(new Option(items.length?'Selecciona una respuesta':'Sin coincidencias',''));
+    const items=libraryItems('incompleteTypes').filter(item=>norm([item.title,item.text,item.category,item.brand?storeName(item.brand):''].join(' ')).includes(query));
+    select.replaceChildren(new Option(items.length?'Selecciona un tipo de incidencia':'Sin coincidencias',''));
     for(const item of items)select.add(new Option(item.brand?storeName(item.brand)+' · '+item.title:item.title,item.id));
     select.value=items.some(item=>item.id===previous)?previous:'';
     updateIncompleteResponseActions();
@@ -2069,7 +2070,7 @@
     renderIncompleteProducts();
     $('incomplete-date').value=today();
     $('incomplete-store').value='';
-    $('incomplete-form-title').textContent='Nuevo registro';
+    $('incomplete-form-title').textContent='Pedidos incompletos';
     $('incomplete-save').textContent='Guardar registro';
   }
   async function saveIncompleteOrder(event){
@@ -2177,9 +2178,9 @@
     clearIncompleteForm();renderIncompleteOrders();bindIncompleteCatalog();
     $('incomplete-response-search').addEventListener('input',renderIncompleteResponses);
     $('incomplete-response-select').addEventListener('change',applyIncompleteResponse);
-    $('incomplete-response-new').addEventListener('click',()=>openLibraryForm('templates',null,undefined,'logistica-responses'));
-    $('incomplete-response-edit').addEventListener('click',()=>{const item=incompleteResponse();if(item)openLibraryForm('templates',item,item.brand,'logistica-responses');});
-    $('incomplete-response-delete').addEventListener('click',()=>removeLibraryItem('templates',incompleteResponse()));
+    $('incomplete-response-new').addEventListener('click',()=>openLibraryForm('incompleteTypes',null,undefined,'logistica-responses'));
+    $('incomplete-response-edit').addEventListener('click',()=>{const item=incompleteResponse();if(item)openLibraryForm('incompleteTypes',item,item.brand,'logistica-responses');});
+    $('incomplete-response-delete').addEventListener('click',()=>removeLibraryItem('incompleteTypes',incompleteResponse()));
     const detail=$('incomplete-detail');
     detail.addEventListener('dblclick',()=>{detail.readOnly=false;detail.focus();});
     document.addEventListener('click',event=>{
