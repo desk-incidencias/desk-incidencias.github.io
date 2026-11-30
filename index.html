@@ -436,7 +436,9 @@
 <dialog id="slack-report-dialog" class="modal" aria-labelledby="slack-report-title">
   <div class="modal-content">
     <div class="modal-head"><h2 id="slack-report-title">Reporte Slack</h2><button id="slack-report-close" class="icon-dismiss" type="button" aria-label="Cerrar reporte">✕</button></div>
-    <p id="slack-report-date"></p><div id="slack-report-content" class="table-scroll"></div>
+    <p id="slack-report-date"></p>
+    <fieldset id="slack-report-fields" style="border:1px solid #dce7e5;border-radius:12px;padding:14px"><legend>Campos para la tabla de Excel</legend><div id="slack-report-columns" style="display:flex;flex-wrap:wrap;gap:12px 20px"></div></fieldset>
+    <div id="slack-report-content" class="table-scroll"></div>
     <p id="slack-report-selection" role="status"></p><button id="slack-report-copy" class="btn btn-primary" type="button">Copiar seleccionados</button>
   </div>
 </dialog>
@@ -1104,13 +1106,21 @@
       record.brand?storeName(record.brand):'',record.customerName||'',record.type,originalSlackAmount(record),amountLabel(record.amountCents)
     ]);
     $('slack-report-date').textContent='Movimientos del '+displayDate(date);
-    $('slack-report-content').innerHTML='<table class="data-table"><thead><tr><th><input id="slack-select-all" type="checkbox" aria-label="Seleccionar todos los movimientos" checked></th>'+
-      slackReportHeaders.map(header=>'<th>'+escape(header)+'</th>').join('')+'</tr></thead><tbody>'+
-      slackReportRows.map((row,index)=>'<tr><td><input type="checkbox" data-slack-report-index="'+index+'" aria-label="Seleccionar movimiento '+escape(row[1]||String(index+1))+'" checked></td>'+
-        row.map(cell=>'<td>'+escape(cell)+'</td>').join('')+'</tr>').join('')+
-      (slackReportRows.length?'':'<tr><td colspan="8">No hay movimientos registrados en este día.</td></tr>')+'</tbody></table>';
-    updateSlackReportSelection();
+    $('slack-report-columns').innerHTML=slackReportHeaders.map((header,index)=>'<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-slack-column="'+index+'" checked> '+escape(header)+'</label>').join('');
+    renderSlackReportTable();
     $('slack-report-dialog').showModal();
+  }
+  function selectedSlackReportColumns(){
+    return Array.from($('slack-report-columns').querySelectorAll('[data-slack-column]:checked'),box=>Number(box.dataset.slackColumn));
+  }
+  function renderSlackReportTable(selectedIndexes=null){
+    const columns=selectedSlackReportColumns();
+    $('slack-report-content').innerHTML='<table class="data-table"><thead><tr><th><input id="slack-select-all" type="checkbox" aria-label="Seleccionar todos los movimientos"></th>'+
+      columns.map(index=>'<th>'+escape(slackReportHeaders[index])+'</th>').join('')+'</tr></thead><tbody>'+
+      slackReportRows.map((row,index)=>'<tr><td><input type="checkbox" data-slack-report-index="'+index+'" aria-label="Seleccionar movimiento '+escape(row[1]||String(index+1))+'" '+(!selectedIndexes||selectedIndexes.has(index)?'checked':'')+'></td>'+
+        columns.map(column=>'<td>'+escape(row[column])+'</td>').join('')+'</tr>').join('')+
+      (slackReportRows.length?'':'<tr><td colspan="'+(columns.length+1)+'">No hay movimientos registrados en este día.</td></tr>')+'</tbody></table>';
+    updateSlackReportSelection();
   }
   function selectedSlackReportRows(){
     return Array.from($('slack-report-content').querySelectorAll('[data-slack-report-index]:checked'),
@@ -1119,15 +1129,18 @@
   function updateSlackReportSelection(){
     const selected=selectedSlackReportRows().length,total=slackReportRows.length,all=$('slack-select-all');
     if(all){all.checked=total>0&&selected===total;all.indeterminate=selected>0&&selected<total;all.disabled=!total;}
-    $('slack-report-selection').textContent=selected+' de '+total+' movimientos seleccionados';
-    $('slack-report-copy').disabled=!selected||slackReportCopyPending;
+    const columns=selectedSlackReportColumns().length;
+    $('slack-report-selection').textContent=selected+' de '+total+' movimientos seleccionados · '+columns+' campos seleccionados'+(!columns?'. Marca al menos un campo.':'');
+    $('slack-report-copy').disabled=!selected||!columns||slackReportCopyPending;
   }
   async function copySlackReport(){
     if(slackReportCopyPending)return;
     const rows=selectedSlackReportRows();
     if(!rows.length){toast('Selecciona al menos un movimiento para copiar.',true);return;}
+    const columns=selectedSlackReportColumns();
+    if(!columns.length){toast('Selecciona al menos un campo para copiar.',true);return;}
     slackReportCopyPending=true;updateSlackReportSelection();
-    try{await copyTabularData(slackReportHeaders,rows);}
+    try{await copyTabularData(columns.map(index=>slackReportHeaders[index]),rows.map(row=>columns.map(index=>row[index])));}
     finally{slackReportCopyPending=false;updateSlackReportSelection();}
   }
   function allDaysPane(){const dates=[...new Set(records.map(r=>r.date).filter(isIsoDate))].sort((a,b)=>b.localeCompare(a));const without=records.filter(r=>!r.date).length;
@@ -2206,6 +2219,10 @@
     bindSummary();
     $('slack-report-close').addEventListener('click',()=>$('slack-report-dialog').close());
     $('slack-report-copy').addEventListener('click',copySlackReport);
+    $('slack-report-columns').addEventListener('change',()=>{
+      const selected=new Set(Array.from($('slack-report-content').querySelectorAll('[data-slack-report-index]:checked'),box=>Number(box.dataset.slackReportIndex)));
+      renderSlackReportTable(selected);
+    });
     $('slack-report-content').addEventListener('change',event=>{
       if(event.target.id==='slack-select-all'){
         $('slack-report-content').querySelectorAll('[data-slack-report-index]').forEach(checkbox=>checkbox.checked=event.target.checked);
