@@ -135,10 +135,8 @@
   <div class="management-grid">
     <article class="card-panel library-panel">
       <h2>Biblioteca de respuestas</h2>
-      <button class="btn btn-primary" type="button" data-library-add="templates">＋ Nueva respuesta</button>
       <div class="field"><label for="library-search-templates">Buscar respuestas</label><input id="library-search-templates" type="search" placeholder="Escribe para filtrar la lista…"></div>
       <label for="library-templates">Respuesta</label><select id="library-templates"></select>
-      <div class="library-actions"><button class="btn btn-outline" data-library-edit="templates">Modificar</button><button class="btn btn-ghost" data-library-delete="templates">Eliminar</button></div>
       <label for="management-status">Estado</label><select id="management-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
       <label for="answer-draft">Texto de la respuesta</label><textarea id="answer-draft" readonly placeholder="Selecciona una respuesta"></textarea>
       <div class="library-actions"><button class="btn btn-ghost" type="button" data-draft-clear="answer-draft">Limpiar texto</button></div>
@@ -186,14 +184,12 @@
   <div class="logistics-layout">
     <form id="incomplete-form" class="card-panel library-panel logistics-form" novalidate>
       <h2 id="incomplete-form-title">Pedidos incompletos</h2>
-      <button id="incomplete-response-new" class="btn btn-primary" type="button">＋ Nuevo registro</button>
       <label for="incomplete-store">Tienda</label><select id="incomplete-store"></select>
       <label for="incomplete-number">Número del pedido</label><input id="incomplete-number" type="text" maxlength="200">
       <label for="incomplete-date">Fecha del sistema</label><input id="incomplete-date" type="date" readonly>
       <label for="incomplete-status">Estado</label><select id="incomplete-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
       <label for="incomplete-response-search">Buscar tipos de incidencia</label><input id="incomplete-response-search" type="search" placeholder="Escribe para filtrar la lista…">
       <label for="incomplete-response-select">Tipo de incidencia</label><select id="incomplete-response-select"></select>
-      <div class="library-actions"><button id="incomplete-response-edit" class="btn btn-outline" type="button" disabled>Modificar</button><button id="incomplete-response-delete" class="btn btn-ghost" type="button" disabled>Eliminar</button></div>
       <label for="incomplete-detail">Texto de la respuesta</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
       <small>Haz doble clic para editar. Haz clic fuera del formulario para bloquear el texto.</small>
     </form>
@@ -1936,13 +1932,8 @@
   function incompleteResponse(){
     return libraryItems('incompleteTypes').find(item=>item.id===$('incomplete-response-select').value);
   }
-  function updateIncompleteResponseActions(){
-    const missing=!incompleteResponse();
-    $('incomplete-response-edit').disabled=missing;$('incomplete-response-delete').disabled=missing;
-  }
   function applyIncompleteResponse(){
     $('incomplete-detail').value=incompleteResponse()?.text||'';$('incomplete-detail').readOnly=true;
-    updateIncompleteResponseActions();
   }
   function renderIncompleteResponses(){
     const select=$('incomplete-response-select'),previous=select.value;
@@ -1951,7 +1942,6 @@
     select.replaceChildren(new Option(items.length?'Selecciona un tipo de incidencia':'Sin coincidencias',''));
     for(const item of items)select.add(new Option(item.brand?storeName(item.brand)+' · '+item.title:item.title,item.id));
     select.value=items.some(item=>item.id===previous)?previous:'';
-    updateIncompleteResponseActions();
   }
   function incompleteProduct(){
     return libraryItems('products').find(item=>item.id===$('incomplete-product-select').value);
@@ -2040,12 +2030,16 @@
   function incompleteCells(row){
     return [storeName(row.brand),row.order,row.trackingNumber||'',dateForExcel(row.date),dateForExcel(row.orderDate),row.customerName,row.detail];
   }
-  function incompleteTable(rows,actions=false,selection=false){
-    return '<table class="data-table"><thead><tr>'+(selection?'<th><input id="incomplete-select-all" type="checkbox" aria-label="Seleccionar todos los pedidos" checked></th>':'')+incompleteHeaders.map(header=>'<th>'+escape(header)+'</th>').join('')+
+  const incompleteReportHeaders=incompleteHeaders.filter((_,index)=>index!==2);
+  function incompleteReportCells(row){return incompleteCells(row).filter((_,index)=>index!==2);}
+  function incompleteTable(rows,actions=false,selection=false,showTracking=true){
+    const headers=showTracking?incompleteHeaders:incompleteReportHeaders;
+    const cells=showTracking?incompleteCells:incompleteReportCells;
+    return '<table class="data-table"><thead><tr>'+(selection?'<th><input id="incomplete-select-all" type="checkbox" aria-label="Seleccionar todos los pedidos" checked></th>':'')+headers.map(header=>'<th>'+escape(header)+'</th>').join('')+
       (actions?'<th>Acciones</th>':'')+'</tr></thead><tbody>'+
-      rows.map((row,index)=>'<tr>'+(selection?'<td><input type="checkbox" data-incomplete-report-index="'+index+'" aria-label="Seleccionar pedido '+escape(row.order)+'" checked></td>':'')+incompleteCells(row).map(cell=>'<td>'+escape(cell)+'</td>').join('')+
+      rows.map((row,index)=>'<tr>'+(selection?'<td><input type="checkbox" data-incomplete-report-index="'+index+'" aria-label="Seleccionar pedido '+escape(row.order)+'" checked></td>':'')+cells(row).map(cell=>'<td>'+escape(cell)+'</td>').join('')+
         (actions?'<td><div class="table-actions"><button class="btn btn-outline btn-tiny" type="button" data-incomplete-edit="'+escape(row.id)+'">Modificar</button><button class="btn btn-ghost btn-tiny" type="button" data-incomplete-delete="'+escape(row.id)+'">Eliminar</button></div></td>':'')+'</tr>').join('')+
-      (rows.length?'':'<tr><td colspan="'+(incompleteHeaders.length+Number(actions)+Number(selection))+'">No hay pedidos registrados.</td></tr>')+'</tbody></table>';
+      (rows.length?'':'<tr><td colspan="'+(headers.length+Number(actions)+Number(selection))+'">No hay pedidos registrados.</td></tr>')+'</tbody></table>';
   }
   function renderIncompleteOrders(){
     const select=$('incomplete-store'),previous=select.value;
@@ -2112,7 +2106,7 @@
       'incomplete-store':row.brand,'incomplete-number':row.order,'incomplete-date':row.date,
       'incomplete-order-date':row.orderDate,'incomplete-name':row.customerName,'incomplete-detail':row.detail
     }))$(field).value=value;
-    $('incomplete-response-search').value='';renderIncompleteResponses();$('incomplete-response-select').value=row.responseSelection||'';updateIncompleteResponseActions();
+    $('incomplete-response-search').value='';renderIncompleteResponses();$('incomplete-response-select').value=row.responseSelection||'';
     $('incomplete-tracking').value=row.trackingNumber||'';$('incomplete-status').value=row.status||'';
     incompletePartCart=(row.productCart||[]).map(entry=>({...entry}));
     $('incomplete-product-search').value='';$('incomplete-product-store').value='';
@@ -2139,9 +2133,9 @@
   function openIncompleteReport(){
     incompleteReportDate=today();
     const rows=sorted(incompleteOrders.filter(row=>row.date===incompleteReportDate));
-    incompleteReportRows=rows.map(incompleteCells);
+    incompleteReportRows=rows.map(incompleteReportCells);
     $('incomplete-report-day').textContent='Reporte del '+displayDate(incompleteReportDate);
-    $('incomplete-report-table').innerHTML=incompleteTable(rows,false,true);
+    $('incomplete-report-table').innerHTML=incompleteTable(rows,false,true,false);
     updateIncompleteReportSelection();
     $('incomplete-report-dialog').showModal();
   }
@@ -2171,16 +2165,13 @@
     const selected=selectedIncompleteReportRows();
     if(!selected.length){toast('Selecciona al menos un pedido para copiar.',true);return;}
     incompleteReportCopyPending=true;updateIncompleteReportSelection();
-    try{await copyTabularData(incompleteHeaders,selected);}
+    try{await copyTabularData(incompleteReportHeaders,selected);}
     finally{incompleteReportCopyPending=false;updateIncompleteReportSelection();}
   }
   function bindIncompleteOrders(){
     clearIncompleteForm();renderIncompleteOrders();bindIncompleteCatalog();
     $('incomplete-response-search').addEventListener('input',renderIncompleteResponses);
     $('incomplete-response-select').addEventListener('change',applyIncompleteResponse);
-    $('incomplete-response-new').addEventListener('click',()=>openLibraryForm('incompleteTypes',null,undefined,'logistica-responses'));
-    $('incomplete-response-edit').addEventListener('click',()=>{const item=incompleteResponse();if(item)openLibraryForm('incompleteTypes',item,item.brand,'logistica-responses');});
-    $('incomplete-response-delete').addEventListener('click',()=>removeLibraryItem('incompleteTypes',incompleteResponse()));
     const detail=$('incomplete-detail');
     detail.addEventListener('dblclick',()=>{detail.readOnly=false;detail.focus();});
     document.addEventListener('click',event=>{
