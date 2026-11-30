@@ -98,7 +98,7 @@
 .summary-pie-svg{width:100%;max-width:360px;display:block;margin:auto}.summary-pie-label{fill:#263956;font-size:12px;font-weight:800}.summary-ring-layout{grid-template-columns:minmax(230px,360px) minmax(0,1fr);gap:clamp(10px,4vw,42px);margin-top:12px}.summary-dashboard .cancellations{background:#5574f6}.summary-dashboard .refunds{background:#14cbb8}
 #summary-bars{background:linear-gradient(150deg,#172657,#202e72);color:#fff;border-color:#21316f}#summary-bars .summary-eyebrow{color:#a7b7ef}#summary-bars .summary-period-badge{background:#ffffff16;color:#e8eeff}#summary-bars .summary-description,#summary-bars .summary-key,#summary-bars .summary-empty{color:#d9e2ff}.summary-columns-scroll{overflow-x:auto;margin-top:14px;scrollbar-color:#6476b2 #192655}.summary-columns-svg{display:block;width:100%;height:auto;max-height:370px;overflow:visible}.summary-columns-svg text{fill:#d9e2ff;font-size:11px;font-weight:600}.summary-columns-svg .summary-column-value{fill:#fff;font-size:10px;font-weight:800}.summary-gridline{stroke:#dce4ff;stroke-opacity:.28}.summary-figures{margin-top:10px;color:#e1e8ff;font-size:12px}.summary-figures summary{cursor:pointer;width:max-content;padding:5px 0}.summary-figures table{width:100%;border-collapse:collapse;margin-top:8px}.summary-figures th,.summary-figures td{padding:8px;text-align:left;border-bottom:1px solid #ffffff25}.summary-figures td{font-variant-numeric:tabular-nums}@media(max-width:680px){.summary-ring-layout{grid-template-columns:1fr}.summary-pie-svg{max-width:290px}}
 </style><style>.library-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.65fr);gap:10px;align-items:end}@media(max-width:420px){.library-filters{grid-template-columns:1fr}}</style><style>.country-actions{margin-top:7px}.country-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.country-label label{color:#536c6b;font-size:11.5px;font-weight:780}</style><style>#slack-report-dialog{max-width:1100px;width:calc(100% - 24px)}.stores-products-table{min-width:480px}.stores-products-table td{white-space:normal}.stores-products-table .library-actions{flex-wrap:nowrap}</style>
-<style>.management-nav{position:relative}.incident-submenu{display:grid;gap:4px;padding:6px 0 6px 12px}.incident-submenu .nav-btn{font-size:11px;padding:10px}.management-middle{display:grid;gap:18px;min-width:0}.logistics-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;align-items:start}.logistics-form{display:grid;gap:12px}.logistics-form input,.logistics-form textarea,.logistics-form select{width:100%;padding:10px}.logistics-form textarea{min-height:140px}#incomplete-report-dialog{max-width:1100px;width:calc(100% - 24px)}#incomplete-report-dialog .modal-content{display:grid;gap:14px}.custom-refund-entry{padding:12px;background:#f1f9f5;border:1px solid #d4e7de;border-radius:10px;margin-top:12px}.custom-refund-entry input{padding:10px;width:100%}@media(max-width:1000px){.logistics-layout{grid-template-columns:1fr}}@media(max-width:730px){.incident-submenu{position:absolute;bottom:100%;left:0;min-width:230px;background:#10363b;border-radius:12px;padding:8px;z-index:20}}</style></head>
+<style>.management-nav{position:relative}.incident-submenu{display:grid;gap:4px;padding:6px 0 6px 12px}.incident-submenu .nav-btn{font-size:11px;padding:10px}.management-middle{display:grid;gap:18px;min-width:0}.logistics-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;align-items:start}.logistics-form{display:grid;gap:12px}.logistics-form input,.logistics-form textarea,.logistics-form select{width:100%;padding:10px}.logistics-form textarea{min-height:140px}#incomplete-report-dialog{max-width:1100px;width:calc(100% - 24px)}#incomplete-report-dialog .modal-content{display:grid;gap:14px}.custom-refund-entry{padding:12px;background:#f1f9f5;border:1px solid #d4e7de;border-radius:10px;margin-top:12px}.custom-refund-entry input{padding:10px;width:100%}@media(max-width:1000px){.logistics-layout{grid-template-columns:1fr}}@media(max-width:730px){.incident-submenu{position:absolute;bottom:100%;left:0;min-width:230px;background:#10363b;border-radius:12px;padding:8px;z-index:20}}</style><style>.logistics-layout{grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) minmax(0,1fr)}.logistics-records-panel{grid-column:1/-1}#incomplete-product-quantity{max-width:85px}@media(max-width:1150px){.logistics-layout{grid-template-columns:1fr}.logistics-records-panel{grid-column:auto}}</style></head>
 <body>
 <div class="app-shell" hidden inert>
   <aside class="sidebar">
@@ -189,14 +189,40 @@
       <button id="incomplete-clear" class="btn btn-outline" type="button">Limpiar datos</button>
       <label for="incomplete-store">Tienda</label><select id="incomplete-store"></select>
       <label for="incomplete-number">Número del pedido</label><input id="incomplete-number" type="text" maxlength="200">
+      <label for="incomplete-tracking">Número de seguimiento</label><input id="incomplete-tracking" type="text" maxlength="200">
       <label for="incomplete-date">Fecha del sistema</label><input id="incomplete-date" type="date" readonly>
       <label for="incomplete-order-date">Fecha del pedido</label><input id="incomplete-order-date" type="date">
       <label for="incomplete-name">Nombre del cliente</label><input id="incomplete-name" type="text" maxlength="160">
+      <label for="incomplete-status">Estado</label><select id="incomplete-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
       <label for="incomplete-detail">Detalle</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
       <small>Haz doble clic para editar. Haz clic fuera del formulario para bloquear el texto.</small>
       <button id="incomplete-save" class="btn btn-primary" type="submit">Guardar registro</button>
     </form>
-    <article class="card-panel library-panel"><h2>Pedidos registrados</h2>
+    <aside class="card-panel management-copy-panel">
+      <h2>Copiar a tu hoja</h2><p>Marca los datos que quieres pegar, en este orden.</p>
+      <label><input type="checkbox" data-incomplete-copy="name" checked> Nombre del cliente</label>
+      <label><input type="checkbox" data-incomplete-copy="orderDate" checked> Fecha del pedido</label>
+      <label><input type="checkbox" data-incomplete-copy="tracking" checked> Número de seguimiento</label>
+      <label><input type="checkbox" data-incomplete-copy="detail" checked> Texto de la respuesta</label>
+      <label><input type="checkbox" data-incomplete-copy="status" checked> Estado</label>
+      <label><input type="checkbox" data-incomplete-copy="products" checked> Texto de productos</label>
+      <button id="incomplete-copy-form" class="btn btn-primary" type="button">Copiar texto</button>
+      <small>Cada dato marcado se pega en una columna. Los datos permanecen en el formulario después de copiar.</small>
+    </aside>
+    <article id="incomplete-catalog" class="card-panel library-panel">
+      <h2>Catálogo de repuestos</h2><button id="incomplete-product-new" class="btn btn-primary" type="button">＋ Nuevo repuesto</button>
+      <div class="library-filters">
+        <div class="field"><label for="incomplete-product-store">Tienda</label><select id="incomplete-product-store"></select></div>
+        <div class="field"><label for="incomplete-product-search">Buscar repuestos</label><input id="incomplete-product-search" type="search" placeholder="Escribe para filtrar la lista…"></div>
+      </div>
+      <label for="incomplete-product-select">Repuesto</label><select id="incomplete-product-select"></select>
+      <div class="library-actions"><button id="incomplete-product-edit" class="btn btn-outline" type="button">Modificar</button><button id="incomplete-product-delete" class="btn btn-ghost" type="button">Eliminar</button></div>
+      <div class="library-actions"><label for="incomplete-product-quantity">Cantidad</label><input id="incomplete-product-quantity" type="number" min="1" max="9999" value="1"><button id="incomplete-product-add" class="btn btn-outline" type="button">Añadir</button></div>
+      <label for="incomplete-product-draft">Texto de productos</label><textarea id="incomplete-product-draft" maxlength="12000" readonly></textarea>
+      <button id="incomplete-product-clear" class="btn btn-ghost" type="button">Limpiar texto</button>
+      <small>Haz doble clic para editar. Haz clic fuera del cuadro para bloquear el texto.</small>
+    </article>
+    <article class="card-panel library-panel logistics-records-panel"><h2>Pedidos registrados</h2>
       <button id="incomplete-report" class="btn btn-primary" type="button">Reporte diario</button>
       <div id="incomplete-records" class="table-scroll"></div>
     </article>
@@ -812,6 +838,7 @@
   const state={page:'movimientos',moneyTab:'dia',cashDate:today(),copyMode:'excel',kind:'plantillas',selected:{plantillas:seed.templates[0]?.id,repuestos:seed.parts[0]?.id},tplNotePrefix:'',
     tplSearch:'',tplFilter:'',partsSearch:'',partsFilter:'',historySearch:'',historyBrand:'',historyType:'',historyDate:'',historyLimit:100,txType:'Cancelación',percent:100,refundMode:'percent',solutionManual:false,editingId:null,partCart:[]};
   let incompleteOrders=[];
+  let incompletePartCart=[];
   let incompleteEditingId=null;
   let incompleteRevision=0;
   let incompletePending=false;
@@ -837,7 +864,7 @@
   const qtyValid = n => Number.isInteger(n)&&n>=1&&n<=9999;
   const partName = (product,qty) => qty===1?product.singular:product.plural;
   function partDateSuffix(date){const d=isIsoDate(date)?date:today();const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return `${d.slice(8,10)}/${months[Number(d.slice(5,7))-1]}`;}
-  function partSentence(){const parts=state.partCart.map(e=>{const product=libraryItems('products').find(p=>p.id===e.id);return product?`${e.qty} ${partName(product,e.qty)}`:null;}).filter(Boolean);return parts.length?`Revisar y despachar ${parts.join(' + ')} -- ${partDateSuffix(today())} --`:'';}
+  function partSentence(cart=state.partCart){const parts=cart.map(e=>{const product=libraryItems('products').find(p=>p.id===e.id);return product?`${e.qty} ${partName(product,e.qty)}`:null;}).filter(Boolean);return parts.length?`Revisar y despachar ${parts.join(' + ')} -- ${partDateSuffix(today())} --`:'';}
   function renderPartCart(){const target=$('parts-selected-list');if(!target)return;
     target.innerHTML=state.partCart.length ? state.partCart.map(item=>{const p=libraryItems('products').find(p=>p.id===item.id);if(!p)return '';return `<div class="parts-selected-row"><span>${escape(partName(p,item.qty))}</span><input type="number" data-cart-qty="${escape(item.id)}" value="${item.qty}" min="1" max="9999" step="1" aria-label="Cantidad de ${escape(p.singular)}"><button type="button" data-cart-remove="${escape(item.id)}" title="Quitar repuesto" aria-label="Quitar ${escape(p.singular)}">✕</button></div>`;}).join('') : '<p class="empty-parts">Añade uno o varios productos de la lista para generar el texto.</p>';
   }
@@ -1040,11 +1067,11 @@
   function combinedMetricCard(brand,t){const total=combinedTotals(t);return `<article class="metric-card metric-combined ${brand==='BioPets'?'biopets':''}"><div class="metric-brand"><span class="brand-dot"></span> ${escape(storeName(brand))}</div><div class="metric-label">Cancelaciones // Reembolsos</div><div class="metric-value">${amountLabel(total.cents)}</div><div class="metric-footer"><span class="metric-count">${total.count} ${total.count===1?'registro':'registros'}</span></div></article>`;}
   function metricCard(brand,type,t){const biopets=brand==='BioPets';return `<article class="metric-card ${biopets?'biopets':''}"><div class="metric-brand"><span class="brand-dot"></span> ${escape(storeName(brand))}</div><div class="metric-label">${type==='Cancelación'?'Cancelaciones':'Reembolsos'}</div><div class="metric-value">${amountLabel(t.cents)}</div><div class="metric-footer"><span class="metric-count">${t.count} ${t.count===1?'registro':'registros'}</span></div></article>`;}
   function moneyTabChange(tab){state.moneyTab=tab;document.querySelectorAll('[data-money-tab]').forEach(b=>{const on=b.dataset.moneyTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});renderMoney();}
-  function recordTable(rows,emptyMsg='Todavía no hay registros en esta fecha.'){
+  function recordTable(rows,emptyMsg='Todavía no hay registros en esta fecha.',showActions=true){
     if(!rows.length)return `<div class="empty-state"><div class="empty-illustration">✎</div><strong>Sin movimientos</strong><p>${escape(emptyMsg)}</p></div>`;
-    return `<div class="table-scroll"><table class="data-table"><thead><tr><th>Fecha</th><th>Fecha del pedido</th><th>N.º de seguimiento</th><th>Tienda</th><th>Nombre</th><th>Tipo</th><th>Importe final</th><th>Estado</th><th>Solución</th><th>Acciones</th></tr></thead><tbody>${sorted(rows).map(r=>{
+    return `<div class="table-scroll"><table class="data-table"><thead><tr><th>Fecha</th><th>Fecha del pedido</th><th>N.º de seguimiento</th><th>Tienda</th><th>Nombre</th><th>Tipo</th><th>Importe final</th><th>Estado</th><th>Solución</th>${showActions?'<th>Acciones</th>':''}</tr></thead><tbody>${sorted(rows).map(r=>{
       const review=r.rawAmount && r.amountCents==null;const status=review?'<span class="status-pill review">Revisar importe</span>':r.status!=='Resuelto'?'<span class="status-pill pending">'+escape(r.status)+'</span>':'<span class="status-pill">✓ Resuelto</span>';
-      return `<tr><td><strong>${escape(displayDate(r.date))}</strong><div class="muted-value">${escape(r.order||'Sin n.º de pedido')}</div></td><td>${r.orderDate?escape(displayDate(r.orderDate)):'<span class="muted-value">—</span>'}</td><td>${r.trackingNumber?escape(r.trackingNumber):'<span class="muted-value">—</span>'}</td><td>${r.brand?`<span class="brand-chip ${r.brand==='BioPets'?'biopets':''}">${escape(storeName(r.brand))}</span>`:'<span class="muted-value">—</span>'}</td><td title="${escape(r.customerName)}">${r.customerName?escape(r.customerName):'<span class="muted-value">—</span>'}</td><td><span class="type-chip ${r.type==='Reembolso'?'refund':'cancel'}">${escape(r.type)}</span>${r.type==='Reembolso'?`<div class="muted-value">${r.refundMode==='fee20'?'Descuento 20 €':formatRefundPercent(r.percent)+'%'+(r.fee?' − 20 €':'')}</div>`:''}</td><td><strong class="amount-strong">${amountLabel(r.amountCents)}</strong>${review?`<div class="muted-value">Original: ${escape(r.rawAmount)}</div>`:''}</td><td>${status}</td><td title="${escape(r.solution||suggestedSolution(r.type,r.percent,r.refundMode,r.baseCents))}" class="solution-cell">${escape(r.solution||suggestedSolution(r.type,r.percent,r.refundMode,r.baseCents))||'<span class="muted-value">—</span>'}</td><td><div class="table-actions"><button class="table-icon" type="button" data-copy-record="${escape(r.id)}" title="Copiar solo los campos marcados en el formulario">▢ Copiar datos</button><button class="table-icon" type="button" data-edit-record="${escape(r.id)}">Editar</button><button class="table-icon danger" type="button" data-delete-record="${escape(r.id)}" title="Eliminar">✕</button></div></td></tr>`;
+      return `<tr><td><strong>${escape(displayDate(r.date))}</strong><div class="muted-value">${escape(r.order||'Sin n.º de pedido')}</div></td><td>${r.orderDate?escape(displayDate(r.orderDate)):'<span class="muted-value">—</span>'}</td><td>${r.trackingNumber?escape(r.trackingNumber):'<span class="muted-value">—</span>'}</td><td>${r.brand?`<span class="brand-chip ${r.brand==='BioPets'?'biopets':''}">${escape(storeName(r.brand))}</span>`:'<span class="muted-value">—</span>'}</td><td title="${escape(r.customerName)}">${r.customerName?escape(r.customerName):'<span class="muted-value">—</span>'}</td><td><span class="type-chip ${r.type==='Reembolso'?'refund':'cancel'}">${escape(r.type)}</span>${r.type==='Reembolso'?`<div class="muted-value">${r.refundMode==='fee20'?'Descuento 20 €':formatRefundPercent(r.percent)+'%'+(r.fee?' − 20 €':'')}</div>`:''}</td><td><strong class="amount-strong">${amountLabel(r.amountCents)}</strong>${review?`<div class="muted-value">Original: ${escape(r.rawAmount)}</div>`:''}</td><td>${status}</td><td title="${escape(r.solution||suggestedSolution(r.type,r.percent,r.refundMode,r.baseCents))}" class="solution-cell">${escape(r.solution||suggestedSolution(r.type,r.percent,r.refundMode,r.baseCents))||'<span class="muted-value">—</span>'}</td>${showActions?`<td><div class="table-actions"><button class="table-icon" type="button" data-copy-record="${escape(r.id)}" title="Copiar solo los campos marcados en el formulario">▢ Copiar datos</button><button class="table-icon" type="button" data-edit-record="${escape(r.id)}">Editar</button><button class="table-icon danger" type="button" data-delete-record="${escape(r.id)}" title="Eliminar">✕</button></div></td>`:''}</tr>`;
     }).join('')}</tbody></table></div>`;
   }
   function dailyPane(){const totals=dailyTotals(state.cashDate);const todayRecords=activeRecords(state.cashDate);const review=records.filter(r=>r.rawAmount && r.amountCents==null).length;
@@ -1102,8 +1129,8 @@
       ${without?`<p class="hint-below">${without} movimiento${without!==1?'s':''} sin fecha no aparece${without!==1?'n':''} en los cierres diarios; puedes editarlo${without!==1?'s':''} desde el historial.</p>`:''}`;
   }
   function historyFiltered(){const q=norm(state.historySearch);return sorted(records).filter(r=>(!state.historyBrand||(state.historyBrand==='sin'?!r.brand:r.brand===state.historyBrand))&&(!state.historyType||r.type===state.historyType)&&(!state.historyDate||r.date===state.historyDate)&&norm([r.date,storeName(r.brand),r.type,r.order,r.customerName,r.trackingNumber,r.notes,r.finalText,r.solution,r.rawAmount].join(' ')).includes(q));}
-  function historyPane(){return `<div class="history-top"><div><h2>Historial de movimientos</h2><small>Busca, filtra, corrige o elimina registros.</small></div></div><div class="history-toolbar"><input id="history-search" type="search" placeholder="Buscar nombre, seguimiento o texto..." aria-label="Buscar en historial" value="${escape(state.historySearch)}"><select id="history-brand" aria-label="Filtrar tienda"><option value="">Todas las tiendas</option>${storeOptions(reportStoreIds(),state.historyBrand)}<option value="sin" ${state.historyBrand==='sin'?'selected':''}>Sin tienda</option></select><select id="history-type" aria-label="Filtrar operación"><option value="">Ambos tipos</option><option value="Cancelación" ${state.historyType==='Cancelación'?'selected':''}>Cancelaciones</option><option value="Reembolso" ${state.historyType==='Reembolso'?'selected':''}>Reembolsos</option></select><input id="history-date" type="date" value="${escape(state.historyDate)}" aria-label="Filtrar fecha"></div><div id="history-table-content"></div>`;}
-  function updateHistoryTable(){const box=$('history-table-content');if(!box)return;const list=historyFiltered();const rows=list.slice(0,state.historyLimit);box.innerHTML=`<div class="pane-block" style="margin-top:0"><div class="pane-heading"><div><h2>${list.length} movimientos encontrados</h2><p>Los cierres suman únicamente los importes resueltos.</p></div></div>${recordTable(rows,'No hay movimientos que coincidan con estos filtros.')}</div>${list.length>rows.length?'<div style="text-align:center;margin:18px"><button class="btn btn-outline" type="button" id="load-more-history">Mostrar más</button></div>':''}`;}
+  function historyPane(){return `<div class="history-top"><div><h2>Historial de movimientos</h2><small>Consulta y filtra los movimientos registrados.</small></div></div><div class="history-toolbar"><input id="history-search" type="search" placeholder="Buscar nombre, seguimiento o texto..." aria-label="Buscar en historial" value="${escape(state.historySearch)}"><select id="history-brand" aria-label="Filtrar tienda"><option value="">Todas las tiendas</option>${storeOptions(reportStoreIds(),state.historyBrand)}<option value="sin" ${state.historyBrand==='sin'?'selected':''}>Sin tienda</option></select><select id="history-type" aria-label="Filtrar operación"><option value="">Ambos tipos</option><option value="Cancelación" ${state.historyType==='Cancelación'?'selected':''}>Cancelaciones</option><option value="Reembolso" ${state.historyType==='Reembolso'?'selected':''}>Reembolsos</option></select><input id="history-date" type="date" value="${escape(state.historyDate)}" aria-label="Filtrar fecha"></div><div id="history-table-content"></div>`;}
+  function updateHistoryTable(){const box=$('history-table-content');if(!box)return;const list=historyFiltered();const rows=list.slice(0,state.historyLimit);box.innerHTML=`<div class="pane-block" style="margin-top:0"><div class="pane-heading"><div><h2>${list.length} movimientos encontrados</h2><p>Los cierres suman únicamente los importes resueltos.</p></div></div>${recordTable(rows,'No hay movimientos que coincidan con estos filtros.',false)}</div>${list.length>rows.length?'<div style="text-align:center;margin:18px"><button class="btn btn-outline" type="button" id="load-more-history">Mostrar más</button></div>':''}`;}
   function renderMoney(){$('cash-date').value=state.cashDate;const content=$('money-dynamic');content.innerHTML=state.moneyTab==='dia'?dailyPane():state.moneyTab==='dias'?allDaysPane():historyPane();if(state.moneyTab==='historial')updateHistoryTable();}
   function chooseTxType(type){
     state.txType=type;
@@ -1329,8 +1356,8 @@
     const id=$('library-'+kind).value;
     return libraryItems(kind).find(item=>item.id===id);
   }
-  function openLibraryForm(kind,item,preferredStore){
-    libraryForm={kind,id:item?.id??null};
+  function openLibraryForm(kind,item,preferredStore,origin='management'){
+    libraryForm={kind,id:item?.id??null,origin};
     const isProduct=kind==='products';
     $('library-title').textContent=item?(isProduct?'Modificar repuesto':'Modificar respuesta'):(isProduct?'Nuevo repuesto':'Nueva respuesta');
     $('library-name').value=item?.title??'';
@@ -1352,7 +1379,7 @@
     event.preventDefault();
     const api=cloudApi;
     if(!api)return;
-    const {kind,id}=libraryForm;
+    const {kind,id,origin}=libraryForm;
     const title=$('library-name').value.trim();
     const body=$('library-text').value.trim();
     if(!title||(kind==='templates'&&!body)||(kind==='products'&&!activeStores().some(store=>store.id===$('library-brand').value))){
@@ -1370,13 +1397,18 @@
       if(api!==cloudApi)return;
       libraryChanges[kind]??={};
       libraryChanges[kind][itemId]=change;
-      $('library-search-'+kind).value='';
-      if(kind==='products'&&$('library-store-products').value&&change.brand){
-        $('library-store-products').value=change.brand;
+      if(origin==='logistica'){
+        $('incomplete-product-search').value='';
+        $('incomplete-product-store').value=change.brand;
+        renderIncompleteProducts();$('incomplete-product-select').value=itemId;updateIncompleteProductActions();
+        renderLibraries();renderStores();
+      }else{
+        $('library-search-'+kind).value='';
+        if(kind==='products'&&$('library-store-products').value&&change.brand)$('library-store-products').value=change.brand;
+        renderLibraries();renderStores();renderIncompleteProducts();
+        $('library-'+kind).value=itemId;
+        $('library-'+kind).dispatchEvent(new Event('change'));
       }
-      renderLibraries();renderStores();
-      $('library-'+kind).value=itemId;
-      $('library-'+kind).dispatchEvent(new Event('change'));
       $('library-dialog').close();
       toast('Cambios guardados en la nube');
     }catch(error){
@@ -1393,11 +1425,12 @@
       if(api!==cloudApi)return;
       libraryChanges[kind]??={};
       libraryChanges[kind][item.id]={deleted:true};
-      renderLibraries();renderStores();
+      renderLibraries();renderStores();renderIncompleteProducts();
       if(kind==='templates')$('answer-draft').value='';
       else{
         state.partCart=state.partCart.filter(entry=>entry.id!==item.id);
         generateProductDraft();
+        if(incompletePartCart.some(entry=>entry.id===item.id)){incompletePartCart=incompletePartCart.filter(entry=>entry.id!==item.id);generateIncompleteProductDraft();}
       }
       toast('Elemento eliminado de la lista');
     }catch(error){
@@ -1405,12 +1438,7 @@
     }
   }
   function generateProductDraft(){
-    const products=new Map(libraryItems('products').map(item=>[item.id,item]));
-    const lines=state.partCart.flatMap(entry=>{
-      const product=products.get(entry.id);
-      return product?[`${entry.qty} ${partName(product,entry.qty)}`]:[];
-    });
-    $('product-draft').value=lines.length?`Revisar y despachar ${lines.join(' + ')} -- ${partDateSuffix(today())} --`:'';
+    $('product-draft').value=partSentence();
   }
   const summaryTypes=[
     {id:'Cancelación',label:'Cancelaciones',color:'#5574f6',css:'cancellations'},
@@ -1821,7 +1849,7 @@
     $('store-name').focus();
   }
   function refreshStoreViews(){
-    updateStoreSelectors();renderIncompleteOrders();renderLibraries();renderStores();renderTips();renderPartProducts();
+    updateStoreSelectors();renderIncompleteOrders();renderIncompleteProducts();renderLibraries();renderStores();renderTips();renderPartProducts();
     if(state.page==='movimientos')renderMoney();
     if(state.page==='resumen')renderSummary();
   }
@@ -1887,7 +1915,75 @@
     }
   }
 
-  const incompleteHeaders=['Tienda','Número del pedido','Fecha del sistema','Fecha del pedido','Nombre del cliente','Detalle'];
+  function incompleteProduct(){
+    return libraryItems('products').find(item=>item.id===$('incomplete-product-select').value);
+  }
+  function updateIncompleteProductActions(){
+    const missing=!incompleteProduct();
+    $('incomplete-product-edit').disabled=missing;
+    $('incomplete-product-delete').disabled=missing;
+  }
+  function renderIncompleteProducts(){
+    const filter=$('incomplete-product-store'),store=filter.value;
+    const stores=activeStores().map(item=>item.id);
+    filter.innerHTML='<option value="">Todas las tiendas</option>'+storeOptions(stores,store);
+    filter.value=stores.includes(store)?store:'';
+    const select=$('incomplete-product-select'),previous=select.value,query=norm($('incomplete-product-search').value).trim();
+    const products=libraryItems('products').filter(item=>(!filter.value||item.brand===filter.value)&&norm([item.title,item.category,storeName(item.brand)].join(' ')).includes(query));
+    select.replaceChildren(new Option(products.length?'Selecciona un repuesto':'Sin coincidencias',''));
+    for(const item of products)select.add(new Option(storeName(item.brand)+' · '+item.title,item.id));
+    select.value=products.some(item=>item.id===previous)?previous:'';
+    updateIncompleteProductActions();
+  }
+  function generateIncompleteProductDraft(){
+    $('incomplete-product-draft').value=partSentence(incompletePartCart);
+  }
+  function validateIncompleteFields(){
+    return validateRequiredFields([
+      ['incomplete-store','Tienda'],['incomplete-number','Número del pedido'],['incomplete-tracking','Número de seguimiento'],
+      ['incomplete-order-date','Fecha del pedido'],['incomplete-name','Nombre del cliente'],
+      ['incomplete-detail','Detalle'],['incomplete-status','Estado'],['incomplete-product-draft','Texto de productos']
+    ]);
+  }
+  async function copyIncompleteForm(){
+    if(!validateIncompleteFields())return;
+    const fields={
+      name:$('incomplete-name').value,orderDate:dateForExcel($('incomplete-order-date').value),
+      tracking:$('incomplete-tracking').value,detail:$('incomplete-detail').value,
+      status:$('incomplete-status').value,products:$('incomplete-product-draft').value
+    };
+    const columns=Array.from(document.querySelectorAll('[data-incomplete-copy]:checked'),box=>box.dataset.incompleteCopy);
+    if(!columns.length){toast('Marca al menos un dato para copiar.',true);return;}
+    $('incomplete-copy-form').disabled=true;
+    try{await copyCells(columns.map(key=>fields[key]));}
+    finally{$('incomplete-copy-form').disabled=false;}
+  }
+  function bindIncompleteCatalog(){
+    $('incomplete-product-store').addEventListener('change',renderIncompleteProducts);
+    $('incomplete-product-search').addEventListener('input',renderIncompleteProducts);
+    $('incomplete-product-select').addEventListener('change',updateIncompleteProductActions);
+    $('incomplete-product-new').addEventListener('click',()=>openLibraryForm('products',null,$('incomplete-product-store').value||$('incomplete-store').value,'logistica'));
+    $('incomplete-product-edit').addEventListener('click',()=>{const item=incompleteProduct();if(item)openLibraryForm('products',item,item.brand,'logistica');});
+    $('incomplete-product-delete').addEventListener('click',()=>removeLibraryItem('products',incompleteProduct()));
+    $('incomplete-product-add').addEventListener('click',()=>{
+      const item=incompleteProduct(),quantity=Number($('incomplete-product-quantity').value);
+      const existing=incompletePartCart.find(entry=>entry.id===item?.id);
+      if(!item||!qtyValid(quantity)||!qtyValid(quantity+(existing?.qty||0))){toast('Selecciona un repuesto e indica una cantidad válida.',true);return;}
+      if(existing)existing.qty+=quantity;else incompletePartCart.push({id:item.id,qty:quantity});
+      generateIncompleteProductDraft();
+    });
+    $('incomplete-product-clear').addEventListener('click',()=>{
+      incompletePartCart=[];$('incomplete-product-draft').value='';$('incomplete-product-draft').readOnly=true;
+      $('incomplete-product-select').value='';$('incomplete-product-quantity').value=1;updateIncompleteProductActions();
+    });
+    $('incomplete-product-draft').addEventListener('dblclick',()=>{$('incomplete-product-draft').readOnly=false;$('incomplete-product-draft').focus();});
+    document.addEventListener('click',event=>{
+      if(!event.target.closest('#incomplete-catalog')||!event.target.closest('input,textarea,select,button,label,a'))$('incomplete-product-draft').readOnly=true;
+    });
+    $('incomplete-copy-form').addEventListener('click',copyIncompleteForm);
+  }
+
+  const incompleteHeaders=['Tienda','Número del pedido','Número de seguimiento','Fecha del sistema','Fecha del pedido','Nombre del cliente','Detalle'];
   let incompleteReportRows=[];
   let incompleteReportCopyPending=false;
   function normalizeIncompleteOrder(row){
@@ -1896,19 +1992,22 @@
       id:row.id,kind:'incomplete-order',date:row.date,
       brand:String(row.brand||'').slice(0,100),order:String(row.order||'').slice(0,200),
       orderDate:isIsoDate(row.orderDate)?row.orderDate:'',
+      trackingNumber:String(row.trackingNumber||'').slice(0,200),status:['Pendiente','Resuelto','Esperar'].includes(row.status)?row.status:'',
+      productText:String(row.productText||'').slice(0,12000),productSelection:String(row.productSelection||''),productQuantity:qtyValid(Number(row.productQuantity))?Number(row.productQuantity):1,
+      productCart:Array.isArray(row.productCart)?row.productCart.filter(entry=>entry&&typeof entry.id==='string'&&qtyValid(entry.qty)).map(entry=>({id:entry.id,qty:entry.qty})):[],
       customerName:String(row.customerName||'').slice(0,160),detail:String(row.detail||'').slice(0,5000),
       createdAt:String(row.createdAt||'').slice(0,40)
     };
   }
   function incompleteCells(row){
-    return [storeName(row.brand),row.order,dateForExcel(row.date),dateForExcel(row.orderDate),row.customerName,row.detail];
+    return [storeName(row.brand),row.order,row.trackingNumber||'',dateForExcel(row.date),dateForExcel(row.orderDate),row.customerName,row.detail];
   }
   function incompleteTable(rows,actions=false,selection=false){
     return '<table class="data-table"><thead><tr>'+(selection?'<th><input id="incomplete-select-all" type="checkbox" aria-label="Seleccionar todos los pedidos" checked></th>':'')+incompleteHeaders.map(header=>'<th>'+escape(header)+'</th>').join('')+
       (actions?'<th>Acciones</th>':'')+'</tr></thead><tbody>'+
       rows.map((row,index)=>'<tr>'+(selection?'<td><input type="checkbox" data-incomplete-report-index="'+index+'" aria-label="Seleccionar pedido '+escape(row.order)+'" checked></td>':'')+incompleteCells(row).map(cell=>'<td>'+escape(cell)+'</td>').join('')+
         (actions?'<td><div class="table-actions"><button class="btn btn-outline btn-tiny" type="button" data-incomplete-edit="'+escape(row.id)+'">Modificar</button><button class="btn btn-ghost btn-tiny" type="button" data-incomplete-delete="'+escape(row.id)+'">Eliminar</button></div></td>':'')+'</tr>').join('')+
-      (rows.length?'':'<tr><td colspan="'+(6+Number(actions)+Number(selection))+'">No hay pedidos registrados.</td></tr>')+'</tbody></table>';
+      (rows.length?'':'<tr><td colspan="'+(incompleteHeaders.length+Number(actions)+Number(selection))+'">No hay pedidos registrados.</td></tr>')+'</tbody></table>';
   }
   function renderIncompleteOrders(){
     const select=$('incomplete-store'),previous=select.value;
@@ -1925,6 +2024,11 @@
     incompleteEditingId=null;
     $('incomplete-form').reset();
     $('incomplete-detail').readOnly=true;
+    incompletePartCart=[];
+    for(const id of ['incomplete-product-search','incomplete-product-store','incomplete-product-select','incomplete-product-draft'])$(id).value='';
+    $('incomplete-product-quantity').value=1;$('incomplete-product-draft').readOnly=true;
+    document.querySelectorAll('[data-incomplete-copy]').forEach(box=>box.checked=true);
+    renderIncompleteProducts();
     $('incomplete-date').value=today();
     $('incomplete-store').value='';
     $('incomplete-form-title').textContent='Nuevo registro';
@@ -1934,7 +2038,7 @@
     event.preventDefault();
     const api=cloudApi;
     if(!api||incompletePending)return;
-    if(!validateRequiredFields([['incomplete-store','Tienda'],['incomplete-number','Número del pedido'],['incomplete-order-date','Fecha del pedido'],['incomplete-name','Nombre del cliente'],['incomplete-detail','Detalle']]))return;
+    if(!validateIncompleteFields())return;
     if(!isIsoDate($('incomplete-order-date').value)){toast('Revisa la fecha del pedido.',true);return;}
     const existing=incompleteOrders.find(row=>row.id===incompleteEditingId);
     if(incompleteEditingId&&!existing){toast('Este registro ya no está disponible. Pulsa Limpiar datos para crear uno nuevo.',true);return;}
@@ -1942,7 +2046,8 @@
     const record={
       id:existing?.id||'incomplete-'+uid(),kind:'incomplete-order',date:existing?.date||today(),
       brand:$('incomplete-store').value,order:$('incomplete-number').value.trim(),orderDate:$('incomplete-order-date').value,
-      customerName:$('incomplete-name').value.trim(),detail:$('incomplete-detail').value.trim(),
+      customerName:$('incomplete-name').value.trim(),trackingNumber:$('incomplete-tracking').value.trim(),status:$('incomplete-status').value,detail:$('incomplete-detail').value.trim(),
+      productText:$('incomplete-product-draft').value,productCart:incompletePartCart.map(entry=>({...entry})),productSelection:$('incomplete-product-select').value,productQuantity:Number($('incomplete-product-quantity').value)||1,
       createdAt:existing?.createdAt||new Date().toISOString()
     };
     const revision=incompleteRevision;
@@ -1968,6 +2073,12 @@
       'incomplete-store':row.brand,'incomplete-number':row.order,'incomplete-date':row.date,
       'incomplete-order-date':row.orderDate,'incomplete-name':row.customerName,'incomplete-detail':row.detail
     }))$(field).value=value;
+    $('incomplete-tracking').value=row.trackingNumber||'';$('incomplete-status').value=row.status||'';
+    incompletePartCart=(row.productCart||[]).map(entry=>({...entry}));
+    $('incomplete-product-search').value='';$('incomplete-product-store').value='';
+    renderIncompleteProducts();$('incomplete-product-select').value=row.productSelection||'';
+    $('incomplete-product-quantity').value=row.productQuantity||1;$('incomplete-product-draft').value=row.productText||'';
+    $('incomplete-product-draft').readOnly=true;updateIncompleteProductActions();
     $('incomplete-detail').readOnly=true;
     $('incomplete-form-title').textContent='Modificar registro';$('incomplete-save').textContent='Guardar cambios';
     $('incomplete-form').scrollIntoView({behavior:'smooth',block:'start'});
@@ -2024,7 +2135,7 @@
     finally{incompleteReportCopyPending=false;updateIncompleteReportSelection();}
   }
   function bindIncompleteOrders(){
-    clearIncompleteForm();renderIncompleteOrders();
+    clearIncompleteForm();renderIncompleteOrders();bindIncompleteCatalog();
     const detail=$('incomplete-detail');
     detail.addEventListener('dblclick',()=>{detail.readOnly=false;detail.focus();});
     document.addEventListener('click',event=>{
