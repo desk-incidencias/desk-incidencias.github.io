@@ -164,13 +164,11 @@
     </aside></div>
     <article class="card-panel library-panel">
       <h2>Catálogo de repuestos</h2>
-      <button class="btn btn-primary" type="button" data-library-add="products">＋ Nuevo repuesto</button>
       <div class="library-filters">
         <div class="field"><label for="library-store-products">Tienda</label><select id="library-store-products"><option value="">Todas las tiendas</option><option value="Oasis">Oasis</option><option value="BioPets">BioPets</option></select></div>
         <div class="field"><label for="library-search-products">Buscar repuestos</label><input id="library-search-products" type="search" placeholder="Escribe para filtrar la lista…"></div>
       </div>
       <label for="library-products">Repuesto</label><select id="library-products"></select>
-      <div class="library-actions"><button class="btn btn-outline" data-library-edit="products">Modificar</button><button class="btn btn-ghost" data-library-delete="products">Eliminar</button></div>
       <div class="library-actions"><label for="library-quantity">Cantidad</label><input id="library-quantity" type="number" min="1" max="9999" value="1"><button id="library-add-quantity" class="btn btn-outline">Añadir</button></div>
       <label for="product-draft">Texto de productos</label><textarea id="product-draft" readonly placeholder="Añade uno o varios repuestos"></textarea>
       <div class="library-actions"><button class="btn btn-ghost" type="button" data-draft-clear="product-draft">Limpiar texto</button></div>
@@ -214,13 +212,12 @@
     </div>
     <div class="management-middle" id="incomplete-catalog-column">
     <article id="incomplete-catalog" class="card-panel library-panel">
-      <h2>Catálogo de repuestos</h2><button id="incomplete-product-new" class="btn btn-primary" type="button">＋ Nuevo repuesto</button>
+      <h2>Catálogo de repuestos</h2>
       <div class="library-filters">
         <div class="field"><label for="incomplete-product-store">Tienda</label><select id="incomplete-product-store"></select></div>
         <div class="field"><label for="incomplete-product-search">Buscar repuestos</label><input id="incomplete-product-search" type="search" placeholder="Escribe para filtrar la lista…"></div>
       </div>
       <label for="incomplete-product-select">Repuesto</label><select id="incomplete-product-select"></select>
-      <div class="library-actions"><button id="incomplete-product-edit" class="btn btn-outline" type="button">Modificar</button><button id="incomplete-product-delete" class="btn btn-ghost" type="button">Eliminar</button></div>
       <div class="library-actions"><label for="incomplete-product-quantity">Cantidad</label><input id="incomplete-product-quantity" type="number" min="1" max="9999" value="1"><button id="incomplete-product-add" class="btn btn-outline" type="button">Añadir</button></div>
       <label for="incomplete-product-draft">Texto de productos</label><textarea id="incomplete-product-draft" maxlength="12000" readonly></textarea>
       <button id="incomplete-product-clear" class="btn btn-ghost" type="button">Limpiar texto</button>
@@ -1412,7 +1409,7 @@
       }else if(origin==='logistica'){
         $('incomplete-product-search').value='';
         $('incomplete-product-store').value=change.brand;
-        renderIncompleteProducts();$('incomplete-product-select').value=itemId;updateIncompleteProductActions();
+        renderIncompleteProducts();$('incomplete-product-select').value=itemId;
         renderLibraries();renderStores();
       }else{
         $('library-search-'+kind).value='';
@@ -1946,11 +1943,6 @@
   function incompleteProduct(){
     return libraryItems('products').find(item=>item.id===$('incomplete-product-select').value);
   }
-  function updateIncompleteProductActions(){
-    const missing=!incompleteProduct();
-    $('incomplete-product-edit').disabled=missing;
-    $('incomplete-product-delete').disabled=missing;
-  }
   function renderIncompleteProducts(){
     const filter=$('incomplete-product-store'),store=filter.value;
     const stores=activeStores().map(item=>item.id);
@@ -1961,7 +1953,6 @@
     select.replaceChildren(new Option(products.length?'Selecciona un repuesto':'Sin coincidencias',''));
     for(const item of products)select.add(new Option(storeName(item.brand)+' · '+item.title,item.id));
     select.value=products.some(item=>item.id===previous)?previous:'';
-    updateIncompleteProductActions();
   }
   function generateIncompleteProductDraft(){
     $('incomplete-product-draft').value=partSentence(incompletePartCart);
@@ -1989,10 +1980,6 @@
   function bindIncompleteCatalog(){
     $('incomplete-product-store').addEventListener('change',renderIncompleteProducts);
     $('incomplete-product-search').addEventListener('input',renderIncompleteProducts);
-    $('incomplete-product-select').addEventListener('change',updateIncompleteProductActions);
-    $('incomplete-product-new').addEventListener('click',()=>openLibraryForm('products',null,$('incomplete-product-store').value||$('incomplete-store').value,'logistica'));
-    $('incomplete-product-edit').addEventListener('click',()=>{const item=incompleteProduct();if(item)openLibraryForm('products',item,item.brand,'logistica');});
-    $('incomplete-product-delete').addEventListener('click',()=>removeLibraryItem('products',incompleteProduct()));
     $('incomplete-product-add').addEventListener('click',()=>{
       const item=incompleteProduct(),quantity=Number($('incomplete-product-quantity').value);
       const existing=incompletePartCart.find(entry=>entry.id===item?.id);
@@ -2002,7 +1989,7 @@
     });
     $('incomplete-product-clear').addEventListener('click',()=>{
       incompletePartCart=[];$('incomplete-product-draft').value='';$('incomplete-product-draft').readOnly=true;
-      $('incomplete-product-select').value='';$('incomplete-product-quantity').value=1;updateIncompleteProductActions();
+      $('incomplete-product-select').value='';$('incomplete-product-quantity').value=1;
     });
     $('incomplete-product-draft').addEventListener('dblclick',()=>{$('incomplete-product-draft').readOnly=false;$('incomplete-product-draft').focus();});
     document.addEventListener('click',event=>{
@@ -2112,7 +2099,7 @@
     $('incomplete-product-search').value='';$('incomplete-product-store').value='';
     renderIncompleteProducts();$('incomplete-product-select').value=row.productSelection||'';
     $('incomplete-product-quantity').value=row.productQuantity||1;$('incomplete-product-draft').value=row.productText||'';
-    $('incomplete-product-draft').readOnly=true;updateIncompleteProductActions();
+    $('incomplete-product-draft').readOnly=true;
     $('incomplete-detail').readOnly=true;
     $('incomplete-form-title').textContent='Modificar registro';$('incomplete-save').textContent='Guardar cambios';
     $('incomplete-form').scrollIntoView({behavior:'smooth',block:'start'});
