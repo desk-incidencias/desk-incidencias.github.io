@@ -189,15 +189,21 @@
       <button id="incomplete-clear" class="btn btn-outline" type="button">Limpiar datos</button>
       <label for="incomplete-store">Tienda</label><select id="incomplete-store"></select>
       <label for="incomplete-number">Número del pedido</label><input id="incomplete-number" type="text" maxlength="200">
-      <label for="incomplete-tracking">Número de seguimiento</label><input id="incomplete-tracking" type="text" maxlength="200">
       <label for="incomplete-date">Fecha del sistema</label><input id="incomplete-date" type="date" readonly>
-      <label for="incomplete-order-date">Fecha del pedido</label><input id="incomplete-order-date" type="date">
-      <label for="incomplete-name">Nombre del cliente</label><input id="incomplete-name" type="text" maxlength="160">
       <label for="incomplete-status">Estado</label><select id="incomplete-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
-      <label for="incomplete-detail">Detalle</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
+      <label for="incomplete-response-search">Buscar respuestas</label><input id="incomplete-response-search" type="search" placeholder="Escribe para filtrar la lista…">
+      <label for="incomplete-response-select">Respuesta</label><select id="incomplete-response-select"></select>
+      <label for="incomplete-detail">Texto de la respuesta</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
       <small>Haz doble clic para editar. Haz clic fuera del formulario para bloquear el texto.</small>
       <button id="incomplete-save" class="btn btn-primary" type="submit">Guardar registro</button>
     </form>
+    <div class="management-middle" id="incomplete-middle">
+    <article class="card-panel library-panel">
+      <h2>Datos del cliente</h2>
+      <label for="incomplete-name">Nombre del cliente</label><input id="incomplete-name" form="incomplete-form" type="text" maxlength="160">
+      <label for="incomplete-order-date">Fecha del pedido</label><input id="incomplete-order-date" form="incomplete-form" type="date">
+      <label for="incomplete-tracking">Número de seguimiento</label><input id="incomplete-tracking" form="incomplete-form" type="text" maxlength="200">
+    </article>
     <aside class="card-panel management-copy-panel">
       <h2>Copiar a tu hoja</h2><p>Marca los datos que quieres pegar, en este orden.</p>
       <label><input type="checkbox" data-incomplete-copy="name" checked> Nombre del cliente</label>
@@ -209,6 +215,7 @@
       <button id="incomplete-copy-form" class="btn btn-primary" type="button">Copiar texto</button>
       <small>Cada dato marcado se pega en una columna. Los datos permanecen en el formulario después de copiar.</small>
     </aside>
+    </div>
     <article id="incomplete-catalog" class="card-panel library-panel">
       <h2>Catálogo de repuestos</h2><button id="incomplete-product-new" class="btn btn-primary" type="button">＋ Nuevo repuesto</button>
       <div class="library-filters">
@@ -1351,6 +1358,7 @@
         button.disabled=!select.value;
       }
     }
+    renderIncompleteResponses();
   }
   function selectedLibraryItem(kind){
     const id=$('library-'+kind).value;
@@ -1915,6 +1923,14 @@
     }
   }
 
+  function renderIncompleteResponses(){
+    const select=$('incomplete-response-select'),previous=select.value;
+    const query=norm($('incomplete-response-search').value).trim();
+    const items=libraryItems('templates').filter(item=>norm([item.title,item.text,item.category,item.brand?storeName(item.brand):''].join(' ')).includes(query));
+    select.replaceChildren(new Option(items.length?'Selecciona una respuesta':'Sin coincidencias',''));
+    for(const item of items)select.add(new Option(item.brand?storeName(item.brand)+' · '+item.title:item.title,item.id));
+    select.value=items.some(item=>item.id===previous)?previous:'';
+  }
   function incompleteProduct(){
     return libraryItems('products').find(item=>item.id===$('incomplete-product-select').value);
   }
@@ -1942,7 +1958,7 @@
     return validateRequiredFields([
       ['incomplete-store','Tienda'],['incomplete-number','Número del pedido'],['incomplete-tracking','Número de seguimiento'],
       ['incomplete-order-date','Fecha del pedido'],['incomplete-name','Nombre del cliente'],
-      ['incomplete-detail','Detalle'],['incomplete-status','Estado'],['incomplete-product-draft','Texto de productos']
+      ['incomplete-detail','Texto de la respuesta'],['incomplete-status','Estado'],['incomplete-product-draft','Texto de productos']
     ]);
   }
   async function copyIncompleteForm(){
@@ -1983,7 +1999,7 @@
     $('incomplete-copy-form').addEventListener('click',copyIncompleteForm);
   }
 
-  const incompleteHeaders=['Tienda','Número del pedido','Número de seguimiento','Fecha del sistema','Fecha del pedido','Nombre del cliente','Detalle'];
+  const incompleteHeaders=['Tienda','Número del pedido','Número de seguimiento','Fecha del sistema','Fecha del pedido','Nombre del cliente','Texto de la respuesta'];
   let incompleteReportRows=[];
   let incompleteReportCopyPending=false;
   function normalizeIncompleteOrder(row){
@@ -1992,7 +2008,7 @@
       id:row.id,kind:'incomplete-order',date:row.date,
       brand:String(row.brand||'').slice(0,100),order:String(row.order||'').slice(0,200),
       orderDate:isIsoDate(row.orderDate)?row.orderDate:'',
-      trackingNumber:String(row.trackingNumber||'').slice(0,200),status:['Pendiente','Resuelto','Esperar'].includes(row.status)?row.status:'',
+      responseSelection:String(row.responseSelection||''),trackingNumber:String(row.trackingNumber||'').slice(0,200),status:['Pendiente','Resuelto','Esperar'].includes(row.status)?row.status:'',
       productText:String(row.productText||'').slice(0,12000),productSelection:String(row.productSelection||''),productQuantity:qtyValid(Number(row.productQuantity))?Number(row.productQuantity):1,
       productCart:Array.isArray(row.productCart)?row.productCart.filter(entry=>entry&&typeof entry.id==='string'&&qtyValid(entry.qty)).map(entry=>({id:entry.id,qty:entry.qty})):[],
       customerName:String(row.customerName||'').slice(0,160),detail:String(row.detail||'').slice(0,5000),
@@ -2025,6 +2041,7 @@
     $('incomplete-form').reset();
     $('incomplete-detail').readOnly=true;
     incompletePartCart=[];
+    $('incomplete-response-search').value='';$('incomplete-response-select').value='';renderIncompleteResponses();
     for(const id of ['incomplete-product-search','incomplete-product-store','incomplete-product-select','incomplete-product-draft'])$(id).value='';
     $('incomplete-product-quantity').value=1;$('incomplete-product-draft').readOnly=true;
     document.querySelectorAll('[data-incomplete-copy]').forEach(box=>box.checked=true);
@@ -2046,7 +2063,7 @@
     const record={
       id:existing?.id||'incomplete-'+uid(),kind:'incomplete-order',date:existing?.date||today(),
       brand:$('incomplete-store').value,order:$('incomplete-number').value.trim(),orderDate:$('incomplete-order-date').value,
-      customerName:$('incomplete-name').value.trim(),trackingNumber:$('incomplete-tracking').value.trim(),status:$('incomplete-status').value,detail:$('incomplete-detail').value.trim(),
+      customerName:$('incomplete-name').value.trim(),responseSelection:$('incomplete-response-select').value,trackingNumber:$('incomplete-tracking').value.trim(),status:$('incomplete-status').value,detail:$('incomplete-detail').value.trim(),
       productText:$('incomplete-product-draft').value,productCart:incompletePartCart.map(entry=>({...entry})),productSelection:$('incomplete-product-select').value,productQuantity:Number($('incomplete-product-quantity').value)||1,
       createdAt:existing?.createdAt||new Date().toISOString()
     };
@@ -2073,6 +2090,7 @@
       'incomplete-store':row.brand,'incomplete-number':row.order,'incomplete-date':row.date,
       'incomplete-order-date':row.orderDate,'incomplete-name':row.customerName,'incomplete-detail':row.detail
     }))$(field).value=value;
+    $('incomplete-response-search').value='';renderIncompleteResponses();$('incomplete-response-select').value=row.responseSelection||'';
     $('incomplete-tracking').value=row.trackingNumber||'';$('incomplete-status').value=row.status||'';
     incompletePartCart=(row.productCart||[]).map(entry=>({...entry}));
     $('incomplete-product-search').value='';$('incomplete-product-store').value='';
@@ -2136,6 +2154,11 @@
   }
   function bindIncompleteOrders(){
     clearIncompleteForm();renderIncompleteOrders();bindIncompleteCatalog();
+    $('incomplete-response-search').addEventListener('input',renderIncompleteResponses);
+    $('incomplete-response-select').addEventListener('change',()=>{
+      const item=libraryItems('templates').find(item=>item.id===$('incomplete-response-select').value);
+      $('incomplete-detail').value=item?.text||'';$('incomplete-detail').readOnly=true;
+    });
     const detail=$('incomplete-detail');
     detail.addEventListener('dblclick',()=>{detail.readOnly=false;detail.focus();});
     document.addEventListener('click',event=>{
