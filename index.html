@@ -332,8 +332,7 @@
                 </div></div>
               <div class="field refund-exclusive" hidden><label for="tx-final-text">Texto final generado</label><textarea id="tx-final-text" maxlength="5000" readonly rows="4"></textarea><small>Haz doble clic para editar. Haz clic en un espacio vacío del formulario para bloquear el texto.</small></div>
 
-              <label id="tx-manual-toggle" class="manual-amount-toggle" hidden><input type="checkbox" id="tx-manual-mode"> Introducir el importe definitivo en euros manualmente</label>
-              <div id="tx-manual-entry" class="field" hidden><label for="tx-final-eur">Importe definitivo en €</label><input id="tx-final-eur" type="text" inputmode="decimal" maxlength="40" placeholder="Importe que se registrará en euros"></div>
+              <input id="tx-manual-mode" type="hidden"><input id="tx-final-eur" type="hidden">
               <div class="calculation-preview"><span>Importe a contabilizar</span><strong id="tx-preview">—</strong><small id="tx-equation">Escribe un importe para calcularlo.</small></div>
               <div class="tx-copy-panel tx-copy-top refund-exclusive" hidden>
                 <strong>Copiar datos para tu otro Excel</strong>
@@ -437,6 +436,7 @@
   <div class="modal-content">
     <div class="modal-head"><h2 id="slack-report-title">Reporte Slack</h2><button id="slack-report-close" class="icon-dismiss" type="button" aria-label="Cerrar reporte">✕</button></div>
     <p id="slack-report-date"></p>
+    <div class="field"><label for="slack-report-store">Filtrar por tienda</label><select id="slack-report-store"><option value="">Todas las tiendas</option></select></div>
     <fieldset id="slack-report-fields" style="border:1px solid #dce7e5;border-radius:12px;padding:14px"><legend>Campos para la tabla de Excel</legend><div id="slack-report-columns" style="display:flex;flex-wrap:wrap;gap:12px 20px"></div></fieldset>
     <div id="slack-report-content" class="table-scroll"></div>
     <p id="slack-report-selection" role="status"></p><button id="slack-report-copy" class="btn btn-primary" type="button">Copiar seleccionados</button>
@@ -635,7 +635,7 @@
     return {value:number,invalid:!/^\d+(?:[.,]\d+)?$/.test(text)||!Number.isFinite(number)||number<0||number>100};
   }
   function currencyAmounts(){
-    const original=parseMoney($('tx-base').value),custom=state.txType==='Reembolso'&&state.refundMode==='custom',manual=custom||(state.txType==='Reembolso'&&currentCountry().currency!=='EUR'&&$('tx-manual-mode').checked);
+    const original=parseMoney($('tx-base').value),custom=state.txType==='Reembolso'&&state.refundMode==='custom',manual=custom;
     const customPercent=state.txType==='Reembolso'&&state.refundMode==='custom-percent';
     const percentage=customPercent?parseRefundPercent($('tx-custom-eur').value):{value:state.percent,invalid:false};
     let baseCents=null;
@@ -682,10 +682,7 @@
     $('tx-custom-amount-field').hidden=state.refundMode!=='custom';
     $('tx-base').placeholder=country.currency==='COP'||country.currency==='CLP'?'Ej. 200.000':'Ej. 59,90';
     $('tx-conversion').hidden=state.txType==='Reembolso'||country.currency==='EUR';
-    $('tx-manual-toggle').hidden=state.txType==='Cancelación'||country.currency==='EUR'||['custom','custom-percent'].includes(state.refundMode);
-    if(['custom','custom-percent'].includes(state.refundMode))$('tx-manual-mode').checked=false;
-    if(country.currency==='EUR')$('tx-manual-mode').checked=false;
-    $('tx-manual-entry').hidden=state.txType==='Cancelación'||!$('tx-manual-mode').checked;
+    $('tx-manual-mode').checked=false;
   }
   function resetCurrency(loadRate=true){
     fxRequest++;fxController?.abort();fxController=null;
@@ -1090,6 +1087,7 @@
   }
   const slackReportHeaders=['Fecha del pedido','Número del pedido','Tienda','Nombre del cliente','Tipo','Importe original','Importe en €'];
   let slackReportRows=[];
+  let slackReportBrands=[];
   let slackReportCopyPending=false;
   function originalSlackAmount(record){
     if(!record.currency||record.currency==='EUR')return '';
@@ -1101,6 +1099,9 @@
   function openSlackReport(date){
     if(!isIsoDate(date))return;
     const recordsForDay=sorted(activeRecords(date)).sort((a,b)=>(a.type==='Reembolso')-(b.type==='Reembolso'));
+    slackReportBrands=recordsForDay.map(record=>record.brand||'');
+    $('slack-report-store').innerHTML='<option value="">Todas las tiendas</option>'+[...new Set(slackReportBrands)].map(brand=>'<option value="'+escape(JSON.stringify(brand))+'">'+escape(brand?storeName(brand):'Sin tienda')+'</option>').join('');
+    $('slack-report-store').value='';
     slackReportRows=recordsForDay.map(record=>[
       record.orderDate?dateForExcel(record.orderDate):'',record.order||'',
       record.brand?storeName(record.brand):'',record.customerName||'',record.type,originalSlackAmount(record),amountLabel(record.amountCents)
@@ -1113,13 +1114,17 @@
   function selectedSlackReportColumns(){
     return Array.from($('slack-report-columns').querySelectorAll('[data-slack-column]:checked'),box=>Number(box.dataset.slackColumn));
   }
+  function visibleSlackReportIndexes(){
+    const filter=$('slack-report-store').value;
+    return slackReportRows.map((_,index)=>index).filter(index=>!filter||JSON.stringify(slackReportBrands[index])===filter);
+  }
   function renderSlackReportTable(selectedIndexes=null){
-    const columns=selectedSlackReportColumns();
+    const columns=selectedSlackReportColumns(),visible=visibleSlackReportIndexes();
     $('slack-report-content').innerHTML='<table class="data-table"><thead><tr><th><input id="slack-select-all" type="checkbox" aria-label="Seleccionar todos los movimientos"></th>'+
       columns.map(index=>'<th>'+escape(slackReportHeaders[index])+'</th>').join('')+'</tr></thead><tbody>'+
-      slackReportRows.map((row,index)=>'<tr><td><input type="checkbox" data-slack-report-index="'+index+'" aria-label="Seleccionar movimiento '+escape(row[1]||String(index+1))+'" '+(!selectedIndexes||selectedIndexes.has(index)?'checked':'')+'></td>'+
-        columns.map(column=>'<td>'+escape(row[column])+'</td>').join('')+'</tr>').join('')+
-      (slackReportRows.length?'':'<tr><td colspan="'+(columns.length+1)+'">No hay movimientos registrados en este día.</td></tr>')+'</tbody></table>';
+      visible.map(index=>{const row=slackReportRows[index];return '<tr><td><input type="checkbox" data-slack-report-index="'+index+'" aria-label="Seleccionar movimiento '+escape(row[1]||String(index+1))+'" '+(!selectedIndexes||selectedIndexes.has(index)?'checked':'')+'></td>'+
+        columns.map(column=>'<td>'+escape(row[column])+'</td>').join('')+'</tr>';}).join('')+
+      (visible.length?'':'<tr><td colspan="'+(columns.length+1)+'">No hay movimientos para esta tienda en este día.</td></tr>')+'</tbody></table>';
     updateSlackReportSelection();
   }
   function selectedSlackReportRows(){
@@ -1127,7 +1132,7 @@
       checkbox=>slackReportRows[Number(checkbox.dataset.slackReportIndex)]).filter(Boolean);
   }
   function updateSlackReportSelection(){
-    const selected=selectedSlackReportRows().length,total=slackReportRows.length,all=$('slack-select-all');
+    const selected=selectedSlackReportRows().length,total=visibleSlackReportIndexes().length,all=$('slack-select-all');
     if(all){all.checked=total>0&&selected===total;all.indeterminate=selected>0&&selected<total;all.disabled=!total;}
     const columns=selectedSlackReportColumns().length;
     $('slack-report-selection').textContent=selected+' de '+total+' movimientos seleccionados · '+columns+' campos seleccionados'+(!columns?'. Marca al menos un campo.':'');
@@ -2219,6 +2224,7 @@
     bindSummary();
     $('slack-report-close').addEventListener('click',()=>$('slack-report-dialog').close());
     $('slack-report-copy').addEventListener('click',copySlackReport);
+    $('slack-report-store').addEventListener('change',()=>renderSlackReportTable());
     $('slack-report-columns').addEventListener('change',()=>{
       const selected=new Set(Array.from($('slack-report-content').querySelectorAll('[data-slack-report-index]:checked'),box=>Number(box.dataset.slackReportIndex)));
       renderSlackReportTable(selected);
