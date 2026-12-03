@@ -334,6 +334,7 @@
 
               <input id="tx-manual-mode" type="hidden"><input id="tx-final-eur" type="hidden">
               <div class="calculation-preview"><span>Importe a contabilizar</span><strong id="tx-preview">—</strong><small id="tx-equation">Escribe un importe para calcularlo.</small></div>
+              <div class="field cancel-exclusive"><label for="tx-reason">Motivo</label><textarea id="tx-reason" maxlength="5000" rows="4" placeholder="Escribe el motivo por el que el cliente desea cancelar el pedido"></textarea></div>
               <div class="tx-copy-panel tx-copy-top refund-exclusive" hidden>
                 <strong>Copiar datos para tu otro Excel</strong>
                 <p>Marca las columnas que quieras copiar, en el orden mostrado.</p>
@@ -834,7 +835,7 @@
     const clean = v => String(v??'').slice(0,1000);
     const oldSolution=clean(r.solution||'');
     const solution=/^Ha aceptado (40|60)%$/.test(oldSolution)?oldSolution+' al final':oldSolution;
-    return {...normalizeCurrencyRecord(r),id:clean(r.id)||uid(),date:dt,orderDate:isIsoDate(r.orderDate)?r.orderDate:'',brand:validStoreId(r.brand)?r.brand:'',customerName:clean(r.customerName??r.name),trackingNumber:clean(r.trackingNumber??r.tracking),order:clean(r.order),finalText:String(r.finalText??r.notes??'').slice(0,5000),type,
+    return {...normalizeCurrencyRecord(r),id:clean(r.id)||uid(),date:dt,orderDate:isIsoDate(r.orderDate)?r.orderDate:'',brand:validStoreId(r.brand)?r.brand:'',customerName:clean(r.customerName??r.name),trackingNumber:clean(r.trackingNumber??r.tracking),order:clean(r.order),reason:String(r.reason??(type==='Reembolso'?(r.finalText??r.notes??''):'')).slice(0,5000),finalText:String(r.finalText??r.notes??'').slice(0,5000),type,
       baseCents:base===null?null:Math.max(0,Math.round(base)),amountCents:amount===null?null:Math.max(0,Math.round(amount)),percent,fee,
       status,notes:clean(r.notes),solution,refundMode:['fee20','custom','custom-percent'].includes(r.refundMode)?r.refundMode:'percent',rawAmount:clean(r.rawAmount),source:clean(r.source||''),createdAt:clean(r.createdAt||'')};
   }
@@ -1085,7 +1086,7 @@
       ${Object.keys(totals).map(brand=>`<div class="metric-store-group">${metricCard(brand,'Cancelación',totals[brand]['Cancelación'])}${metricCard(brand,'Reembolso',totals[brand]['Reembolso'])}${combinedMetricCard(brand,totals[brand])}</div>`).join('')}
       <div class="pane-block"><div class="pane-heading"><div><h2>Movimientos del ${escape(displayDate(state.cashDate))}</h2><p>Usa Editar si necesitas corregir un importe.</p></div><span class="mini-count">${todayRecords.length} registrados</span></div>${recordTable(todayRecords)}<button class="btn btn-outline small-gap" type="button" data-slack-report="${escape(state.cashDate)}">Reporte Slack</button></div>`;
   }
-  const slackReportHeaders=['Fecha del pedido','Número del pedido','Tienda','Nombre del cliente','Tipo','Importe original','Importe en €'];
+  const slackReportHeaders=['Fecha del pedido','Número del pedido','Tienda','Nombre del cliente','Tipo','Importe original','Importe en €','Motivo'];
   let slackReportRows=[];
   let slackReportBrands=[];
   let slackReportCopyPending=false;
@@ -1096,6 +1097,7 @@
     const text=refundCurrencyLabel(original.cents,record.currency);
     return record.currency==='MXN'?text.replace('MXN','$ MEX'):text;
   }
+  function transactionReason(record){return String(record.type==='Reembolso'?(record.finalText??record.reason??''):(record.reason??'')).slice(0,5000);}
   function openSlackReport(date){
     if(!isIsoDate(date))return;
     const recordsForDay=sorted(activeRecords(date)).sort((a,b)=>(a.type==='Reembolso')-(b.type==='Reembolso'));
@@ -1104,7 +1106,7 @@
     $('slack-report-store').value='';
     slackReportRows=recordsForDay.map(record=>[
       record.orderDate?dateForExcel(record.orderDate):'',record.order||'',
-      record.brand?storeName(record.brand):'',record.customerName||'',record.type,originalSlackAmount(record),amountLabel(record.amountCents)
+      record.brand?storeName(record.brand):'',record.customerName||'',record.type,originalSlackAmount(record),amountLabel(record.amountCents),transactionReason(record)
     ]);
     $('slack-report-date').textContent='Movimientos del '+displayDate(date);
     $('slack-report-columns').innerHTML=slackReportHeaders.map((header,index)=>'<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-slack-column="'+index+'" checked> '+escape(header)+'</label>').join('');
@@ -1153,7 +1155,7 @@
       <div class="pane-block" style="margin-top:0"><div class="table-scroll"><table class="data-table daily-totals"><thead><tr><th>Fecha</th>${reportStoreIds().map(brand=>`<th>${escape(storeName(brand))} · Cancelaciones</th><th>${escape(storeName(brand))} · Reembolsos</th>`).join('')}<th>Acciones</th></tr></thead><tbody>${dates.map(d=>{const t=dailyTotals(d);const td=(brand,type)=>`<td><div class="table-cell-copy"><strong>${amountLabel(t[brand][type].cents)}</strong></div></td>`;return `<tr><td><strong class="date-td">${escape(displayDate(d))}</strong></td>${Object.keys(t).map(brand=>td(brand,'Cancelación')+td(brand,'Reembolso')).join('')}<td><div class="table-actions"><button class="table-icon" type="button" data-view-date="${d}">Ver día</button></div></td></tr>`;}).join('')||'<tr><td colspan="${reportStoreIds().length*2+2}">No hay fechas registradas todavía.</td></tr>'}</tbody></table></div></div>
       ${without?`<p class="hint-below">${without} movimiento${without!==1?'s':''} sin fecha no aparece${without!==1?'n':''} en los cierres diarios; puedes editarlo${without!==1?'s':''} desde el historial.</p>`:''}`;
   }
-  function historyFiltered(){const q=norm(state.historySearch);return sorted(records).filter(r=>(!state.historyBrand||(state.historyBrand==='sin'?!r.brand:r.brand===state.historyBrand))&&(!state.historyType||r.type===state.historyType)&&(!state.historyDate||r.date===state.historyDate)&&norm([r.date,storeName(r.brand),r.type,r.order,r.customerName,r.trackingNumber,r.notes,r.finalText,r.solution,r.rawAmount].join(' ')).includes(q));}
+  function historyFiltered(){const q=norm(state.historySearch);return sorted(records).filter(r=>(!state.historyBrand||(state.historyBrand==='sin'?!r.brand:r.brand===state.historyBrand))&&(!state.historyType||r.type===state.historyType)&&(!state.historyDate||r.date===state.historyDate)&&norm([r.date,storeName(r.brand),r.type,r.order,r.customerName,r.trackingNumber,r.notes,r.finalText,r.reason,r.solution,r.rawAmount].join(' ')).includes(q));}
   function historyPane(){return `<div class="history-top"><div><h2>Historial de movimientos</h2><small>Consulta y filtra los movimientos registrados.</small></div></div><div class="history-toolbar"><input id="history-search" type="search" placeholder="Buscar nombre, seguimiento o texto..." aria-label="Buscar en historial" value="${escape(state.historySearch)}"><select id="history-brand" aria-label="Filtrar tienda"><option value="">Todas las tiendas</option>${storeOptions(reportStoreIds(),state.historyBrand)}<option value="sin" ${state.historyBrand==='sin'?'selected':''}>Sin tienda</option></select><select id="history-type" aria-label="Filtrar operación"><option value="">Ambos tipos</option><option value="Cancelación" ${state.historyType==='Cancelación'?'selected':''}>Cancelaciones</option><option value="Reembolso" ${state.historyType==='Reembolso'?'selected':''}>Reembolsos</option></select><input id="history-date" type="date" value="${escape(state.historyDate)}" aria-label="Filtrar fecha"></div><div id="history-table-content"></div>`;}
   function updateHistoryTable(){const box=$('history-table-content');if(!box)return;const list=historyFiltered();const rows=list.slice(0,state.historyLimit);box.innerHTML=`<div class="pane-block" style="margin-top:0"><div class="pane-heading"><div><h2>${list.length} movimientos encontrados</h2><p>Los cierres suman únicamente los importes resueltos.</p></div></div>${recordTable(rows,'No hay movimientos que coincidan con estos filtros.',false)}</div>${list.length>rows.length?'<div style="text-align:center;margin:18px"><button class="btn btn-outline" type="button" id="load-more-history">Mostrar más</button></div>':''}`;}
   function renderMoney(){$('cash-date').value=state.cashDate;const content=$('money-dynamic');content.innerHTML=state.moneyTab==='dia'?dailyPane():state.moneyTab==='dias'?allDaysPane():historyPane();if(state.moneyTab==='historial')updateHistoryTable();}
@@ -1164,6 +1166,7 @@
     $('refund-options').hidden=!isRefund;
     // Estado, nota, solución y panel de copia se usan solo en reembolsos.
     document.querySelectorAll('#tx-form .refund-exclusive').forEach(el=>el.hidden=!isRefund);
+    document.querySelectorAll('#tx-form .cancel-exclusive').forEach(el=>el.hidden=isRefund);
     state.solutionManual=false;
     renderAmountPreview();
   }
@@ -1258,7 +1261,7 @@
     if($('tx-order-date').value&&!isIsoDate($('tx-order-date').value)){toast('Revisa la fecha del pedido.',true);return;}
     const money=currencyAmounts(),parsed={cents:money.baseCents,invalid:money.original.invalid},fee=false;
     if(money.invalid||money.missingConversion||(money.manual&&money.total===null)){
-      toast(money.missingConversion?'Espera la conversión o introduce el importe definitivo en euros manualmente.':'Revisa el importe definitivo antes de guardar.',true);return;
+      toast(money.missingConversion?'Espera a que termine la conversión antes de guardar.':'Revisa el importe definitivo antes de guardar.',true);return;
     }
     const mode=state.txType==='Reembolso'?state.refundMode:'percent';
     // Los campos ocultos en Cancelación no deben heredar datos escritos en Reembolso.
@@ -1268,7 +1271,7 @@
     const isRefund=state.txType==='Reembolso';
     const record={id:state.editingId||uid(),date:old?.date||today(),orderDate:$('tx-order-date').value,brand:$('tx-brand').value||'',customerName:$('tx-name').value.trim(),trackingNumber:isRefund?$('tx-tracking').value.trim():(old?.trackingNumber||''),order:$('tx-order-number').value.trim(),type:state.txType,
       country:$('tx-country').value,countryName:currentCountry().name,currency:currentCountry().currency,originalAmount:$('tx-base').value.trim(),exchangeRate:fx.rate,exchangeRateDate:fx.date,amountMode:money.manual||money.keepHistoricalAmount?'manual':'auto',baseCents:parsed.cents,amountCents:money.total,percent:isRefund?((money.manual||money.customPercent)&&money.percent!==null?money.percent:state.percent):100,fee,refundMode:mode,customRefundAmount:mode==='custom'?$('tx-custom-amount').value.trim():null,customRefundCurrency:mode==='custom'?currentCountry().currency:null,
-      status:isRefund?($('tx-status').value||'Resuelto'):(useOld?old.status:'Resuelto'),finalText:isRefund?$('tx-final-text').value.trim():(old?.finalText||''),notes:isRefund?notesValue():(useOld?old.notes:''),solution:isRefund?$('tx-solution').value.trim():(useOld?old.solution:''),rawAmount:parsed.invalid?$('tx-base').value.trim():'',source:'Registro manual',createdAt:new Date().toISOString()};
+      status:isRefund?($('tx-status').value||'Resuelto'):(useOld?old.status:'Resuelto'),reason:isRefund?$('tx-final-text').value.trim():$('tx-reason').value.trim(),finalText:isRefund?$('tx-final-text').value.trim():(old?.finalText||''),notes:isRefund?notesValue():(useOld?old.notes:''),solution:isRefund?$('tx-solution').value.trim():(useOld?old.solution:''),rawAmount:parsed.invalid?$('tx-base').value.trim():'',source:'Registro manual',createdAt:new Date().toISOString()};
     const wasEdit=Boolean(state.editingId);
     if(wasEdit)record.createdAt=old?.createdAt||record.createdAt;
     if(record.date)state.cashDate=record.date;
@@ -1301,6 +1304,7 @@
     chooseTxType(r.type);if(r.brand&&!Array.from($('tx-brand').options).some(option=>option.value===r.brand))$('tx-brand').add(new Option(storeName(r.brand),r.brand));$('tx-brand').value=r.brand;$('tx-date').value=r.date||today();$('tx-order-date').value=r.orderDate||'';$('tx-name').value=r.customerName||'';$('tx-order-number').value=r.order||'';$('tx-tracking').value=r.trackingNumber||'';
     restoreCurrency(r);
     if(r.type==='Reembolso'&&['custom','custom-percent'].includes(r.refundMode)){restoreCustomRefund(r);}else if(r.type==='Reembolso'&&r.refundMode==='fee20')chooseFeeOnly();else choosePercent(r.percent);
+    $('tx-reason').value=r.type==='Cancelación'?transactionReason(r):'';
     $('tx-status').value=r.status;populateNotes(r.notes);$('tx-final-text').value=r.finalText||'';$('tx-final-text').dataset.motive=formatMotive(r.notes);$('tx-final-text').readOnly=true;
     $('tx-solution').value=r.solution||suggestedSolution(r.type,r.percent,r.refundMode,r.baseCents);
     const automaticSolution=/^Reembolso (?:del|de) [\d.,]+%(?: \([^()\n]+\))?(?:\n[^\n]+)?$/.test(r.solution||'');
