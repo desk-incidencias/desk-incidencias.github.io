@@ -963,8 +963,41 @@
     if(ok){toast(html?'Fila copiada · haz un clic en la celda y pega con Ctrl + V':'Copiado · pégalo con Ctrl + V');return true;}
     $('fallback-text').value=text;$('fallback-dialog').showModal();$('fallback-text').focus();$('fallback-text').select();toast('Selecciona el contenido y cópialo manualmente',true);return false;
   }
+  let navigationReady=false;
+  function clearPageWorkingData(page){
+    if(page==='plantillas')clearManagementData(true);
+    else if(page==='logistica')clearIncompleteForm();
+    else if(page==='movimientos'){
+      transactionDrafts.clear();
+      clearTransactionForm(true);
+      state.historySearch='';state.historyBrand='';state.historyType='';state.historyDate='';state.historyLimit=100;
+      state.cashDate=today();state.moneyTab='dia';moneyTabChange('dia');
+    }else if(page==='tips'){
+      $('tips-brand').value='';resetTips();
+    }else if(page==='tiendas'){
+      $('stores-select').value='';editingStoreId=null;renderStores();
+    }else if(page==='resumen'){
+      $('summary-period').value='month';$('summary-date').value=today();
+      $('summary-store').value='';$('summary-measure').value='cents';
+    }
+  }
+  function clearNavigationDialogs(){
+    for(const dialog of document.querySelectorAll('dialog[open]')){
+      dialog.close();
+      for(const form of dialog.querySelectorAll('form'))form.reset();
+      for(const field of dialog.querySelectorAll('textarea')){field.value='';field.readOnly=true;}
+    }
+    editingTipId=null;editingStoreId=null;editingCountryId=null;editingReasonId=null;
+    libraryForm={kind:'templates',id:null};
+  }
   function pageGo(page){
     if(!['movimientos','plantillas','logistica','resumen','tips','tiendas'].includes(page))page='plantillas';
+    if(navigationReady&&page!==state.page){
+      clearNavigationDialogs();
+      clearPageWorkingData(state.page);
+      clearPageWorkingData(page);
+    }
+    navigationReady=true;
     state.page=page;
     document.querySelectorAll('.view').forEach(el=>{el.hidden=el.id!==`view-${page}`;});
     document.querySelectorAll('[data-nav]').forEach(button=>{
@@ -1248,10 +1281,10 @@
     $('tx-date').value=today();$('tx-brand').value=preserve?($('tx-brand').value||activeStores()[0]?.id||''):(activeStores()[0]?.id||'');
     chooseTxType(preserve?state.txType:'Cancelación');choosePercent(100);renderAmountPreview();
   }
-  function clearTransactionForm(){
+  function clearTransactionForm(quiet=false){
     resetForm(true);$('tx-date').value=today();$('tx-brand').value='';
     document.querySelectorAll('[data-tx-copy-field]').forEach(box=>box.checked=true);
-    state.solutionManual=true;$('tx-solution').value='';renderAmountPreview();toast('Formulario limpiado completamente');
+    state.solutionManual=true;$('tx-solution').value='';renderAmountPreview();if(quiet!==true)toast('Formulario limpiado completamente');
   }
   async function saveTransaction(ev){
     ev.preventDefault();if(cloudConfigured&&!cloudApi){toast('Inicia sesión con Google para guardar.',true);return;}
@@ -1607,7 +1640,7 @@
     $(missing[0]).focus();
     return false;
   }
-  function clearManagementData(){
+  function clearManagementData(quiet=false){
     for(const id of ['answer-draft','product-draft']){
       $(id).value='';
       $(id).readOnly=true;
@@ -1622,7 +1655,7 @@
     $('compose-text').readOnly=true;
     for(const box of document.querySelectorAll('[data-management-copy]'))box.checked=true;
     renderLibraries();
-    toast('Datos limpiados');
+    if(quiet!==true)toast('Datos limpiados');
   }
   async function copyManagementForm(){
     if(!validateRequiredFields([['management-name','Nombre del cliente'],['management-order-date','Fecha del pedido'],['management-tracking','Número de seguimiento'],['library-templates','Respuesta'],['answer-draft','Texto de la respuesta'],['management-status','Estado'],['library-products','Repuesto'],['library-quantity','Cantidad'],['product-draft','Texto de productos']]))return;
