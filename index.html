@@ -98,7 +98,7 @@
 .summary-pie-svg{width:100%;max-width:360px;display:block;margin:auto}.summary-pie-label{fill:#263956;font-size:12px;font-weight:800}.summary-ring-layout{grid-template-columns:minmax(230px,360px) minmax(0,1fr);gap:clamp(10px,4vw,42px);margin-top:12px}.summary-dashboard .cancellations{background:#5574f6}.summary-dashboard .refunds{background:#14cbb8}
 #summary-bars{background:linear-gradient(150deg,#172657,#202e72);color:#fff;border-color:#21316f}#summary-bars .summary-eyebrow{color:#a7b7ef}#summary-bars .summary-period-badge{background:#ffffff16;color:#e8eeff}#summary-bars .summary-description,#summary-bars .summary-key,#summary-bars .summary-empty{color:#d9e2ff}.summary-columns-scroll{overflow-x:auto;margin-top:14px;scrollbar-color:#6476b2 #192655}.summary-columns-svg{display:block;width:100%;height:auto;max-height:370px;overflow:visible}.summary-columns-svg text{fill:#d9e2ff;font-size:11px;font-weight:600}.summary-columns-svg .summary-column-value{fill:#fff;font-size:10px;font-weight:800}.summary-gridline{stroke:#dce4ff;stroke-opacity:.28}.summary-figures{margin-top:10px;color:#e1e8ff;font-size:12px}.summary-figures summary{cursor:pointer;width:max-content;padding:5px 0}.summary-figures table{width:100%;border-collapse:collapse;margin-top:8px}.summary-figures th,.summary-figures td{padding:8px;text-align:left;border-bottom:1px solid #ffffff25}.summary-figures td{font-variant-numeric:tabular-nums}@media(max-width:680px){.summary-ring-layout{grid-template-columns:1fr}.summary-pie-svg{max-width:290px}}
 </style><style>.library-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.65fr);gap:10px;align-items:end}@media(max-width:420px){.library-filters{grid-template-columns:1fr}}</style><style>.country-actions{margin-top:7px}.country-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.country-label label{color:#536c6b;font-size:11.5px;font-weight:780}</style><style>#slack-report-dialog{max-width:1100px;width:calc(100% - 24px)}.stores-products-table{min-width:480px}.stores-products-table td{white-space:normal}.stores-products-table .library-actions{flex-wrap:nowrap}</style>
-<style>.management-nav{position:relative}.incident-submenu{display:grid;gap:4px;padding:6px 0 6px 12px}.incident-submenu .nav-btn{font-size:11px;padding:10px}.management-middle{display:grid;gap:18px;min-width:0}.logistics-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;align-items:start}.logistics-form{display:grid;gap:12px}.logistics-form input,.logistics-form textarea,.logistics-form select{width:100%;padding:10px}.logistics-form textarea{min-height:140px}#incomplete-report-dialog{max-width:1100px;width:calc(100% - 24px)}#incomplete-report-dialog .modal-content{display:grid;gap:14px}.custom-refund-entry{padding:12px;background:#f1f9f5;border:1px solid #d4e7de;border-radius:10px;margin-top:12px}.custom-refund-entry input{padding:10px;width:100%}@media(max-width:1000px){.logistics-layout{grid-template-columns:1fr}}@media(max-width:730px){.incident-submenu{position:absolute;bottom:100%;left:0;min-width:230px;background:#10363b;border-radius:12px;padding:8px;z-index:20}}</style><style>.logistics-layout{grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) minmax(0,1fr)}.logistics-records-panel{grid-column:1/-1}#incomplete-product-quantity{max-width:85px}@media(max-width:1150px){.logistics-layout{grid-template-columns:1fr}.logistics-records-panel{grid-column:auto}}</style></head>
+<style>.management-nav{position:relative}.incident-submenu{display:grid;gap:4px;padding:6px 0 6px 12px}.incident-submenu .nav-btn{font-size:11px;padding:10px}.management-middle{display:grid;gap:18px;min-width:0}.logistics-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;align-items:start}.logistics-form{display:grid;gap:12px}.logistics-form input,.logistics-form textarea,.logistics-form select{width:100%;padding:10px}.logistics-form textarea{min-height:140px}#incomplete-report-dialog{max-width:1100px;width:calc(100% - 24px)}#incomplete-report-dialog .modal-content{display:grid;gap:14px}.custom-refund-entry{padding:12px;background:#f1f9f5;border:1px solid #d4e7de;border-radius:10px;margin-top:12px}.custom-refund-entry input{padding:10px;width:100%}@media(max-width:1000px){.logistics-layout{grid-template-columns:1fr}}@media(max-width:730px){.incident-submenu{position:absolute;bottom:100%;left:0;min-width:230px;background:#10363b;border-radius:12px;padding:8px;z-index:20}}</style><style>.logistics-layout{grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) minmax(0,1fr)}.logistics-records-panel{grid-column:1/-1}#incomplete-product-quantity{max-width:85px}@media(max-width:1150px){.logistics-layout{grid-template-columns:1fr}.logistics-records-panel{grid-column:auto}}</style><style>.incident-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:22px;align-items:start}.incident-workspace #incomplete-catalog{min-width:0}@media(max-width:850px){.incident-workspace{grid-template-columns:1fr}}</style></head>
 <body>
 <div class="app-shell" hidden inert>
   <aside class="sidebar">
@@ -108,7 +108,7 @@
     </a>
     <p class="nav-eyebrow">ESPACIO DE TRABAJO</p>
     <nav aria-label="Secciones" class="side-nav">
-      <div class="management-nav"><button id="management-menu" class="nav-btn" type="button" aria-expanded="false" aria-controls="management-submenu"><span class="nav-symbol">▤</span><span>Gestión Incidencias</span></button><div id="management-submenu" class="incident-submenu" hidden><button class="nav-btn" data-nav="plantillas">1. Fabricación / Calidad</button><button class="nav-btn" data-nav="logistica">2. Logística / Envíos</button></div></div>
+      <button id="management-menu" class="nav-btn" type="button" data-nav="plantillas"><span class="nav-symbol">▤</span><span>Gestión Incidencias</span></button>
       <button class="nav-btn" data-nav="tiendas"><span class="nav-symbol">▦</span><span>Tiendas</span></button>
       <button class="nav-btn" data-nav="tips"><span class="nav-symbol">✎</span><span>Tips Plantillas</span></button>
       <button class="nav-btn" data-nav="movimientos"><span class="nav-symbol">◫</span><span>Cancelaciones y reembolsos</span></button>
@@ -131,7 +131,39 @@
     </header>
     <main id="main-content">
 <section class="view" id="view-plantillas" aria-labelledby="management-title" hidden>
-  <div class="section-intro"><div><h1 id="management-title">Fabricación / <span class="accent-text">Calidad</span></h1><p>Selecciona una respuesta o combina varios repuestos para preparar tu texto.</p></div><button id="management-clear-all" class="btn btn-outline" type="button">Limpiar datos</button></div>
+  <div class="section-intro"><div><h1 id="management-title">Gestión <span class="accent-text">Incidencias</span></h1><p>Selecciona el tipo de incidencia y los repuestos para preparar tu texto.</p></div><button id="incomplete-clear" class="btn btn-outline" type="button">Limpiar datos</button></div>
+  <div class="incident-workspace">
+    <article id="incomplete-catalog" class="card-panel library-panel">
+      <h2>Catálogo de repuestos</h2>
+      <button id="incomplete-response-new" class="btn btn-primary" type="button">＋ Nuevo tipo de incidencia</button>
+      <label for="incomplete-response-search">Buscar tipos de incidencia</label><input id="incomplete-response-search" type="search" placeholder="Escribe para filtrar la lista…">
+      <label for="incomplete-response-select">Tipo de incidencia</label><select id="incomplete-response-select"></select>
+      <div class="library-actions"><button id="incomplete-response-edit" class="btn btn-outline" type="button" disabled>Modificar</button><button id="incomplete-response-delete" class="btn btn-ghost" type="button" disabled>Eliminar</button></div>
+      <label for="incomplete-detail">Texto de la respuesta</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
+      <small>Haz doble clic en el texto de la respuesta para editar. Haz clic fuera del cuadro para bloquearlo.</small>
+      <div class="library-filters">
+        <div class="field"><label for="incomplete-product-store">Tienda</label><select id="incomplete-product-store"></select></div>
+        <div class="field"><label for="incomplete-product-search">Buscar repuestos</label><input id="incomplete-product-search" type="search" placeholder="Escribe para filtrar la lista…"></div>
+      </div>
+      <label for="incomplete-product-select">Repuesto</label><select id="incomplete-product-select"></select>
+      <div class="library-actions"><label for="incomplete-product-quantity">Cantidad</label><input id="incomplete-product-quantity" type="number" min="1" max="9999" value="1"><button id="incomplete-product-add" class="btn btn-outline" type="button">Añadir</button></div>
+      <label for="incomplete-product-draft">Texto de productos</label><textarea id="incomplete-product-draft" maxlength="12000" readonly></textarea>
+      <button id="incomplete-product-clear" class="btn btn-ghost" type="button">Limpiar texto</button>
+      <label for="incomplete-status">Estado</label><select id="incomplete-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
+      <small>Haz doble clic para editar. Haz clic fuera del cuadro para bloquear el texto.</small>
+    </article>
+    <aside class="card-panel management-copy-panel">
+      <h2>Copiar a tu hoja</h2><p>Marca los datos que quieres pegar, en este orden.</p>
+      <label><input type="checkbox" data-incomplete-copy="detail" checked> Texto de la respuesta</label>
+      <label><input type="checkbox" data-incomplete-copy="status" checked> Estado</label>
+      <label><input type="checkbox" data-incomplete-copy="products" checked> Texto de productos</label>
+      <button id="incomplete-copy-form" class="btn btn-primary" type="button">Copiar texto</button>
+      <small>Cada dato marcado se pega en una columna. Los datos permanecen en el formulario después de copiar.</small>
+    </aside>
+  </div>
+</section>
+<div id="retired-management-controls" hidden inert>
+  <div class="section-intro"><div><h1 id="retired-management-title">Fabricación / <span class="accent-text">Calidad</span></h1><p>Selecciona una respuesta o combina varios repuestos para preparar tu texto.</p></div><button id="management-clear-all" class="btn btn-outline" type="button">Limpiar datos</button></div>
   <div class="management-grid">
     <article class="card-panel library-panel">
       <h2>Biblioteca de respuestas</h2>
@@ -178,21 +210,15 @@
 
     </article>
   </div>
-</section>
-<section class="view" id="view-logistica" aria-labelledby="incomplete-title" hidden>
-  <div class="section-intro"><div><h1 id="incomplete-title">Pedidos <span class="accent-text">Incompletos</span></h1><p>Registra los pedidos y prepara el reporte del día.</p></div><button id="incomplete-clear" class="btn btn-outline" type="button">Limpiar datos</button></div>
+</div>
+<div id="retired-logistics-controls" hidden inert>
+  <div class="section-intro"><div><h1 id="incomplete-title">Pedidos <span class="accent-text">Incompletos</span></h1><p>Registra los pedidos y prepara el reporte del día.</p></div></div>
   <div class="logistics-layout">
     <form id="incomplete-form" class="card-panel library-panel logistics-form" novalidate>
       <h2 id="incomplete-form-title">Pedidos incompletos</h2>
-      <button id="incomplete-response-new" class="btn btn-primary" type="button">＋ Nuevo tipo de incidencia</button>
       <label for="incomplete-store">Tienda</label><select id="incomplete-store"></select>
       <label for="incomplete-number">Número del pedido</label><input id="incomplete-number" type="text" maxlength="200">
       <label for="incomplete-date">Fecha del sistema</label><input id="incomplete-date" type="date" readonly>
-      <label for="incomplete-status">Estado</label><select id="incomplete-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
-      <label for="incomplete-response-search">Buscar tipos de incidencia</label><input id="incomplete-response-search" type="search" placeholder="Escribe para filtrar la lista…">
-      <label for="incomplete-response-select">Tipo de incidencia</label><select id="incomplete-response-select"></select>
-      <div class="library-actions"><button id="incomplete-response-edit" class="btn btn-outline" type="button" disabled>Modificar</button><button id="incomplete-response-delete" class="btn btn-ghost" type="button" disabled>Eliminar</button></div>
-      <label for="incomplete-detail">Texto de la respuesta</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
       <small>Haz doble clic para editar. Haz clic fuera del formulario para bloquear el texto.</small>
     </form>
     <div class="management-middle" id="incomplete-middle">
@@ -202,31 +228,10 @@
       <label for="incomplete-order-date">Fecha del pedido</label><input id="incomplete-order-date" form="incomplete-form" type="date">
       <label for="incomplete-tracking">Número de seguimiento</label><input id="incomplete-tracking" form="incomplete-form" type="text" maxlength="200">
     </article>
-    <aside class="card-panel management-copy-panel">
-      <h2>Copiar a tu hoja</h2><p>Marca los datos que quieres pegar, en este orden.</p>
-      <label><input type="checkbox" data-incomplete-copy="name" checked> Nombre del cliente</label>
-      <label><input type="checkbox" data-incomplete-copy="orderDate" checked> Fecha del pedido</label>
-      <label><input type="checkbox" data-incomplete-copy="tracking" checked> Número de seguimiento</label>
-      <label><input type="checkbox" data-incomplete-copy="detail" checked> Texto de la respuesta</label>
-      <label><input type="checkbox" data-incomplete-copy="status" checked> Estado</label>
-      <label><input type="checkbox" data-incomplete-copy="products" checked> Texto de productos</label>
-      <button id="incomplete-copy-form" class="btn btn-primary" type="button">Copiar texto</button>
-      <small>Cada dato marcado se pega en una columna. Los datos permanecen en el formulario después de copiar.</small>
-    </aside>
+
     </div>
     <div class="management-middle" id="incomplete-catalog-column">
-    <article id="incomplete-catalog" class="card-panel library-panel">
-      <h2>Catálogo de repuestos</h2>
-      <div class="library-filters">
-        <div class="field"><label for="incomplete-product-store">Tienda</label><select id="incomplete-product-store"></select></div>
-        <div class="field"><label for="incomplete-product-search">Buscar repuestos</label><input id="incomplete-product-search" type="search" placeholder="Escribe para filtrar la lista…"></div>
-      </div>
-      <label for="incomplete-product-select">Repuesto</label><select id="incomplete-product-select"></select>
-      <div class="library-actions"><label for="incomplete-product-quantity">Cantidad</label><input id="incomplete-product-quantity" type="number" min="1" max="9999" value="1"><button id="incomplete-product-add" class="btn btn-outline" type="button">Añadir</button></div>
-      <label for="incomplete-product-draft">Texto de productos</label><textarea id="incomplete-product-draft" maxlength="12000" readonly></textarea>
-      <button id="incomplete-product-clear" class="btn btn-ghost" type="button">Limpiar texto</button>
-      <small>Haz doble clic para editar. Haz clic fuera del cuadro para bloquear el texto.</small>
-    </article>
+
       <button id="incomplete-save" class="btn btn-primary" type="submit" form="incomplete-form">Guardar registro</button>
     </div>
     <article class="card-panel library-panel logistics-records-panel"><h2>Pedidos registrados</h2>
@@ -234,7 +239,7 @@
       <div id="incomplete-records" class="table-scroll"></div>
     </article>
   </div>
-</section>
+</div>
 <dialog id="incomplete-report-dialog" class="modal" aria-labelledby="incomplete-report-title">
   <div class="modal-content">
     <div class="modal-head"><h2 id="incomplete-report-title">Reporte de pedidos incompletos</h2><button id="incomplete-report-close" class="icon-dismiss" type="button" aria-label="Cerrar reporte de pedidos incompletos">✕</button></div>
@@ -965,7 +970,7 @@
   }
   let navigationReady=false;
   function clearPageWorkingData(page){
-    if(page==='plantillas')clearManagementData(true);
+    if(page==='plantillas'){clearManagementData(true);clearIncompleteForm();}
     else if(page==='logistica')clearIncompleteForm();
     else if(page==='movimientos'){
       transactionDrafts.clear();
@@ -973,7 +978,7 @@
       state.historySearch='';state.historyBrand='';state.historyType='';state.historyDate='';state.historyLimit=100;
       state.cashDate=today();state.moneyTab='dia';moneyTabChange('dia');
     }else if(page==='tips'){
-      $('tips-brand').value='';resetTips();
+      resetTips();
     }else if(page==='tiendas'){
       $('stores-select').value='';editingStoreId=null;renderStores();
     }else if(page==='resumen'){
@@ -991,7 +996,8 @@
     libraryForm={kind:'templates',id:null};
   }
   function pageGo(page){
-    if(!['movimientos','plantillas','logistica','resumen','tips','tiendas'].includes(page))page='plantillas';
+    if(page==='logistica')page='plantillas';
+    if(!['movimientos','plantillas','resumen','tips','tiendas'].includes(page))page='plantillas';
     if(navigationReady&&page!==state.page){
       clearNavigationDialogs();
       clearPageWorkingData(state.page);
@@ -1005,17 +1011,16 @@
       button.classList.toggle('active',active);
       if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
     });
-    const titles={movimientos:'Cancelaciones y reembolsos',plantillas:'Fabricación / Calidad',logistica:'Pedidos Incompletos',resumen:'Resumen',tips:'Tips Plantillas',tiendas:'Tiendas'};
+    const titles={movimientos:'Cancelaciones y reembolsos',plantillas:'Gestión Incidencias',resumen:'Resumen',tips:'Tips Plantillas',tiendas:'Tiendas'};
     $('top-section-name').textContent=titles[page];
     document.title=titles[page]+' · Desk Incidencias';
     if(page==='movimientos')renderMoney();
     if(page==='resumen')renderSummary();
     if(page==='tips')renderTips();
     if(page==='tiendas')renderStores();
-    if(page==='logistica')renderIncompleteOrders();
-    const managementActive=page==='plantillas'||page==='logistica';
+    if(page==='plantillas'){renderIncompleteResponses();renderIncompleteProducts();}
+    const managementActive=page==='plantillas';
     $('management-menu').classList.toggle('active',managementActive);
-    if(managementActive){$('management-submenu').hidden=false;$('management-menu').setAttribute('aria-expanded','true');}
     if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
     window.scrollTo({top:0,behavior:'instant'});
   }
@@ -2030,14 +2035,12 @@
     ]);
   }
   async function copyIncompleteForm(){
-    if(!validateIncompleteFields())return;
-    const fields={
-      name:$('incomplete-name').value,orderDate:dateForExcel($('incomplete-order-date').value),
-      tracking:$('incomplete-tracking').value,detail:$('incomplete-detail').value,
-      status:$('incomplete-status').value,products:$('incomplete-product-draft').value
-    };
-    const columns=Array.from(document.querySelectorAll('[data-incomplete-copy]:checked'),box=>box.dataset.incompleteCopy);
+    const fields={detail:$('incomplete-detail').value,status:$('incomplete-status').value,products:$('incomplete-product-draft').value};
+    const labels={detail:'Texto de la respuesta',status:'Estado',products:'Texto de productos'};
+    const ids={detail:'incomplete-detail',status:'incomplete-status',products:'incomplete-product-draft'};
+    const columns=Array.from(document.querySelectorAll('[data-incomplete-copy]:checked'),box=>box.dataset.incompleteCopy).filter(key=>Object.hasOwn(fields,key));
     if(!columns.length){toast('Marca al menos un dato para copiar.',true);return;}
+    if(!validateRequiredFields(columns.map(key=>[ids[key],labels[key]])))return;
     $('incomplete-copy-form').disabled=true;
     try{await copyCells(columns.map(key=>fields[key]));}
     finally{$('incomplete-copy-form').disabled=false;}
@@ -2107,7 +2110,7 @@
     incompleteRevision++;
     incompleteEditingId=null;
     $('incomplete-form').reset();
-    $('incomplete-detail').readOnly=true;
+    $('incomplete-detail').value='';$('incomplete-detail').readOnly=true;$('incomplete-status').value='';
     incompletePartCart=[];
     $('incomplete-response-search').value='';$('incomplete-response-select').value='';renderIncompleteResponses();
     for(const id of ['incomplete-product-search','incomplete-product-store','incomplete-product-select','incomplete-product-draft'])$(id).value='';
@@ -2230,7 +2233,7 @@
     const detail=$('incomplete-detail');
     detail.addEventListener('dblclick',()=>{detail.readOnly=false;detail.focus();});
     document.addEventListener('click',event=>{
-      if(!event.target.closest('#incomplete-form'))detail.readOnly=true;
+      if(!event.target.closest('#incomplete-catalog')||!event.target.closest('input,textarea,select,button,label,a'))detail.readOnly=true;
     });
     $('incomplete-form').addEventListener('submit',saveIncompleteOrder);
     $('incomplete-clear').addEventListener('click',clearIncompleteForm);
@@ -2251,12 +2254,7 @@
   }
 
   function bindEvents(){
-    const toggleManagementMenu=()=>{
-      $('management-submenu').hidden=!$('management-submenu').hidden;
-      $('management-menu').setAttribute('aria-expanded',String(!$('management-submenu').hidden));
-    };
-    $('management-menu').addEventListener('click',toggleManagementMenu);
-    $('management-menu').addEventListener('contextmenu',event=>{event.preventDefault();$('management-submenu').hidden=false;$('management-menu').setAttribute('aria-expanded','true');});
+
     bindIncompleteOrders();
     bindSummary();
     $('slack-report-close').addEventListener('click',()=>$('slack-report-dialog').close());
