@@ -98,18 +98,18 @@
 .summary-pie-svg{width:100%;max-width:360px;display:block;margin:auto}.summary-pie-label{fill:#263956;font-size:12px;font-weight:800}.summary-ring-layout{grid-template-columns:minmax(230px,360px) minmax(0,1fr);gap:clamp(10px,4vw,42px);margin-top:12px}.summary-dashboard .cancellations{background:#5574f6}.summary-dashboard .refunds{background:#14cbb8}
 #summary-bars{background:linear-gradient(150deg,#172657,#202e72);color:#fff;border-color:#21316f}#summary-bars .summary-eyebrow{color:#a7b7ef}#summary-bars .summary-period-badge{background:#ffffff16;color:#e8eeff}#summary-bars .summary-description,#summary-bars .summary-key,#summary-bars .summary-empty{color:#d9e2ff}.summary-columns-scroll{overflow-x:auto;margin-top:14px;scrollbar-color:#6476b2 #192655}.summary-columns-svg{display:block;width:100%;height:auto;max-height:370px;overflow:visible}.summary-columns-svg text{fill:#d9e2ff;font-size:11px;font-weight:600}.summary-columns-svg .summary-column-value{fill:#fff;font-size:10px;font-weight:800}.summary-gridline{stroke:#dce4ff;stroke-opacity:.28}.summary-figures{margin-top:10px;color:#e1e8ff;font-size:12px}.summary-figures summary{cursor:pointer;width:max-content;padding:5px 0}.summary-figures table{width:100%;border-collapse:collapse;margin-top:8px}.summary-figures th,.summary-figures td{padding:8px;text-align:left;border-bottom:1px solid #ffffff25}.summary-figures td{font-variant-numeric:tabular-nums}@media(max-width:680px){.summary-ring-layout{grid-template-columns:1fr}.summary-pie-svg{max-width:290px}}
 </style><style>.library-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.65fr);gap:10px;align-items:end}@media(max-width:420px){.library-filters{grid-template-columns:1fr}}</style><style>.country-actions{margin-top:7px}.country-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.country-label label{color:#536c6b;font-size:11.5px;font-weight:780}</style><style>#slack-report-dialog{max-width:1100px;width:calc(100% - 24px)}.stores-products-table{min-width:480px}.stores-products-table td{white-space:normal}.stores-products-table .library-actions{flex-wrap:nowrap}</style>
-<style>.management-nav{position:relative}.incident-submenu{display:grid;gap:4px;padding:6px 0 6px 12px}.incident-submenu .nav-btn{font-size:11px;padding:10px}.management-middle{display:grid;gap:18px;min-width:0}.logistics-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;align-items:start}.logistics-form{display:grid;gap:12px}.logistics-form input,.logistics-form textarea,.logistics-form select{width:100%;padding:10px}.logistics-form textarea{min-height:140px}#incomplete-report-dialog{max-width:1100px;width:calc(100% - 24px)}#incomplete-report-dialog .modal-content{display:grid;gap:14px}.custom-refund-entry{padding:12px;background:#f1f9f5;border:1px solid #d4e7de;border-radius:10px;margin-top:12px}.custom-refund-entry input{padding:10px;width:100%}@media(max-width:1000px){.logistics-layout{grid-template-columns:1fr}}@media(max-width:730px){.incident-submenu{position:absolute;bottom:100%;left:0;min-width:230px;background:#10363b;border-radius:12px;padding:8px;z-index:20}}</style><style>.logistics-layout{grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) minmax(0,1fr)}.logistics-records-panel{grid-column:1/-1}#incomplete-product-quantity{max-width:85px}@media(max-width:1150px){.logistics-layout{grid-template-columns:1fr}.logistics-records-panel{grid-column:auto}}</style><style>.incident-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:22px;align-items:start}.incident-workspace #incomplete-catalog{min-width:0}@media(max-width:850px){.incident-workspace{grid-template-columns:1fr}}</style></head>
+<style>.management-nav{position:relative}.incident-submenu{display:grid;gap:4px;padding:6px 0 6px 12px}.incident-submenu .nav-btn{font-size:11px;padding:10px}.management-middle{display:grid;gap:18px;min-width:0}.logistics-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;align-items:start}.logistics-form{display:grid;gap:12px}.logistics-form input,.logistics-form textarea,.logistics-form select{width:100%;padding:10px}.logistics-form textarea{min-height:140px}#incomplete-report-dialog{max-width:1100px;width:calc(100% - 24px)}#incomplete-report-dialog .modal-content{display:grid;gap:14px}.custom-refund-entry{padding:12px;background:#f1f9f5;border:1px solid #d4e7de;border-radius:10px;margin-top:12px}.custom-refund-entry input{padding:10px;width:100%}@media(max-width:1000px){.logistics-layout{grid-template-columns:1fr}}@media(max-width:730px){.incident-submenu{position:absolute;bottom:100%;left:0;min-width:230px;background:#10363b;border-radius:12px;padding:8px;z-index:20}}</style><style>.logistics-layout{grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) minmax(0,1fr)}.logistics-records-panel{grid-column:1/-1}#incomplete-product-quantity{max-width:85px}@media(max-width:1150px){.logistics-layout{grid-template-columns:1fr}.logistics-records-panel{grid-column:auto}}</style><style>.incident-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:22px;align-items:start}.incident-workspace #incomplete-catalog{min-width:0}@media(max-width:850px){.incident-workspace{grid-template-columns:1fr}}</style><style>.editable-combo{position:relative;width:100%;min-width:0}.editable-combo>input{width:100%;min-height:44px;padding:10px 44px 10px 12px;border:1px solid #d7e2df;border-radius:10px;background:#fff;color:#173e42;font:inherit;line-height:1.4}.combo-toggle{position:absolute;right:4px;top:4px;bottom:4px;width:36px;border:0;border-radius:8px;background:transparent;color:#426261;cursor:pointer}.combo-options{position:absolute;top:100%;left:0;right:0;margin-top:4px;max-height:260px;overflow:auto;z-index:70;border:1px solid #cfdfdc;border-radius:12px;background:white;box-shadow:0 12px 30px #173e3620;padding:5px}.combo-option{display:block;text-align:left;width:100%;border:0;background:transparent;padding:11px 12px;border-radius:7px;color:#193b3e;cursor:pointer;white-space:normal;line-height:1.4}.combo-option:hover,.combo-option.keyboard-active{background:#e6f7f0}.combo-option[aria-selected="true"]{font-weight:750;color:#087a67}.combo-empty{padding:12px;color:#69807c}.incident-workspace .library-filters,.tips-filters{grid-template-columns:1fr}.order-search-panel{display:flex;gap:14px;align-items:end;flex-wrap:wrap;padding:18px}.order-search-panel .field{flex:1;min-width:180px}.order-search-panel small{width:100%;color:#69807c}.order-search-panel .btn{width:auto}</style><style>#tips-draft,#incomplete-detail,#incomplete-product-draft,#tx-final-text{background:#fff;border-color:#d7e2df;box-shadow:none}#tips-draft:focus,#incomplete-detail:focus,#incomplete-product-draft:focus,#tx-final-text:focus{border-color:#13a58a;box-shadow:0 0 0 2px #13a58a18}</style></head>
 <body>
 <div class="app-shell" hidden inert>
   <aside class="sidebar">
     <a class="brand" href="#plantillas" aria-label="Inicio de Desk Incidencias">
       <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><rect x="3" y="3" width="30" height="30" rx="10" fill="#54D6BB"/><path d="m11 19 5 5 9-12" stroke="#0B353B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="brand-text"><strong>Desk <span>Incidencias</span></strong><small>OASIS · BIOPETS</small></span>
+      <span class="brand-text"><strong>Desk <span>Incidencias</span></strong><small>OASIS · BIOPETS · ALIVA</small></span>
     </a>
     <p class="nav-eyebrow">ESPACIO DE TRABAJO</p>
     <nav aria-label="Secciones" class="side-nav">
-      <button id="management-menu" class="nav-btn" type="button" data-nav="plantillas"><span class="nav-symbol">▤</span><span>Gestión Incidencias</span></button>
       <button class="nav-btn" data-nav="tiendas"><span class="nav-symbol">▦</span><span>Tiendas</span></button>
+      <button id="management-menu" class="nav-btn" type="button" data-nav="plantillas"><span class="nav-symbol">▤</span><span>Gestión Incidencias</span></button>
       <button class="nav-btn" data-nav="tips"><span class="nav-symbol">✎</span><span>Tips Plantillas</span></button>
       <button class="nav-btn" data-nav="movimientos"><span class="nav-symbol">◫</span><span>Cancelaciones y reembolsos</span></button>
       <button class="nav-btn" data-nav="resumen"><span class="nav-symbol">▥</span><span>Resumen</span></button>
@@ -136,21 +136,21 @@
     <article id="incomplete-catalog" class="card-panel library-panel">
       <h2>Catálogo de repuestos</h2>
       <button id="incomplete-response-new" class="btn btn-primary" type="button">＋ Nuevo tipo de incidencia</button>
-      <label for="incomplete-response-search">Buscar tipos de incidencia</label><input id="incomplete-response-search" type="search" placeholder="Escribe para filtrar la lista…">
+      <input id="incomplete-response-search" type="hidden" placeholder="Escribe para filtrar la lista…">
       <label for="incomplete-response-select">Tipo de incidencia</label><select id="incomplete-response-select"></select>
       <div class="library-actions"><button id="incomplete-response-edit" class="btn btn-outline" type="button" disabled>Modificar</button><button id="incomplete-response-delete" class="btn btn-ghost" type="button" disabled>Eliminar</button></div>
-      <label for="incomplete-detail">Texto de la respuesta</label><textarea id="incomplete-detail" maxlength="5000" readonly></textarea>
-      <small>Haz doble clic en el texto de la respuesta para editar. Haz clic fuera del cuadro para bloquearlo.</small>
+      <label for="incomplete-detail">Texto de la respuesta</label><textarea id="incomplete-detail" maxlength="5000"></textarea>
+      <small>Puedes editar el texto directamente.</small>
       <div class="library-filters">
         <div class="field"><label for="incomplete-product-store">Tienda</label><select id="incomplete-product-store"></select></div>
-        <div class="field"><label for="incomplete-product-search">Buscar repuestos</label><input id="incomplete-product-search" type="search" placeholder="Escribe para filtrar la lista…"></div>
+        <div class="field" hidden><input id="incomplete-product-search" type="hidden" placeholder="Escribe para filtrar la lista…"></div>
       </div>
       <label for="incomplete-product-select">Repuesto</label><select id="incomplete-product-select"></select>
       <div class="library-actions"><label for="incomplete-product-quantity">Cantidad</label><input id="incomplete-product-quantity" type="number" min="1" max="9999" value="1"><button id="incomplete-product-add" class="btn btn-outline" type="button">Añadir</button></div>
-      <label for="incomplete-product-draft">Texto de productos</label><textarea id="incomplete-product-draft" maxlength="12000" readonly></textarea>
+      <label for="incomplete-product-draft">Texto de productos</label><textarea id="incomplete-product-draft" maxlength="12000"></textarea>
       <button id="incomplete-product-clear" class="btn btn-ghost" type="button">Limpiar texto</button>
       <label for="incomplete-status">Estado</label><select id="incomplete-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
-      <small>Haz doble clic para editar. Haz clic fuera del cuadro para bloquear el texto.</small>
+      <small>Puedes editar el texto directamente.</small>
     </article>
     <aside class="card-panel management-copy-panel">
       <h2>Copiar a tu hoja</h2><p>Marca los datos que quieres pegar, en este orden.</p>
@@ -172,9 +172,9 @@
       <label for="library-templates">Respuesta</label><select id="library-templates"></select>
       <div class="library-actions"><button class="btn btn-outline" type="button" data-library-edit="templates">Modificar</button><button class="btn btn-ghost" type="button" data-library-delete="templates">Eliminar</button></div>
       <label for="management-status">Estado</label><select id="management-status"><option value="">Selecciona un estado</option><option>Pendiente</option><option>Resuelto</option><option>Esperar</option></select>
-      <label for="answer-draft">Texto de la respuesta</label><textarea id="answer-draft" readonly placeholder="Selecciona una respuesta"></textarea>
+      <label for="answer-draft">Texto de la respuesta</label><textarea id="answer-draft" placeholder="Selecciona una respuesta"></textarea>
       <div class="library-actions"><button class="btn btn-ghost" type="button" data-draft-clear="answer-draft">Limpiar texto</button></div>
-      <small>Haz doble clic para editar. Haz clic en un espacio vacío del formulario para bloquear el texto.</small>
+      <small>Puedes editar el texto directamente.</small>
 
     </article>
     <div class="management-middle">
@@ -204,9 +204,9 @@
       </div>
       <label for="library-products">Repuesto</label><select id="library-products"></select>
       <div class="library-actions"><label for="library-quantity">Cantidad</label><input id="library-quantity" type="number" min="1" max="9999" value="1"><button id="library-add-quantity" class="btn btn-outline">Añadir</button></div>
-      <label for="product-draft">Texto de productos</label><textarea id="product-draft" readonly placeholder="Añade uno o varios repuestos"></textarea>
+      <label for="product-draft">Texto de productos</label><textarea id="product-draft" placeholder="Añade uno o varios repuestos"></textarea>
       <div class="library-actions"><button class="btn btn-ghost" type="button" data-draft-clear="product-draft">Limpiar texto</button></div>
-      <small>Haz doble clic para editar. Haz clic en un espacio vacío del formulario para bloquear el texto.</small>
+      <small>Puedes editar el texto directamente.</small>
 
     </article>
   </div>
@@ -219,7 +219,7 @@
       <label for="incomplete-store">Tienda</label><select id="incomplete-store"></select>
       <label for="incomplete-number">Número del pedido</label><input id="incomplete-number" type="text" maxlength="200">
       <label for="incomplete-date">Fecha del sistema</label><input id="incomplete-date" type="date" readonly>
-      <small>Haz doble clic para editar. Haz clic fuera del formulario para bloquear el texto.</small>
+      <small>Puedes editar el texto directamente.</small>
     </form>
     <div class="management-middle" id="incomplete-middle">
     <article class="card-panel library-panel">
@@ -259,15 +259,27 @@
 <div class="section-intro"><div><span class="eyebrow"><span class="eyebrow-dot"></span> ATENCIÓN AL CLIENTE</span><h1 id="tips-title">Tips <span class="accent-text">Plantillas</span></h1><p>Respuestas para tus clientes, separadas de las notas de Gestión Incidencias.</p></div><button id="tips-clear-all" class="btn btn-outline" type="button">Limpiar datos</button></div>
 <div class="card-panel tips-panel">
  <div class="tips-heading"><h2>Biblioteca de tips</h2><button id="tips-new" class="btn btn-primary" type="button">＋ Nuevo tip</button></div>
- <div class="tips-filters"><div class="field"><label for="tips-brand">Tienda</label><select id="tips-brand"><option>Oasis</option><option>BioPets</option></select></div><div class="field"><label for="tips-search">Buscar</label><input id="tips-search" type="search" placeholder="Título o palabra de la respuesta…"></div></div>
+ <div class="tips-filters"><div class="field"><label for="tips-brand">Tienda</label><select id="tips-brand"><option>Oasis</option><option>BioPets</option></select></div><div class="field" hidden><input id="tips-search" type="hidden" placeholder="Título o palabra de la respuesta…"></div></div>
  <div class="field"><label for="tips-select">Selecciona un tip <span id="tips-count" class="optional-tag"></span></label><select id="tips-select"></select></div>
  <div class="library-actions"><button id="tips-edit" class="btn btn-outline" type="button" disabled>Modificar</button><button id="tips-delete" class="btn btn-ghost" type="button" disabled>Eliminar</button></div>
- <div class="field"><label for="tips-draft">Texto de la respuesta</label><textarea id="tips-draft" readonly placeholder="Selecciona un tip para preparar tu respuesta."></textarea></div>
- <p class="tips-hint">Haz doble clic para editar. Haz clic en un espacio vacío del formulario para bloquear el texto.</p>
+ <div class="field"><label for="tips-draft">Texto de la respuesta</label><textarea id="tips-draft" placeholder="Selecciona un tip para preparar tu respuesta."></textarea></div>
+ <p class="tips-hint">Puedes editar el texto directamente.</p>
  <div class="library-actions"><button id="tips-copy" class="btn btn-primary" type="button">▢ Copiar texto</button><button id="tips-clear" class="btn btn-ghost" type="button">Limpiar</button></div>
 </div>
+<article class="card-panel tips-panel" id="other-tips-panel" style="margin-top:22px">
+ <div class="tips-heading"><h2>Otros tips</h2><button id="other-tips-new" class="btn btn-primary" type="button">＋ Nuevo tip</button></div>
+ <div class="field"><label for="other-tips-select">Selecciona un tip <span id="other-tips-count" class="optional-tag"></span></label><select id="other-tips-select"></select></div>
+ <div class="library-actions"><button id="other-tips-edit" class="btn btn-outline" type="button" disabled>Modificar</button><button id="other-tips-delete" class="btn btn-ghost" type="button" disabled>Eliminar</button></div>
+ <div class="library-actions"><button id="other-tips-copy" class="btn btn-primary" type="button" disabled>Copiar texto</button><button id="other-tips-clear" class="btn btn-ghost" type="button">Limpiar</button></div>
+</article>
 </section>
-<dialog id="tips-dialog" class="modal" aria-labelledby="tips-dialog-title"><form id="tips-form" class="modal-content tips-panel"><div class="modal-head"><h2 id="tips-dialog-title">Nuevo tip</h2><button id="tips-close" type="button" class="icon-dismiss" aria-label="Cerrar tip">✕</button></div><div class="field"><label for="tips-form-brand">Tienda</label><select id="tips-form-brand"><option>Oasis</option><option>BioPets</option></select></div><div class="field"><label for="tips-name">Título</label><input id="tips-name" required maxlength="160"></div><div class="field"><label for="tips-text">Respuesta</label><textarea id="tips-text" required maxlength="12000"></textarea><small>Haz doble clic para editar. Haz clic en un espacio vacío del formulario para bloquear el texto.</small></div><p id="tips-error" role="status"></p><button id="tips-save" class="btn btn-primary" type="submit">Guardar tip</button></form></dialog>
+<dialog id="tips-dialog" class="modal" aria-labelledby="tips-dialog-title"><form id="tips-form" class="modal-content tips-panel"><div class="modal-head"><h2 id="tips-dialog-title">Nuevo tip</h2><button id="tips-close" type="button" class="icon-dismiss" aria-label="Cerrar tip">✕</button></div><div class="field"><label for="tips-form-brand">Tienda</label><select id="tips-form-brand"><option>Oasis</option><option>BioPets</option></select></div><div class="field"><label for="tips-name">Título</label><input id="tips-name" required maxlength="160"></div><div class="field"><label for="tips-text">Respuesta</label><textarea id="tips-text" required maxlength="12000"></textarea><small>Puedes editar el texto directamente.</small></div><p id="tips-error" role="status"></p><button id="tips-save" class="btn btn-primary" type="submit">Guardar tip</button></form></dialog>
+<dialog id="other-tips-dialog" class="modal" aria-labelledby="other-tips-title"><form id="other-tips-form" class="modal-content tips-panel">
+ <div class="modal-head"><h2 id="other-tips-title">Nuevo tip</h2><button id="other-tips-close" type="button" class="icon-dismiss" aria-label="Cerrar">✕</button></div>
+ <div class="field"><label for="other-tips-name">Título</label><input id="other-tips-name" maxlength="160" required></div>
+ <div class="field"><label for="other-tips-text">Texto para copiar</label><textarea id="other-tips-text" maxlength="12000" rows="6" required></textarea></div>
+ <p id="other-tips-error" class="product-error" role="status"></p><button id="other-tips-save" type="submit" class="btn btn-primary">Guardar tip</button>
+</form></dialog>
 <section class="view" id="view-resumen" aria-labelledby="summary-title" hidden>
   <div class="section-intro"><div><span class="eyebrow"><span class="eyebrow-dot"></span> ESTADÍSTICAS</span><h1 id="summary-title">Resumen de <span class="accent-text">movimientos</span></h1><p>Compara las cancelaciones y reembolsos de tus tiendas.</p></div></div>
   <div class="summary-dashboard">
@@ -291,6 +303,10 @@
             <button type="button" class="subtab" data-money-tab="historial" role="tab" aria-selected="false">Historial</button>
           </div>
         </div>
+        <form id="order-search-form" class="card-panel order-search-panel" style="margin-bottom:20px">
+          <div class="field"><label for="order-search-number">Buscar por número de pedido</label><input id="order-search-number" type="search" maxlength="200" placeholder="Escribe el número de pedido" required></div>
+          <button class="btn btn-outline" type="submit">Buscar pedido</button><small>Busca en todas las fechas y elige los registros y campos para copiar.</small>
+        </form>
         <div class="money-layout">
           <div id="money-dynamic" class="money-content" aria-live="polite"></div>
           <aside class="editor-card" id="transaction-editor">
@@ -335,7 +351,7 @@
                   </select>
                   <button id="reason-manage" type="button" class="btn btn-outline btn-tiny">Administrar tipos</button>
                 </div></div>
-              <div class="field refund-exclusive" hidden><label for="tx-final-text">Texto final generado</label><textarea id="tx-final-text" maxlength="5000" readonly rows="4"></textarea><small>Haz doble clic para editar. Haz clic en un espacio vacío del formulario para bloquear el texto.</small></div>
+              <div class="field refund-exclusive" hidden><label for="tx-final-text">Texto final generado</label><textarea id="tx-final-text" maxlength="5000" rows="4"></textarea><small>Puedes editar el texto directamente.</small></div>
 
               <input id="tx-manual-mode" type="hidden"><input id="tx-final-eur" type="hidden">
               <div class="calculation-preview"><span>Importe a contabilizar</span><strong id="tx-preview">—</strong><small id="tx-equation">Escribe un importe para calcularlo.</small></div>
@@ -379,7 +395,7 @@
           <div class="composer-slot" id="parts-composer-slot"></div>
         </div>
       </section>
-      <footer class="app-footer">Desk Incidencias <span>·</span> Oasis &amp; BioPets <span>·</span> Los botones <strong>Copiar</strong> preparan filas para pegar en Google Sheets. Haz un clic en la celda de destino antes de pegar.</footer>
+      <footer class="app-footer">Desk Incidencias <span>·</span> Oasis · BioPets · Aliva <span>·</span> Los botones <strong>Copiar</strong> preparan filas para pegar en Google Sheets. Haz un clic en la celda de destino antes de pegar.</footer>
     </main>
   </div>
 </div>
@@ -435,7 +451,7 @@
   <div class="modal-head"><h2 id="library-title"></h2><button id="library-close" class="icon-dismiss" type="button" aria-label="Cerrar">✕</button></div>
   <label for="library-name">Nombre</label><input id="library-name" required maxlength="160">
   <div id="library-brand-field" class="field"><label for="library-brand">Tienda</label><select id="library-brand"><option>Oasis</option><option>BioPets</option></select></div>
-  <div id="library-text-field" class="field"><label for="library-text">Texto de la respuesta</label><textarea id="library-text" maxlength="5000"></textarea><small>Haz doble clic para editar. Haz clic en un espacio vacío del formulario para bloquear el texto.</small></div>
+  <div id="library-text-field" class="field"><label for="library-text">Texto de la respuesta</label><textarea id="library-text" maxlength="5000"></textarea><small>Puedes editar el texto directamente.</small></div>
   <p id="library-error" role="status"></p><button id="library-save" class="btn btn-primary" type="submit">Guardar</button>
 </form></dialog>
 <dialog id="slack-report-dialog" class="modal" aria-labelledby="slack-report-title">
@@ -911,7 +927,7 @@
     products(items){partProducts=[...basePartProducts,...items.filter(p=>p&&/^custom-/.test(p.id)&&validStoreId(p.brand)&&typeof p.singular==='string'&&typeof p.plural==='string').map(p=>({id:p.id,brand:p.brand,singular:p.singular.slice(0,160),plural:p.plural.slice(0,160),category:String(p.category||'Accesorios').slice(0,80)}))];renderPartProducts();},
     records(list){const incoming=Array.isArray(list)?list.slice(0,50000):[];incompleteOrders=incoming.filter(row=>row.kind==='incomplete-order').map(normalizeIncompleteOrder).filter(Boolean);renderIncompleteOrders();records=incoming.map(normalizeRecord).filter(Boolean);renderMoney();if(state.page==='resumen')renderSummary();setStorageLabel('Datos en la nube');$('cloud-gate').hidden=true;document.querySelector('.app-shell').hidden=false;document.querySelector('.app-shell').inert=false;$('cloud-login').disabled=false;$('cloud-gate-message').textContent='';},
     overrides(overrides){templateOverrides=(overrides&&typeof overrides==='object')?overrides:{};if(state.page==='plantillas'&&state.selected.plantillas){displaySelected('plantillas');}},
-    signedOut(){incompleteOrders=[];clearIncompleteForm();$('incomplete-report-dialog').close();$('incomplete-report-table').innerHTML='';incompleteReportDate='';incompleteReportRows=[];transactionDrafts.clear();$('slack-report-dialog').close();$('slack-report-content').innerHTML='';$('slack-report-date').textContent='';slackReportRows=[];$('country-dialog').close();$('store-dialog').close();fxRequest++;fxController?.abort();$('reason-dialog').close();$('management-status').value='';resetTips();$('tips-dialog').close();libraryChanges={templates:{},products:{}};$('library-dialog').close();$('library-form').reset();$('answer-draft').value='';$('answer-draft').readOnly=true;$('product-draft').value='';$('product-draft').readOnly=true;partProducts=[...basePartProducts];$('product-dialog').close();$('product-form').reset();renderPartProducts();clearTimeout(templateSaveTimer);resetForm();$('compose-text').value='';state.selected.plantillas=null;state.partCart=[];document.querySelector('.app-shell').hidden=true;document.querySelector('.app-shell').inert=true;cloudApi=null;cloudSession=null;records=[];templateOverrides={};renderMoney();$('cloud-user').hidden=true;$('cloud-gate').hidden=false;$('cloud-login').disabled=false;$('cloud-gate-message').textContent='';setStorageLabel();},
+    signedOut(){incompleteOrders=[];clearIncompleteForm();$('incomplete-report-dialog').close();$('incomplete-report-table').innerHTML='';incompleteReportDate='';incompleteReportRows=[];transactionDrafts.clear();$('slack-report-dialog').close();$('slack-report-content').innerHTML='';$('slack-report-date').textContent='';slackReportRows=[];$('country-dialog').close();$('store-dialog').close();fxRequest++;fxController?.abort();$('reason-dialog').close();$('management-status').value='';resetTips();$('tips-dialog').close();libraryChanges={templates:{},products:{}};$('library-dialog').close();$('library-form').reset();$('answer-draft').value='';$('answer-draft').readOnly=false;$('product-draft').value='';$('product-draft').readOnly=false;partProducts=[...basePartProducts];$('product-dialog').close();$('product-form').reset();renderPartProducts();clearTimeout(templateSaveTimer);resetForm();$('compose-text').value='';state.selected.plantillas=null;state.partCart=[];document.querySelector('.app-shell').hidden=true;document.querySelector('.app-shell').inert=true;cloudApi=null;cloudSession=null;records=[];templateOverrides={};renderMoney();$('cloud-user').hidden=true;$('cloud-gate').hidden=false;$('cloud-login').disabled=false;$('cloud-gate-message').textContent='';setStorageLabel();},
     error(message){document.querySelector('.app-shell').hidden=true;document.querySelector('.app-shell').inert=true;$('cloud-login').disabled=false;$('cloud-gate').hidden=false;$('cloud-gate-message').textContent=message||'No se pudo conectar. Revisa Firebase e inténtalo de nuevo.';setStorageLabel('Error de nube');},
     status(message){setStorageLabel(message);}
   };
@@ -968,6 +984,147 @@
     if(ok){toast(html?'Fila copiada · haz un clic en la celda y pega con Ctrl + V':'Copiado · pégalo con Ctrl + V');return true;}
     $('fallback-text').value=text;$('fallback-dialog').showModal();$('fallback-text').focus();$('fallback-text').select();toast('Selecciona el contenido y cópialo manualmente',true);return false;
   }
+  const editableCombos=new Map();
+  function syncEditableCombo(id){
+    const combo=editableCombos.get(id);if(!combo)return;
+    const selected=combo.select.selectedOptions[0];
+    if(!combo.typing||document.activeElement!==combo.input){
+      combo.input.value=combo.select.value&&selected?selected.textContent:'';
+      combo.typing=false;combo.query='';
+    }
+    combo.render();
+  }
+  function createEditableCombo(id,placeholder){
+    if(editableCombos.has(id))return;
+    const select=$(id),wrap=document.createElement('div');wrap.className='editable-combo';
+    const input=document.createElement('input');input.id=id+'-input';input.type='text';input.placeholder=placeholder;input.autocomplete='off';
+    input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='combo-toggle';toggle.textContent='⌄';toggle.setAttribute('aria-label','Mostrar opciones');
+    const list=document.createElement('div');list.id=id+'-options';list.className='combo-options';list.setAttribute('role','listbox');list.hidden=true;
+    input.setAttribute('aria-controls',list.id);toggle.setAttribute('aria-controls',list.id);
+    select.hidden=true;select.after(wrap);wrap.append(input,toggle,list);
+    for(const label of document.querySelectorAll('label[for="'+id+'"]'))label.htmlFor=input.id;
+    const combo={select,input,list,wrap,typing:false,query:'',active:-1,matches:[]};editableCombos.set(id,combo);
+    const open=value=>{list.hidden=!value;input.setAttribute('aria-expanded',String(value));if(!value){combo.active=-1;input.removeAttribute('aria-activedescendant');}};
+    const choose=index=>{
+      const option=combo.matches[index];if(!option)return;
+      select.value=option.value;combo.typing=false;combo.query='';input.value=option.textContent;
+      select.dispatchEvent(new Event('change',{bubbles:true}));open(false);
+    };
+    combo.render=()=>{
+      const query=norm(combo.query).trim();
+      combo.matches=Array.from(select.options).filter(option=>option.value&&!option.disabled&&norm(option.textContent).includes(query));
+      list.replaceChildren();combo.active=Math.min(combo.active,combo.matches.length-1);
+      combo.matches.forEach((option,index)=>{
+        const button=document.createElement('button');button.type='button';button.id=list.id+'-'+index;button.className='combo-option';button.setAttribute('role','option');button.setAttribute('aria-selected',String(option.value===select.value));button.textContent=option.textContent;
+        button.addEventListener('mousedown',event=>event.preventDefault());button.addEventListener('click',()=>choose(index));list.append(button);
+      });
+      if(!combo.matches.length){const empty=document.createElement('p');empty.className='combo-empty';empty.textContent='Sin coincidencias';list.append(empty);}
+    };
+    input.addEventListener('focus',()=>{combo.query='';combo.render();open(true);if(select.value)input.select();});
+    input.addEventListener('click',()=>{if(list.hidden){combo.render();open(true);}});
+    input.addEventListener('input',()=>{
+      combo.typing=true;combo.query=input.value;combo.active=-1;
+      if(select.value){select.value='';select.dispatchEvent(new Event('change',{bubbles:true}));}
+      combo.render();open(true);
+    });
+    input.addEventListener('keydown',event=>{
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();open(true);combo.active=Math.max(0,Math.min(combo.matches.length-1,combo.active+(event.key==='ArrowDown'?1:-1)));
+        const option=list.children[combo.active];
+        for(const child of list.children)child.classList.remove('keyboard-active');
+        if(option&&combo.matches.length){option.classList.add('keyboard-active');input.setAttribute('aria-activedescendant',option.id);option.scrollIntoView({block:'nearest'});}
+      }else if(event.key==='Enter'&&!list.hidden){event.preventDefault();choose(combo.active>=0?combo.active:0);}
+      else if(event.key==='Escape'){event.preventDefault();open(false);}
+      else if(event.key==='Tab')open(false);
+    });
+    toggle.addEventListener('click',()=>{const wasOpen=!list.hidden;input.focus();combo.query='';combo.render();open(!wasOpen);});
+    document.addEventListener('click',event=>{if(!wrap.contains(event.target))open(false);});
+    select.addEventListener('change',()=>syncEditableCombo(id));syncEditableCombo(id);
+  }
+  function bindEditableCombos(){
+    createEditableCombo('tips-select','Escribe para buscar un tip…');
+    createEditableCombo('other-tips-select','Escribe para buscar otro tip…');
+    createEditableCombo('incomplete-response-select','Escribe para buscar un tipo de incidencia…');
+    createEditableCombo('incomplete-product-select','Escribe para buscar un repuesto…');
+  }
+  let tipInlinePending=false;
+  async function updateTipInline(){
+    const item=currentTip(),api=cloudApi,text=$('tips-draft').value.trim();
+    if(!item||!api||tipInlinePending)return;
+    if(!text){toast('Escribe el texto de la respuesta antes de modificar.',true);return;}
+    const change={title:item.title,text,brand:item.brand,deleted:false};
+    tipInlinePending=true;$('tips-edit').disabled=true;
+    try{
+      await api.saveLibraryItem('templates',item.id,change);if(api!==cloudApi)return;
+      libraryChanges.templates??={};libraryChanges.templates[item.id]=change;renderTips();
+      toast('Datos actualizados correctamente');
+    }catch(error){toast('No se pudo actualizar el tip. Tu texto sigue en el formulario.',true);}
+    finally{tipInlinePending=false;renderTips();}
+  }
+  let editingOtherTipId=null;
+  let otherTipsPending=false;
+  function otherTipItems(){
+    return Object.entries(libraryChanges.otrostips||{}).filter(([,item])=>item&&!item.deleted&&typeof item.title==='string'&&typeof item.text==='string').map(([id,item])=>({...item,id}));
+  }
+  function currentOtherTip(){return otherTipItems().find(item=>item.id===$('other-tips-select').value);}
+  function renderOtherTips(){
+    const select=$('other-tips-select'),selected=select.value,items=otherTipItems();
+    select.replaceChildren(new Option('Selecciona un tip',''));
+    for(const item of items)select.add(new Option(item.title,item.id));
+    select.value=items.some(item=>item.id===selected)?selected:'';
+    $('other-tips-count').textContent=items.length+' tips';
+    for(const id of ['other-tips-edit','other-tips-delete','other-tips-copy'])$(id).disabled=!select.value||otherTipsPending;
+    syncEditableCombo('other-tips-select');
+  }
+  function resetOtherTips(){
+    $('other-tips-select').value='';editingOtherTipId=null;renderOtherTips();
+  }
+  function openOtherTipForm(item){
+    editingOtherTipId=item?.id||null;
+    $('other-tips-title').textContent=item?'Modificar tip':'Nuevo tip';
+    $('other-tips-name').value=item?.title||'';$('other-tips-text').value=item?.text||'';$('other-tips-text').readOnly=false;
+    $('other-tips-error').textContent='';$('other-tips-dialog').showModal();$('other-tips-name').focus();
+  }
+  async function saveOtherTip(event){
+    event.preventDefault();const api=cloudApi;if(!api||otherTipsPending)return;
+    const id=editingOtherTipId||'other-tip-'+uid();
+    const change={title:$('other-tips-name').value.trim(),text:$('other-tips-text').value.trim(),deleted:false};
+    if(!change.title||!change.text){$('other-tips-error').textContent='Completa el título y el texto.';return;}
+    otherTipsPending=true;$('other-tips-save').disabled=true;
+    try{
+      await api.saveLibraryItem('otrostips',id,change);if(api!==cloudApi)return;
+      libraryChanges.otrostips??={};libraryChanges.otrostips[id]=change;renderOtherTips();$('other-tips-select').value=id;renderOtherTips();
+      $('other-tips-dialog').close();toast('Tip guardado correctamente');
+    }catch(error){$('other-tips-error').textContent='No se pudo guardar. Inténtalo de nuevo.';}
+    finally{otherTipsPending=false;$('other-tips-save').disabled=false;renderOtherTips();}
+  }
+  async function deleteOtherTip(){
+    const api=cloudApi,item=currentOtherTip();if(!api||!item||otherTipsPending||!confirm('¿Eliminar el tip «'+item.title+'»?'))return;
+    otherTipsPending=true;renderOtherTips();
+    try{
+      await api.saveLibraryItem('otrostips',item.id,{deleted:true});if(api!==cloudApi)return;
+      libraryChanges.otrostips??={};libraryChanges.otrostips[item.id]={deleted:true};resetOtherTips();toast('Tip eliminado');
+    }catch(error){toast('No se pudo eliminar el tip.',true);}
+    finally{otherTipsPending=false;renderOtherTips();}
+  }
+  function bindOtherTips(){
+    $('other-tips-select').addEventListener('change',renderOtherTips);
+    $('other-tips-new').addEventListener('click',()=>openOtherTipForm());
+    $('other-tips-edit').addEventListener('click',()=>{const item=currentOtherTip();if(item)openOtherTipForm(item);});
+    $('other-tips-delete').addEventListener('click',deleteOtherTip);
+    $('other-tips-close').addEventListener('click',()=>$('other-tips-dialog').close());
+    $('other-tips-form').addEventListener('submit',saveOtherTip);
+    $('other-tips-clear').addEventListener('click',resetOtherTips);
+    $('other-tips-copy').addEventListener('click',async()=>{
+      const item=currentOtherTip();if(!item)return;
+      $('other-tips-copy').disabled=true;
+      try{if(await copy(item.text)){resetOtherTips();}}
+      finally{renderOtherTips();}
+    });
+    renderOtherTips();
+  }
+
   let navigationReady=false;
   function clearPageWorkingData(page){
     if(page==='plantillas'){clearManagementData(true);clearIncompleteForm();}
@@ -976,7 +1133,7 @@
       transactionDrafts.clear();
       clearTransactionForm(true);
       state.historySearch='';state.historyBrand='';state.historyType='';state.historyDate='';state.historyLimit=100;
-      state.cashDate=today();state.moneyTab='dia';moneyTabChange('dia');
+      state.cashDate=today();state.moneyTab='dia';$('order-search-form').reset();moneyTabChange('dia');
     }else if(page==='tips'){
       resetTips();
     }else if(page==='tiendas'){
@@ -990,7 +1147,7 @@
     for(const dialog of document.querySelectorAll('dialog[open]')){
       dialog.close();
       for(const form of dialog.querySelectorAll('form'))form.reset();
-      for(const field of dialog.querySelectorAll('textarea')){field.value='';field.readOnly=true;}
+      for(const field of dialog.querySelectorAll('textarea')){field.value='';field.readOnly=false;}
     }
     editingTipId=null;editingStoreId=null;editingCountryId=null;editingReasonId=null;
     libraryForm={kind:'templates',id:null};
@@ -1039,7 +1196,7 @@
     $('selected-category').textContent=itm.category;
     $('compose-text').value=Object.prototype.hasOwnProperty.call(templateOverrides,itm.id)?templateOverrides[itm.id]:itm.text;state.tplNotePrefix='';applyTemplateNote();$('template-edit-hint').textContent='En Plantillas y notas: haz doble clic sobre el texto si quieres modificarlo antes de copiar.';
     if(!$('quick-issue').value.trim())$('quick-issue').value=itm.title;
-    $('compose-text').readOnly=true;$('compose-text').setAttribute('aria-readonly','true');
+    $('compose-text').readOnly=false;$('compose-text').setAttribute('aria-readonly','true');
     $('date-adjust-wrap').hidden=true;
     $('copy-active').disabled=false;
   }
@@ -1081,7 +1238,7 @@
     changeCopyMode('excel');
     document.querySelectorAll('[data-tpl-copy-field]').forEach(box=>box.checked=true);
     if(state.page==='plantillas'){
-      state.selected.plantillas=null;$('compose-text').readOnly=true;$('compose-text').setAttribute('aria-readonly','true');
+      state.selected.plantillas=null;$('compose-text').readOnly=false;$('compose-text').setAttribute('aria-readonly','true');
       state.tplSearch='';state.tplFilter='';
       $('tpl-search').value='';$('tpl-filter').value='';
       displaySelected('plantillas');renderList('plantillas');
@@ -1136,9 +1293,10 @@
     return record.currency==='MXN'?text.replace('MXN','$ MEX'):text;
   }
   function transactionReason(record){return String(record.type==='Reembolso'?(record.finalText??record.reason??''):(record.reason??'')).slice(0,5000);}
-  function openSlackReport(date){
-    if(!isIsoDate(date))return;
-    const recordsForDay=sorted(activeRecords(date)).sort((a,b)=>(a.type==='Reembolso')-(b.type==='Reembolso'));
+  function openSlackReport(date,orderNumber=''){
+    if(!orderNumber&&!isIsoDate(date))return;
+    const source=orderNumber?records.filter(record=>norm(String(record.order||'').trim())===norm(orderNumber.trim())):activeRecords(date);
+    const recordsForDay=sorted(source).sort((a,b)=>(a.type==='Reembolso')-(b.type==='Reembolso'));
     slackReportBrands=recordsForDay.map(record=>record.brand||'');
     $('slack-report-store').innerHTML='<option value="">Todas las tiendas</option>'+[...new Set(slackReportBrands)].map(brand=>'<option value="'+escape(JSON.stringify(brand))+'">'+escape(brand?storeName(brand):'Sin tienda')+'</option>').join('');
     $('slack-report-store').value='';
@@ -1146,7 +1304,7 @@
       record.orderDate?dateForExcel(record.orderDate):'',record.order||'',
       record.brand?storeName(record.brand):'',record.customerName||'',record.type,originalSlackAmount(record),amountLabel(record.amountCents),transactionReason(record)
     ]);
-    $('slack-report-date').textContent='Movimientos del '+displayDate(date);
+    $('slack-report-date').textContent=orderNumber?'Pedido '+orderNumber+' · '+recordsForDay.length+' movimientos encontrados':'Movimientos del '+displayDate(date);
     $('slack-report-columns').innerHTML=slackReportHeaders.map((header,index)=>'<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-slack-column="'+index+'" checked> '+escape(header)+'</label>').join('');
     renderSlackReportTable();
     $('slack-report-dialog').showModal();
@@ -1164,7 +1322,7 @@
       columns.map(index=>'<th>'+escape(slackReportHeaders[index])+'</th>').join('')+'</tr></thead><tbody>'+
       visible.map(index=>{const row=slackReportRows[index];return '<tr><td><input type="checkbox" data-slack-report-index="'+index+'" aria-label="Seleccionar movimiento '+escape(row[1]||String(index+1))+'" '+(!selectedIndexes||selectedIndexes.has(index)?'checked':'')+'></td>'+
         columns.map(column=>'<td>'+escape(row[column])+'</td>').join('')+'</tr>';}).join('')+
-      (visible.length?'':'<tr><td colspan="'+(columns.length+1)+'">No hay movimientos para esta tienda en este día.</td></tr>')+'</tbody></table>';
+      (visible.length?'':'<tr><td colspan="'+(columns.length+1)+'">No hay movimientos que coincidan con la búsqueda y la tienda seleccionada.</td></tr>')+'</tbody></table>';
     updateSlackReportSelection();
   }
   function selectedSlackReportRows(){
@@ -1280,7 +1438,7 @@
     renderAmountPreview();
     if(focus)$(method==='amount'?'tx-custom-amount':'tx-custom-eur').focus();
   }
-  function resetForm(preserve=false){transactionDraftVersion=++transactionDraftSequence;$('tx-final-text').dataset.motive='';$('tx-final-text').value='';$('tx-final-text').readOnly=true;
+  function resetForm(preserve=false){transactionDraftVersion=++transactionDraftSequence;$('tx-final-text').dataset.motive='';$('tx-final-text').value='';$('tx-final-text').readOnly=false;
     state.editingId=null;$('tx-form').reset();resetCurrency();notesVisibility();state.solutionManual=false;
     $('form-title').textContent='Nuevo movimiento';$('tx-save').innerHTML='<span aria-hidden="true">＋</span> Guardar movimiento';$('tx-cancel-edit').hidden=true;
     $('tx-date').value=today();$('tx-brand').value=preserve?($('tx-brand').value||activeStores()[0]?.id||''):(activeStores()[0]?.id||'');
@@ -1343,7 +1501,7 @@
     restoreCurrency(r);
     if(r.type==='Reembolso'&&['custom','custom-percent'].includes(r.refundMode)){restoreCustomRefund(r);}else if(r.type==='Reembolso'&&r.refundMode==='fee20')chooseFeeOnly();else choosePercent(r.percent);
     $('tx-reason').value=r.type==='Cancelación'?transactionReason(r):'';
-    $('tx-status').value=r.status;populateNotes(r.notes);$('tx-final-text').value=r.finalText||'';$('tx-final-text').dataset.motive=formatMotive(r.notes);$('tx-final-text').readOnly=true;
+    $('tx-status').value=r.status;populateNotes(r.notes);$('tx-final-text').value=r.finalText||'';$('tx-final-text').dataset.motive=formatMotive(r.notes);$('tx-final-text').readOnly=false;
     $('tx-solution').value=r.solution||suggestedSolution(r.type,r.percent,r.refundMode,r.baseCents);
     const automaticSolution=/^Reembolso (?:del|de) [\d.,]+%(?: \([^()\n]+\))?(?:\n[^\n]+)?$/.test(r.solution||'');
     state.solutionManual=Boolean(r.solution)&&!automaticSolution;renderAmountPreview();
@@ -1635,20 +1793,20 @@
   }
   function lockManagementDraftsOnEmptyClick(event){
     if(event.target.closest('textarea,input,select,button,label,a,[role="button"],[contenteditable="true"]'))return;
-    $('answer-draft').readOnly=true;
-    $('product-draft').readOnly=true;
+    $('answer-draft').readOnly=false;
+    $('product-draft').readOnly=false;
   }
   function validateRequiredFields(fields){
     const missing=fields.find(([id])=>!$(id).value.trim());
     if(!missing)return true;
     toast('Completa el campo «'+missing[1]+'».',true);
-    $(missing[0]).focus();
+    (editableCombos.get(missing[0])?.input||$(missing[0])).focus();
     return false;
   }
   function clearManagementData(quiet=false){
     for(const id of ['answer-draft','product-draft']){
       $(id).value='';
-      $(id).readOnly=true;
+      $(id).readOnly=false;
     }
     for(const id of ['management-name','management-order-date','management-tracking','management-status','library-search-templates','library-search-products','library-store-products','library-templates','library-products'])$(id).value='';
     $('library-quantity').value=1;
@@ -1657,7 +1815,7 @@
     state.selected.repuestos=null;
     state.tplNotePrefix='';
     $('compose-text').value='';
-    $('compose-text').readOnly=true;
+    $('compose-text').readOnly=false;
     for(const box of document.querySelectorAll('[data-management-copy]'))box.checked=true;
     renderLibraries();
     if(quiet!==true)toast('Datos limpiados');
@@ -1687,7 +1845,7 @@
         if(kind==='templates'){
           const draft=$('answer-draft');
           draft.value=selectedLibraryItem(kind)?.text||'';
-          draft.readOnly=true;
+          draft.readOnly=false;
         }
         renderLibraries();
       });
@@ -1723,7 +1881,7 @@
       button.addEventListener('click',()=>{
         const id=button.dataset.draftClear;
         $(id).value='';
-        $(id).readOnly=true;
+        $(id).readOnly=false;
         $('library-'+(id==='answer-draft'?'templates':'products')).value='';
         if(id==='product-draft'){state.partCart=[];$('library-quantity').value=1;}
         renderLibraries();
@@ -1756,9 +1914,10 @@
     for(const item of items)select.add(new Option(item.title,item.id));
     select.value=items.some(item=>item.id===selected)?selected:'';
     $('tips-count').textContent=items.length+' respuestas';
-    $('tips-edit').disabled=!select.value;$('tips-delete').disabled=!select.value;
+    $('tips-edit').disabled=!select.value||tipInlinePending;$('tips-delete').disabled=!select.value;
+    syncEditableCombo('tips-select');
   }
-  function resetTips(){$('tips-search').value='';$('tips-select').value='';$('tips-draft').value='';$('tips-draft').readOnly=true;editingTipId=null;renderTips();}
+  function resetTips(){$('tips-search').value='';$('tips-select').value='';$('tips-draft').value='';$('tips-draft').readOnly=false;editingTipId=null;renderTips();resetOtherTips();}
   function openTipForm(item){
     editingTipId=item?.id||null;
     $('tips-dialog-title').textContent=item?'Modificar tip':'Nuevo tip';
@@ -1790,11 +1949,11 @@
     const draft=$('tips-draft');
     $('tips-brand').addEventListener('change',resetTips);
     $('tips-search').addEventListener('input',renderTips);
-    $('tips-select').addEventListener('change',()=>{draft.value=currentTip()?.text||'';draft.readOnly=true;renderTips();});
+    $('tips-select').addEventListener('change',()=>{draft.value=currentTip()?.text||'';draft.readOnly=false;renderTips();});
     draft.addEventListener('dblclick',()=>{draft.readOnly=false;draft.focus();});
     draft.closest('.tips-panel').addEventListener('click',event=>{
       if(event.target.closest('button,input,select,textarea,label,a'))return;
-      draft.readOnly=true;
+      draft.readOnly=false;
     });
     $('tips-copy').addEventListener('click',()=>{
       if(!validateRequiredFields([['tips-brand','Tienda'],['tips-select','Tip'],['tips-draft','Texto de la respuesta']]))return;
@@ -1807,7 +1966,7 @@
     });
     $('tips-clear').addEventListener('click',resetTips);
     $('tips-new').addEventListener('click',()=>openTipForm());
-    $('tips-edit').addEventListener('click',()=>{const item=currentTip();if(item)openTipForm(item);});
+    $('tips-edit').addEventListener('click',updateTipInline);
     $('tips-delete').addEventListener('click',deleteTip);
     $('tips-close').addEventListener('click',()=>$('tips-dialog').close());
     $('tips-form').addEventListener('submit',saveTip);
@@ -1871,7 +2030,7 @@
     $('reason-new').addEventListener('click',newIncidentType);
     $('reason-list').addEventListener('change',()=>{const item=incidentTypes().find(item=>item.id===$('reason-list').value);editingReasonId=item?.id||null;$('reason-name').value=item?.name||'';$('reason-save').textContent=item?'Guardar nombre':'Agregar tipo';$('reason-delete').disabled=!item;$('reason-error').textContent='';});
     $('reason-form').addEventListener('submit',saveIncidentType);$('reason-delete').addEventListener('click',deleteIncidentType);
-    $('tx-final-text').addEventListener('blur',()=>{$('tx-final-text').readOnly=true;});
+    $('tx-final-text').addEventListener('blur',()=>{$('tx-final-text').readOnly=false;});
     renderIncidentTypes();
   }
 
@@ -1924,7 +2083,7 @@
     $('store-name').focus();
   }
   function refreshStoreViews(){
-    updateStoreSelectors();renderIncompleteOrders();renderIncompleteProducts();renderLibraries();renderStores();renderTips();renderPartProducts();
+    updateStoreSelectors();renderIncompleteOrders();renderIncompleteProducts();renderLibraries();renderStores();renderTips();renderOtherTips();renderPartProducts();
     if(state.page==='movimientos')renderMoney();
     if(state.page==='resumen')renderSummary();
   }
@@ -1985,7 +2144,7 @@
       field.addEventListener('dblclick',()=>{field.readOnly=false;field.focus();});
       $(formId).addEventListener('click',event=>{
         if(event.target.closest('input,textarea,select,button,label,a,[role="button"],[contenteditable="true"]'))return;
-        field.readOnly=true;
+        field.readOnly=false;
       });
     }
   }
@@ -1998,7 +2157,7 @@
     $('incomplete-response-edit').disabled=missing;$('incomplete-response-delete').disabled=missing;
   }
   function applyIncompleteResponse(){
-    $('incomplete-detail').value=incompleteResponse()?.text||'';$('incomplete-detail').readOnly=true;
+    $('incomplete-detail').value=incompleteResponse()?.text||'';$('incomplete-detail').readOnly=false;
     updateIncompleteResponseActions();
   }
   function renderIncompleteResponses(){
@@ -2008,7 +2167,7 @@
     select.replaceChildren(new Option(items.length?'Selecciona un tipo de incidencia':'Sin coincidencias',''));
     for(const item of items)select.add(new Option(item.brand?storeName(item.brand)+' · '+item.title:item.title,item.id));
     select.value=items.some(item=>item.id===previous)?previous:'';
-    updateIncompleteResponseActions();
+    updateIncompleteResponseActions();syncEditableCombo('incomplete-response-select');
   }
   function incompleteProduct(){
     return libraryItems('products').find(item=>item.id===$('incomplete-product-select').value);
@@ -2023,6 +2182,7 @@
     select.replaceChildren(new Option(products.length?'Selecciona un repuesto':'Sin coincidencias',''));
     for(const item of products)select.add(new Option(storeName(item.brand)+' · '+item.title,item.id));
     select.value=products.some(item=>item.id===previous)?previous:'';
+    syncEditableCombo('incomplete-product-select');
   }
   function generateIncompleteProductDraft(){
     $('incomplete-product-draft').value=partSentence(incompletePartCart);
@@ -2053,15 +2213,15 @@
       const existing=incompletePartCart.find(entry=>entry.id===item?.id);
       if(!item||!qtyValid(quantity)||!qtyValid(quantity+(existing?.qty||0))){toast('Selecciona un repuesto e indica una cantidad válida.',true);return;}
       if(existing)existing.qty+=quantity;else incompletePartCart.push({id:item.id,qty:quantity});
-      generateIncompleteProductDraft();
+      generateIncompleteProductDraft();$('incomplete-product-quantity').value=1;
     });
     $('incomplete-product-clear').addEventListener('click',()=>{
-      incompletePartCart=[];$('incomplete-product-draft').value='';$('incomplete-product-draft').readOnly=true;
+      incompletePartCart=[];$('incomplete-product-draft').value='';$('incomplete-product-draft').readOnly=false;
       $('incomplete-product-select').value='';$('incomplete-product-quantity').value=1;
     });
     $('incomplete-product-draft').addEventListener('dblclick',()=>{$('incomplete-product-draft').readOnly=false;$('incomplete-product-draft').focus();});
     document.addEventListener('click',event=>{
-      if(!event.target.closest('#incomplete-catalog')||!event.target.closest('input,textarea,select,button,label,a'))$('incomplete-product-draft').readOnly=true;
+      if(!event.target.closest('#incomplete-catalog')||!event.target.closest('input,textarea,select,button,label,a'))$('incomplete-product-draft').readOnly=false;
     });
     $('incomplete-copy-form').addEventListener('click',copyIncompleteForm);
   }
@@ -2110,11 +2270,11 @@
     incompleteRevision++;
     incompleteEditingId=null;
     $('incomplete-form').reset();
-    $('incomplete-detail').value='';$('incomplete-detail').readOnly=true;$('incomplete-status').value='';
+    $('incomplete-detail').value='';$('incomplete-detail').readOnly=false;$('incomplete-status').value='';
     incompletePartCart=[];
     $('incomplete-response-search').value='';$('incomplete-response-select').value='';renderIncompleteResponses();
     for(const id of ['incomplete-product-search','incomplete-product-store','incomplete-product-select','incomplete-product-draft'])$(id).value='';
-    $('incomplete-product-quantity').value=1;$('incomplete-product-draft').readOnly=true;
+    $('incomplete-product-quantity').value=1;$('incomplete-product-draft').readOnly=false;
     document.querySelectorAll('[data-incomplete-copy]').forEach(box=>box.checked=true);
     renderIncompleteProducts();
     $('incomplete-date').value=today();
@@ -2167,8 +2327,8 @@
     $('incomplete-product-search').value='';$('incomplete-product-store').value='';
     renderIncompleteProducts();$('incomplete-product-select').value=row.productSelection||'';
     $('incomplete-product-quantity').value=row.productQuantity||1;$('incomplete-product-draft').value=row.productText||'';
-    $('incomplete-product-draft').readOnly=true;
-    $('incomplete-detail').readOnly=true;
+    $('incomplete-product-draft').readOnly=false;
+    $('incomplete-detail').readOnly=false;
     $('incomplete-form-title').textContent='Modificar registro';$('incomplete-save').textContent='Guardar cambios';
     $('incomplete-form').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -2233,7 +2393,7 @@
     const detail=$('incomplete-detail');
     detail.addEventListener('dblclick',()=>{detail.readOnly=false;detail.focus();});
     document.addEventListener('click',event=>{
-      if(!event.target.closest('#incomplete-catalog')||!event.target.closest('input,textarea,select,button,label,a'))detail.readOnly=true;
+      if(!event.target.closest('#incomplete-catalog')||!event.target.closest('input,textarea,select,button,label,a'))detail.readOnly=false;
     });
     $('incomplete-form').addEventListener('submit',saveIncompleteOrder);
     $('incomplete-clear').addEventListener('click',clearIncompleteForm);
@@ -2257,6 +2417,7 @@
 
     bindIncompleteOrders();
     bindSummary();
+    $('order-search-form').addEventListener('submit',event=>{event.preventDefault();const number=$('order-search-number').value.trim();if(number)openSlackReport(null,number);});
     $('slack-report-close').addEventListener('click',()=>$('slack-report-dialog').close());
     $('slack-report-copy').addEventListener('click',copySlackReport);
     $('slack-report-store').addEventListener('change',()=>renderSlackReportTable());
@@ -2272,7 +2433,7 @@
     });
     bindStores();
     bindCurrency();bindIncidentTypes();
-    bindTips();
+    bindTips();bindOtherTips();
     bindLibraries();
     bindModalResponses();
     $('new-product').addEventListener('click',()=>{$('product-form').reset();$('product-brand').value=state.partsFilter||activeStores()[0]?.id||'';$('product-error').textContent='';$('product-dialog').showModal();$('product-name').focus();});
@@ -2349,7 +2510,7 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()
   async function init(){
     if(cloudConfigured){$('cloud-gate').hidden=false;setStorageLabel();}
     else{$('cloud-setup').hidden=false;$('cloud-setup').addEventListener('click',()=>alert('El inicio de sesión con Google todavía no está activo. Configura Firebase con el archivo firebase-config.js del ZIP. Hasta entonces, los datos siguen guardándose SOLO en este navegador.'));}
-    setupFilters();bindEvents();$('tx-date').value=today();$('cash-date').value=today();changeCopyMode('excel');chooseTxType('Cancelación');choosePercent(100);renderAmountPreview();renderList('plantillas');renderList('repuestos');
+    setupFilters();bindEvents();bindEditableCombos();$('tx-date').value=today();$('cash-date').value=today();changeCopyMode('excel');chooseTxType('Cancelación');choosePercent(100);renderAmountPreview();renderList('plantillas');renderList('repuestos');
     await loadRecords();refreshPartSentence();pageGo(location.hash.slice(1));
   }
   window.gestionDeskReady=init();
