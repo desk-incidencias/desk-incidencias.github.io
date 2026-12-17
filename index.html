@@ -116,7 +116,7 @@
     </nav>
     <div class="sidebar-bottom">
       <div class="side-help"><span class="side-help-star">✦</span><strong>Menos pasos, más agilidad</strong><p>Busca, copia y pega en tus hojas de Google Drive.</p></div>
-      <div class="side-minor">Oasis <span>·</span> BioPets</div>
+      <div class="side-minor">Oasis <span>·</span> BioPets <span>·</span> Aliva</div>
     </div>
   </aside>
   <div class="workspace">
@@ -326,7 +326,7 @@
               <button id="tx-reset-top" type="button" class="btn btn-ghost full-width">Limpiar formulario</button>
               <label class="label">Tipo de operación</label>
               <div class="pill-toggle" role="group" aria-label="Tipo de operación"><button type="button" class="pill-option active" data-tx-type="Cancelación" aria-pressed="true">Cancelación</button><button type="button" class="pill-option" data-tx-type="Reembolso" aria-pressed="false">Reembolso</button></div>
-              <div class="two-fields"><div class="field"><label for="tx-brand">Tienda</label><select id="tx-brand"><option value="Oasis">Oasis</option><option value="BioPets">BioPets</option><option value="">Sin especificar</option></select></div><div class="field"><label for="tx-order-number">Número del pedido</label><input id="tx-order-number" type="text" maxlength="200" autocomplete="off"></div></div>
+              <div class="two-fields"><div class="field"><label for="tx-brand">Tienda</label><select id="tx-brand"><option value="Oasis">Oasis</option><option value="BioPets">BioPets</option><option value="Aliva">Aliva</option></select></div><div class="field"><label for="tx-order-number">Número del pedido</label><input id="tx-order-number" type="text" maxlength="200" autocomplete="off"></div></div>
               <div class="field"><label for="tx-name">Nombre</label><input id="tx-name" type="text" placeholder="Nombre del cliente" maxlength="160" autocomplete="off"></div>
               <div class="two-fields"><div class="field"><label for="tx-date">Fecha</label><input id="tx-date" type="date" readonly></div><div class="field"><label for="tx-order-date">Fecha del pedido</label><input id="tx-order-date" type="date"></div></div>
               <div class="field refund-exclusive" hidden><label for="tx-tracking">N.º de seguimiento</label><input id="tx-tracking" type="text" placeholder="Número de seguimiento" maxlength="200" autocomplete="off"></div>
@@ -346,20 +346,7 @@
               <div class="field solution-field refund-exclusive" hidden><label for="tx-solution">Solución <span class="optional-tag">Automática y editable</span></label><textarea id="tx-solution" rows="2" placeholder="Selecciona un reembolso o escribe una solución..."></textarea><small>Se completa según el porcentaje o el descuento. Puedes personalizarla.</small></div>
               <div id="tx-conversion" class="conversion-box" hidden><div class="field"><label for="tx-approx-eur">Importe aproximado en €</label><input id="tx-approx-eur" type="text" readonly placeholder="Pendiente de conversión"></div><p id="tx-rate-info" role="status"></p><button id="tx-rate-refresh" type="button" class="btn btn-outline btn-tiny">Actualizar cambio</button></div>
               <div class="two-fields refund-exclusive" hidden><div class="field"><label for="tx-status">Estado</label><select id="tx-status"><option value="Resuelto">Resuelto</option><option value="Pendiente">Pendiente</option><option value="En espera">En espera</option></select></div><div class="field"><label for="tx-notes">Tipo de incidencia</label>
-                  <select id="tx-notes" aria-label="Tipo de incidencia del reembolso">
-                    <option value="">Sin nota · Selecciona un motivo</option>
-                    <optgroup label="Calidad y producto">
-                      <option value="Mala calidad">Mala calidad //</option>
-                      <option value="Producto defectuoso">Producto defectuoso //</option>
-                      <option value="No cumple con las expectativas">No cumple con las expectativas //</option>
-                    </optgroup>
-                    <optgroup label="Gestión del pedido">
-                      <option value="Cancela pedido">Cancela pedido //</option>
-                    </optgroup>
-                    <optgroup label="Otros motivos">
-                      <option value="Otros motivos">Otros motivos //</option>
-                    </optgroup>
-                  </select>
+                  <select id="tx-notes" aria-label="Tipo de incidencia del reembolso"></select>
                   <button id="reason-manage" type="button" class="btn btn-outline btn-tiny">Administrar tipos</button>
                 </div></div>
               <div class="field refund-exclusive" hidden><label for="tx-final-text">Texto final generado</label><textarea id="tx-final-text" maxlength="5000" rows="4"></textarea><small>Puedes editar el texto directamente.</small></div>
@@ -1601,7 +1588,7 @@
     if(focus)$(method==='amount'?'tx-custom-amount':'tx-custom-eur').focus();
   }
   function resetForm(preserve=false){transactionDraftVersion=++transactionDraftSequence;$('tx-final-text').dataset.motive='';$('tx-final-text').value='';$('tx-final-text').readOnly=false;
-    state.editingId=null;$('tx-form').reset();resetCurrency();notesVisibility();state.solutionManual=false;
+    state.editingId=null;$('tx-form').reset();$('tx-notes').value='';resetCurrency();notesVisibility();state.solutionManual=false;
     $('form-title').textContent='Nuevo movimiento';$('tx-save').innerHTML='<span aria-hidden="true">＋</span> Guardar movimiento';$('tx-cancel-edit').hidden=true;
     $('tx-date').value=today();$('tx-brand').value=preserve?($('tx-brand').value||activeStores()[0]?.id||''):(activeStores()[0]?.id||'');
     chooseTxType(preserve?state.txType:'Cancelación');choosePercent(100);renderAmountPreview();
@@ -2145,7 +2132,7 @@
   }
   function renderIncidentTypes(selected=$('tx-notes').value){
     const select=$('tx-notes'),items=incidentTypes();
-    select.replaceChildren(new Option('Sin nota · Selecciona un motivo',''));
+    select.replaceChildren();
     for(const item of items)select.add(new Option(formatMotive(item.name),item.name));
     if(selected&&!items.some(item=>item.name===selected))select.add(new Option(selected+' (del registro)',selected));
     select.value=selected||'';
@@ -2187,6 +2174,13 @@
     finally{$('reason-save').disabled=false;renderIncidentTypes();}
   }
   function bindIncidentTypes(){
+    $('tx-notes').addEventListener('keydown',event=>{
+      if(event.isComposing||event.ctrlKey||event.altKey||event.metaKey||!/^\p{L}$/u.test(event.key))return;
+      const key=norm(event.key),select=event.currentTarget;
+      const option=Array.from(select.options).find(item=>!item.disabled&&norm(item.textContent.trim()).startsWith(key));
+      if(!option)return;
+      event.preventDefault();select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));
+    });
     $('reason-manage').addEventListener('click',()=>{renderIncidentTypes();$('reason-dialog').showModal();newIncidentType();});
     $('reason-close').addEventListener('click',()=>$('reason-dialog').close());
     $('reason-new').addEventListener('click',newIncidentType);
@@ -2216,7 +2210,7 @@
     for(const id of ['tx-brand','tips-brand','tips-form-brand','product-brand','library-brand','parts-filter','stores-select']){
       const select=$(id),previous=select.value,options=[...ids];
       if(id==='tx-brand'&&state.editingId&&previous&&!options.includes(previous))options.push(previous);
-      const empty=id==='tx-brand'?'<option value="">Sin especificar</option>':id==='parts-filter'?'<option value="">Todas las tiendas</option>':'';
+      const empty=id==='parts-filter'?'<option value="">Todas las tiendas</option>':'';
       select.innerHTML=storeOptions(options,previous)+empty;
       if(previous===''&&['tx-brand','parts-filter'].includes(id))select.value='';
       else if(options.includes(previous))select.value=previous;
