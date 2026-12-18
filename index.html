@@ -1018,9 +1018,9 @@
   function createEditableCombo(id,placeholder){
     if(editableCombos.has(id))return;
     const select=$(id),wrap=document.createElement('div');wrap.className='editable-combo';
-    const input=document.createElement('input');input.id=id+'-input';input.type='text';input.placeholder=placeholder;input.autocomplete='off';
+    const input=document.createElement('input');input.id=id+'-input';input.type='text';input.placeholder=placeholder;input.autocomplete='off';input.title='Pulsa una letra para seleccionar el primer registro. Despliega la flecha o pulsa Ctrl + A para buscar por texto.';
     input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');
-    const toggle=document.createElement('button');toggle.type='button';toggle.className='combo-toggle';toggle.textContent='⌄';toggle.setAttribute('aria-label','Mostrar opciones');
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='combo-toggle';toggle.textContent='⌄';toggle.setAttribute('aria-label','Mostrar opciones y buscar');
     const list=document.createElement('div');list.id=id+'-options';list.className='combo-options';list.setAttribute('role','listbox');list.hidden=true;
     input.setAttribute('aria-controls',list.id);toggle.setAttribute('aria-controls',list.id);
     select.hidden=true;select.after(wrap);wrap.append(input,toggle,list);
@@ -1050,6 +1050,22 @@
       combo.render();open(true);
     });
     input.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='a'){combo.typing=true;return;}
+      if(!combo.typing&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&/^[\p{L}\p{N}]$/u.test(event.key)){
+        event.preventDefault();
+        const key=norm(event.key);
+        const titleFor=option=>{
+          if(id==='incomplete-product-select'||id==='incomplete-response-select'){
+            const kind=id==='incomplete-product-select'?'products':'incompleteTypes';
+            return libraryItems(kind).find(item=>item.id===option.value)?.title||option.textContent;
+          }
+          return option.textContent;
+        };
+        const match=Array.from(select.options).find(option=>option.value&&!option.disabled&&norm(titleFor(option).trim()).startsWith(key));
+        if(match){combo.query='';combo.render();choose(combo.matches.findIndex(option=>option.value===match.value));}
+        return;
+      }
       if(event.key==='ArrowDown'||event.key==='ArrowUp'){
         event.preventDefault();open(true);combo.active=Math.max(0,Math.min(combo.matches.length-1,combo.active+(event.key==='ArrowDown'?1:-1)));
         const option=list.children[combo.active];
@@ -1059,15 +1075,15 @@
       else if(event.key==='Escape'){event.preventDefault();open(false);}
       else if(event.key==='Tab')open(false);
     });
-    toggle.addEventListener('click',()=>{const wasOpen=!list.hidden;input.focus();combo.query='';combo.render();open(!wasOpen);});
+    toggle.addEventListener('click',()=>{const wasOpen=!list.hidden;input.focus();combo.typing=!wasOpen;combo.query='';combo.render();if(!wasOpen)input.select();open(!wasOpen);});
     document.addEventListener('click',event=>{if(!wrap.contains(event.target))open(false);});
     select.addEventListener('change',()=>syncEditableCombo(id));syncEditableCombo(id);
   }
   function bindEditableCombos(){
-    createEditableCombo('tips-select','Escribe para buscar un tip…');
-    createEditableCombo('other-tips-select','Escribe para buscar otro tip…');
-    createEditableCombo('incomplete-response-select','Escribe para buscar un tipo de incidencia…');
-    createEditableCombo('incomplete-product-select','Escribe para buscar un repuesto…');
+    createEditableCombo('tips-select','Pulsa una letra o despliega para buscar…');
+    createEditableCombo('other-tips-select','Pulsa una letra o despliega para buscar…');
+    createEditableCombo('incomplete-response-select','Pulsa una letra o despliega para buscar…');
+    createEditableCombo('incomplete-product-select','Pulsa una letra o despliega para buscar…');
   }
   const tipTranslationLanguages={en:'inglés',ca:'catalán',fr:'francés'};
   let tipTranslationRevision=0;
@@ -2417,6 +2433,12 @@
   }
   function bindIncompleteCatalog(){
     $('incomplete-product-store').addEventListener('change',renderIncompleteProducts);
+    $('incomplete-product-store').addEventListener('keydown',event=>{
+      if(event.isComposing||event.ctrlKey||event.altKey||event.metaKey||!/^\p{L}$/u.test(event.key))return;
+      const select=event.currentTarget,key=norm(event.key);
+      const option=Array.from(select.options).find(item=>!item.disabled&&norm(item.textContent.trim()).startsWith(key));
+      if(option){event.preventDefault();select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}
+    });
     $('incomplete-product-search').addEventListener('input',renderIncompleteProducts);
     $('incomplete-product-add').addEventListener('click',()=>{
       const item=incompleteProduct(),quantity=Number($('incomplete-product-quantity').value);
