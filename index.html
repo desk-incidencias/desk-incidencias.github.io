@@ -2209,7 +2209,7 @@
       $('ai-reply').value=normalizeAIReply(parsed.reply);$('ai-copy').disabled=false;$('ai-generation-status').textContent='Borrador listo. Revisa los datos antes de copiarlo.';
       const hints=[...new Set(Array.isArray(parsed.styleHints)?parsed.styleHints:[])].filter(key=>Object.hasOwn(aiStyles,key)).slice(0,3);
       try{await api.recordAIUse(hints);}catch(e){if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent='Borrador listo. No se pudieron guardar los ajustes de estilo.';}
-    }catch(e){if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent='No se pudo generar el borrador. Comprueba la activación de Gemini y App Check o inténtalo de nuevo.';}
+    }catch(e){console.warn('Desk AI: '+String(e?.code||e?.message||'Error del servicio'));if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent='No se pudo generar el borrador. Comprueba la activación de Gemini y App Check o inténtalo de nuevo.';}
     finally{if(revision===aiRevision&&api===cloudApi){aiBusy=false;renderAIProfile();}}
   }
   function bindAIResponses(){
