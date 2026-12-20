@@ -1,6 +1,2 @@
-// Configuración pública de Firebase AI Logic. No contiene claves privadas de Gemini.
-// La site key pública se configura al registrar la web en App Check (reCAPTCHA Enterprise).
-window.DESK_AI_CONFIG = {
-  model: "gemini-4-hydrogen",
-  appCheckSiteKey: "6LdTmkwuAAAAAEMZOrbu47N-0v_zg8tTKJKktIcA"
-};
+// IA gratuita en el navegador, sin claves ni facturación.
+window.DESK_AI_CONFIG = {provider:"local",model:"Qwen3.5-2B-q4f16_1-MLC",visionModel:"HuggingFaceTB/SmolVLM-256M-Instruct"};
