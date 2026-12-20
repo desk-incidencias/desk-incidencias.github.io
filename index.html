@@ -2233,7 +2233,7 @@ ${relevantAIProtocol(client)}`;
     const api=cloudApi,client=$('ai-client-message').value.trim(),context=$('ai-case-context').value.trim();if(!client&&!aiPhotos.length){$('ai-generation-status').textContent='Pega el mensaje del cliente o adjunta una imagen.';return;}if(!api?.aiReady||aiBusy)return;
     const revision=++aiRevision;aiBusy=true;$('ai-reply').value='';$('ai-copy').disabled=true;$('ai-generation-status').textContent='Preparando el borrador…';renderAIProfile();
     try{
-      const result=await api.generateAIReply({instructions:aiInstructions(client),client:client||'Prepara una respuesta al cliente a partir de las imágenes adjuntas.',context,images:aiPhotos.map(photo=>photo.blob),onProgress:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=text;}});if(revision!==aiRevision||api!==cloudApi||tipsActiveTab!=='ai')return;
+      const result=await api.generateAIReply({instructions:aiInstructions(client),client:client||'Prepara una respuesta al cliente a partir de las imágenes adjuntas.',context,images:aiPhotos.map(photo=>photo.blob),refineInstructions:notes=>aiInstructions(client+' '+notes),onProgress:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=text;}});if(revision!==aiRevision||api!==cloudApi||tipsActiveTab!=='ai')return;
       const parsed=typeof result==='string'?JSON.parse(result.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')):result;
       if(typeof parsed?.reply!=='string'||!parsed.reply.trim())throw Error('La IA no devolvió una respuesta válida.');
       $('ai-reply').value=normalizeAIReply(parsed.reply);$('ai-copy').disabled=false;$('ai-generation-status').textContent='Borrador listo. Revisa los datos antes de copiarlo.';
@@ -2876,10 +2876,10 @@ if(valid){
     const remoteApi=uid=>({
       get aiReady(){return aiReady();},
       cancelAIReply(){localAIGateway?.cancel();},
-      async generateAIReply({instructions,client,context,images=[],onProgress}){
+      async generateAIReply({instructions,client,context,images=[],refineInstructions,onProgress}){
         assertSession(uid);if(typeof client!=='string'||!client.trim()||client.length>12000||typeof context!=='string'||context.length>4000||typeof instructions!=='string'||instructions.length>30000)throw Error('Solicitud no válida');
         if(!Array.isArray(images)||images.length>3||images.some(image=>!(image instanceof Blob)||image.size>8*1024*1024||!['image/jpeg','image/png','image/webp'].includes(image.type)))throw Error('Imágenes no válidas');
-        localAIGateway ||= await import('./local-ai.js');assertSession(uid);const result=await localAIGateway.generateReply({instructions,client,context,images,onProgress});assertSession(uid);return result;
+        localAIGateway ||= await import('./local-ai.js');assertSession(uid);const result=await localAIGateway.generateReply({instructions,client,context,images,refineInstructions:notes=>{assertSession(uid);return typeof refineInstructions==='function'?refineInstructions(notes):instructions;},onProgress});assertSession(uid);return result;
       },
       async recordAIUse(keys){assertSession(uid);const allowed=['short_paragraphs','empathetic_opening','direct_resolution','avoid_repetition'];const counts=Object.fromEntries([...new Set(keys)].filter(key=>allowed.includes(key)).slice(0,3).map(key=>[key,increment(1)]));await setDoc(libraryPath(uid),{aiProfiles:{oasis:{learningCounts:counts,generationCount:increment(1),updatedAt:new Date().toISOString()}}},{merge:true});},
 

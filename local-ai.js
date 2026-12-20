@@ -2,7 +2,7 @@
 let textWorker=null,visionWorker=null,pending=null,sequence=0;
 function finish(error,value){if(!pending)return;const request=pending;pending=null;clearTimeout(request.timer);if(visionWorker){visionWorker.terminate();visionWorker=null;}error?request.reject(error):request.resolve(value);}
 export function cancel(){if(!pending){textWorker?.postMessage({type:'reset'});return;}textWorker?.terminate();visionWorker?.terminate();textWorker=null;visionWorker=null;finish(Error('Generación cancelada'));}
-export function generateReply({instructions,client,context,images=[],onProgress}){
+export function generateReply({instructions,client,context,images=[],refineInstructions,onProgress}){
  if(pending)throw Error('Ya hay una respuesta en curso.');const id=++sequence;
  return new Promise((resolve,reject)=>{
   pending={id,resolve,reject,timer:setTimeout(()=>cancel(),15*60*1000)};
@@ -12,7 +12,8 @@ export function generateReply({instructions,client,context,images=[],onProgress}
    textWorker ||= new Worker(new URL('./local-ai-worker.js',import.meta.url),{type:'module'});
    textWorker.onmessage=({data})=>{if(!pending||data.id!==id||progress(data))return;if(data.type==='result'){const hints=[];if(String(data.reply).split(/\n\s*\n/).length>1)hints.push('short_paragraphs');if(String(data.reply).length<1800)hints.push('direct_resolution');finish(null,{reply:data.reply,styleHints:hints});}else{textWorker.terminate();textWorker=null;finish(Error(data.message||'Error de IA local'));}};
    textWorker.onerror=event=>{console.warn('IA local: '+String(event.message||'No se pudo cargar el motor'));textWorker?.terminate();textWorker=null;finish(Error('No se pudo iniciar la IA local.'));};
-   textWorker.postMessage({id,instructions,client,context,imageNotes});
+   let resolvedInstructions=instructions;try{if(imageNotes&&typeof refineInstructions==='function')resolvedInstructions=refineInstructions(imageNotes);if(typeof resolvedInstructions!=='string'||resolvedInstructions.length>30000)throw Error('Protocolo no válido');}catch(error){finish(error);return;}
+   textWorker.postMessage({id,instructions:resolvedInstructions,client,context,imageNotes});
   };
   if(!images.length){runText('');return;}
   textWorker?.terminate();textWorker=null;
