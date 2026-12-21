@@ -1,2 +1,2 @@
-// IA gratuita en el navegador, sin claves ni facturación.
-window.DESK_AI_CONFIG = {provider:"local",model:"Qwen3.5-0.8B-q4f16_1-MLC",visionModel:"HuggingFaceTB/SmolVLM-256M-Instruct"};
+// Configuración pública del servidor. No contiene claves de Groq.
+window.DESK_AI_CONFIG={provider:"groq",endpoint:"https://desk-incidencias-ai-relay.upbeatwhale2049.chatgpt.site"};

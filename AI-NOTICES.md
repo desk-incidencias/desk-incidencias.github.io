@@ -1,16 +1,17 @@
-# IA local de Desk Incidencias
+# IA en servidor de Desk Incidencias
 
-La generación y el análisis de imágenes se ejecutan en el navegador, en un Web Worker. Las consultas y fotos no se envían a un proveedor de inferencia. Firebase sigue guardando el protocolo y los ajustes de estilo de cada usuario.
+La nueva conexión utiliza la API de Groq para texto e imágenes. La aplicación permanece alojada en GitHub Pages y conserva el acceso con Google/Firebase.
 
-La primera ejecución descarga aproximadamente 800 MB para redactar; adjuntar fotos descarga además un modelo visual y los archivos de lectura de texto. El navegador intenta conservar los modelos en caché, según el espacio disponible. No se guardan allí los mensajes ni las fotos de los clientes. Requiere un navegador con WebGPU y aceleración gráfica compatibles. El rendimiento depende del equipo. Limpiar datos o cambiar de sección cancela una tarea en curso; si está inactiva, conserva el modelo cargado y reinicia la conversación.
+- No descarga modelos ni utiliza WebGPU para generar respuestas.
+- Mensajes, contexto, protocolo e imágenes se envían a Groq solo al solicitar una respuesta con la conexión activada.
+- La app y su servidor no guardan mensajes, fotos ni borradores. Se aplican las políticas propias de Groq: https://console.groq.com/docs/your-data
+- Cada usuario configura su propia cuenta Groq en el plan Free. La app no activa facturación. Las cuentas con un plan de pago pueden generar cargos conforme a su configuración externa; utiliza una cuenta Free para mantener la gratuidad.
+- La clave se guarda cifrada en el servidor, asociada al UID de Firebase. No se publica en GitHub ni se devuelve al cliente.
+- Las rutas privadas exigen un ID token de Firebase válido y aplican límites de uso. El servidor devuelve únicamente el texto de la respuesta, con un límite de espera.
+- La cuota gratuita, la red y la disponibilidad afectan a la latencia. No se garantiza un máximo de 3 segundos ni disponibilidad ininterrumpida.
+- Se conservan el pegado con Ctrl+V, los adjuntos y la edición/copia de borradores.
 
-Componentes externos:
-- WebLLM 0.2.89, Apache-2.0: https://github.com/mlc-ai/web-llm
-- Qwen3.5-0.8B, Apache-2.0: https://huggingface.co/Qwen/Qwen3.5-0.8B
-- Pesos MLC: https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC
-- Transformers.js 3.8.1, Apache-2.0: https://github.com/huggingface/transformers.js
-- SmolVLM-256M-Instruct, Apache-2.0: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
-- Tesseract.js 6.0.1, Apache-2.0: https://github.com/naptha/tesseract.js
-- ONNX Runtime, MIT: https://github.com/microsoft/onnxruntime
+Modelo: qwen/qwen3.8-27b, sin razonamiento adicional y con salida breve.
+Documentación: https://console.groq.com/docs/vision y https://console.groq.com/docs/rate-limits
 
-Las observaciones visuales son aproximadas y los borradores deben revisarse antes de copiarlos. No se realizan gestiones en pedidos, pagos ni Gmail. El aprendizaje adapta preferencias de estilo; no entrena los pesos del modelo ni modifica automáticamente condiciones comerciales.
+La carpeta de servidor se mantiene separada del repositorio público de GitHub. Los archivos antiguos de IA local no se cargan en el modo de servidor.
