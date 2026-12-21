@@ -58,6 +58,7 @@
 #tpl-meta select{min-height:42px}
 @media (max-width:700px){#copy-part-text{min-height:38px}.text-label-actions{align-items:flex-start}}
 .ai-photo-list{display:flex;flex-wrap:wrap;gap:12px}.ai-photo{display:grid;gap:6px;width:130px;padding:8px;border:1px solid #d6e6e2;border-radius:12px}.ai-photo img{width:100%;height:85px;object-fit:contain;background:#f3f8f6;border-radius:6px}.ai-photo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.ai-paste-zone{padding:16px;margin-top:8px;border:1px dashed #80bfb3;border-radius:10px;background:#f0faf6;color:#3f6862;font-size:12px;cursor:text}.ai-paste-zone:focus{outline:2px solid #109c86;outline-offset:2px}
 </style>
 <script src="firebase-config.js"></script>
 <script src="ai-config.js"></script>
@@ -296,10 +297,10 @@
   <article class="card-panel ai-card">
    <h3>Consulta del cliente</h3>
    <div class="field"><label for="ai-client-message">Mensaje recibido por Gmail</label><textarea id="ai-client-message" rows="9" maxlength="12000" placeholder="Pega aquí la consulta o solicitud del cliente"></textarea></div>
-   <div class="field"><label for="ai-photos">Adjuntar capturas o fotos de productos</label><input id="ai-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="ai-photo-count"><small id="ai-photo-count">Hasta 3 imágenes · JPG, PNG o WebP · 8 MB por imagen</small><div id="ai-photo-list" class="ai-photo-list"></div><small>Se analizan en tu dispositivo. Las imágenes no se guardan en tu cuenta. Revisa las observaciones visuales antes de responder.</small></div>
+   <div class="field"><label for="ai-photos">Adjuntar capturas o fotos de productos</label><input id="ai-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="ai-photo-count"><button id="ai-paste-photo" class="btn btn-outline" type="button">Pegar imagen</button><div id="ai-paste-zone" class="ai-paste-zone" role="region" aria-label="Pegar una captura o foto" tabindex="0">Haz clic aquí y pulsa Ctrl+V para pegar una captura o una foto, sin guardarla como archivo.</div><small id="ai-photo-count">Hasta 3 imágenes · JPG, PNG o WebP · 8 MB por imagen</small><div id="ai-photo-list" class="ai-photo-list"></div><small>Se analizan en tu dispositivo. Las imágenes no se guardan en tu cuenta. Revisa las observaciones visuales antes de responder.</small></div>
    <div class="field"><label for="ai-case-context">Datos verificados del caso <span class="optional-tag">Opcional</span></label><textarea id="ai-case-context" rows="4" maxlength="4000" placeholder="Ej.: estado del seguimiento, fecha del pedido o gestiones que ya has realizado"></textarea></div>
-   <button id="ai-generate" class="btn btn-primary" type="button" disabled>Generar respuesta</button>
-   <small>IA gratuita en tu dispositivo. La primera descarga ocupa aproximadamente 1,5 GB (más un modelo visual al adjuntar fotos) y puede tardar varios minutos. El navegador puede reutilizarlo si dispone de espacio en caché. Los mensajes no se envían a un servicio de IA. Revisa siempre el borrador.</small>
+   <button id="ai-generate" class="btn btn-primary" type="button" disabled>Generar respuesta</button><button id="ai-stop" class="btn btn-outline" type="button" hidden>Detener generación</button>
+   <small>IA gratuita en tu dispositivo. La primera descarga ocupa aproximadamente 800 MB (más un modelo visual al adjuntar fotos) y puede tardar varios minutos. El navegador puede reutilizarlo si dispone de espacio en caché. Los mensajes no se envían a un servicio de IA. Revisa siempre el borrador.</small>
    <p id="ai-generation-status" class="tips-hint" role="status" aria-live="polite"></p>
   </article>
   <article class="card-panel ai-card">
@@ -2189,6 +2190,18 @@
   let tipsActiveTab='templates',aiRevision=0,aiBusy=false,aiProtocolDirty=false;
   const aiStyles={short_paragraphs:'Párrafos breves y fáciles de leer',empathetic_opening:'Inicio cercano y empático',direct_resolution:'Solución clara y directa',avoid_repetition:'Evitar repeticiones'};
   let aiPhotos=[],aiPhotoLoading=false;
+  async function pasteAIPhoto(){
+    const revision=aiRevision;
+    if(!navigator.clipboard?.read){$('ai-paste-zone').focus();$('ai-generation-status').textContent='Pulsa Ctrl+V en el recuadro para pegar la imagen copiada.';return;}
+    try{const items=await navigator.clipboard.read();if(revision!==aiRevision||state.page!=='tips'||tipsActiveTab!=='ai')return;const files=[];for(const item of items){const type=item.types.find(type=>['image/png','image/jpeg','image/webp'].includes(type));if(type)files.push(new File([await item.getType(type)],'Imagen pegada '+(files.length+1)+'.'+(type==='image/jpeg'?'jpg':type.split('/')[1]),{type}));}if(!files.length){$('ai-generation-status').textContent='No hay una imagen copiada. Usa «Copiar imagen» o copia una captura y pulsa Ctrl+V aquí.';$('ai-paste-zone').focus();return;}await addAIPhotos(files);}
+    catch(error){if(revision===aiRevision){$('ai-paste-zone').focus();$('ai-generation-status').textContent='Puedes pegar la imagen directamente con Ctrl+V en este recuadro.';}}
+  }
+  function handleAIImagePaste(event){
+    if(state.page!=='tips'||tipsActiveTab!=='ai'||event.target.closest?.('dialog'))return;
+    const files=Array.from(event.clipboardData?.items||[]).filter(item=>item.kind==='file'&&item.type.startsWith('image/')).map(item=>item.getAsFile()).filter(Boolean);if(!files.length)return;
+    event.preventDefault();const text=event.clipboardData?.getData('text/plain');if(text&&event.target.matches?.('#ai-client-message,#ai-case-context')){event.target.setRangeText(text,event.target.selectionStart,event.target.selectionEnd,'end');event.target.dispatchEvent(new Event('input',{bubbles:true}));}addAIPhotos(files);
+  }
+
   function renderAIPhotos(){
     const list=$('ai-photo-list');list.replaceChildren();for(const photo of aiPhotos){const item=document.createElement('div');item.className='ai-photo';const image=document.createElement('img');image.src=photo.url;image.alt=photo.name;const name=document.createElement('span');name.textContent=photo.name;const remove=document.createElement('button');remove.type='button';remove.className='btn btn-ghost btn-tiny';remove.textContent='Quitar';remove.setAttribute('aria-label','Quitar '+photo.name);remove.addEventListener('click',()=>{aiRevision++;cloudApi?.cancelAIReply?.();aiBusy=false;URL.revokeObjectURL(photo.url);aiPhotos=aiPhotos.filter(item=>item!==photo);$('ai-reply').value='';$('ai-copy').disabled=true;renderAIPhotos();renderAIProfile();});item.append(image,name,remove);list.append(item);}
     $('ai-photo-count').textContent=aiPhotos.length?aiPhotos.length+' de 3 imágenes adjuntas':'Hasta 3 imágenes · JPG, PNG o WebP · 8 MB por imagen';
@@ -2205,7 +2218,7 @@
   function aiProfile(){return libraryChanges.aiProfiles?.oasis||{};}
   function renderAIProfile(){
     const profile=aiProfile();if(!aiProtocolDirty)$('ai-protocol').value=typeof profile.protocol==='string'?profile.protocol:defaultAIProtocol;
-    const ready=Boolean(cloudApi?.aiReady);$('ai-connection-status').textContent=ready?'IA gratuita · en este dispositivo':'Navegador no compatible';$('ai-generate').disabled=!ready||aiBusy||aiPhotoLoading;if(cloudApi&&!ready&&!$('ai-generation-status').textContent)$('ai-generation-status').textContent='Esta IA gratuita necesita Chrome o Edge actualizados y aceleración gráfica compatible.';
+    const ready=Boolean(cloudApi?.aiReady);$('ai-connection-status').textContent=ready?'IA gratuita · en este dispositivo':'Navegador no compatible';$('ai-generate').disabled=!ready||aiBusy||aiPhotoLoading;$('ai-stop').hidden=!aiBusy;if(cloudApi&&!ready&&!$('ai-generation-status').textContent)$('ai-generation-status').textContent='Esta IA gratuita necesita Chrome o Edge actualizados y aceleración gráfica compatible.';
     $('ai-learning-summary').textContent=(Number(profile.generationCount)||0)+' borradores generados. Solo se adaptan preferencias de estilo; las condiciones comerciales requieren tu revisión.';
     $('ai-learning-list').replaceChildren();for(const [key,label] of Object.entries(aiStyles)){const count=Number(profile.learningCounts?.[key])||0;if(!count)continue;const li=document.createElement('li');li.textContent=label+' · '+count;$('ai-learning-list').append(li);}
   }
@@ -2233,21 +2246,22 @@ ${relevantAIProtocol(client)}`;
     const api=cloudApi,client=$('ai-client-message').value.trim(),context=$('ai-case-context').value.trim();if(!client&&!aiPhotos.length){$('ai-generation-status').textContent='Pega el mensaje del cliente o adjunta una imagen.';return;}if(!api?.aiReady||aiBusy)return;
     const revision=++aiRevision;aiBusy=true;$('ai-reply').value='';$('ai-copy').disabled=true;$('ai-generation-status').textContent='Preparando el borrador…';renderAIProfile();
     try{
-      const result=await api.generateAIReply({instructions:aiInstructions(client),client:client||'Prepara una respuesta al cliente a partir de las imágenes adjuntas.',context,images:aiPhotos.map(photo=>photo.blob),refineInstructions:notes=>aiInstructions(client+' '+notes),onProgress:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=text;}});if(revision!==aiRevision||api!==cloudApi||tipsActiveTab!=='ai')return;
+      const result=await api.generateAIReply({instructions:aiInstructions(client),client:client||'Prepara una respuesta al cliente a partir de las imágenes adjuntas.',context,images:aiPhotos.map(photo=>photo.blob),refineInstructions:notes=>aiInstructions(client+' '+notes),onPartial:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-reply').value=String(text).replace(/<think>[\s\S]*?(?:<\/think>|$)/gi,'').replace(/\*\*/g,'').trimStart();},onProgress:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=text;}});if(revision!==aiRevision||api!==cloudApi||tipsActiveTab!=='ai')return;
       const parsed=typeof result==='string'?JSON.parse(result.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')):result;
       if(typeof parsed?.reply!=='string'||!parsed.reply.trim())throw Error('La IA no devolvió una respuesta válida.');
       $('ai-reply').value=normalizeAIReply(parsed.reply);$('ai-copy').disabled=false;$('ai-generation-status').textContent='Borrador listo. Revisa los datos antes de copiarlo.';
       const hints=[...new Set(Array.isArray(parsed.styleHints)?parsed.styleHints:[])].filter(key=>Object.hasOwn(aiStyles,key)).slice(0,3);
       try{await api.recordAIUse(hints);}catch(e){if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent='Borrador listo. No se pudieron guardar los ajustes de estilo.';}
-    }catch(e){console.warn('Desk AI local: '+String(e?.message||'Error del navegador'));if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent='No se pudo ejecutar la IA gratuita. Comprueba la conexión y el espacio disponible, o utiliza Chrome o Edge actualizados.';}
+    }catch(e){console.warn('Desk AI local: '+String(e?.message||'Error del navegador'));if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=e?.userMessage||'No se pudo ejecutar la IA gratuita. Comprueba la conexión y el espacio disponible, o utiliza Chrome o Edge actualizados.';}
     finally{if(revision===aiRevision&&api===cloudApi){aiBusy=false;renderAIProfile();}}
   }
   function bindAIResponses(){
-    $('ai-photos').addEventListener('change',event=>addAIPhotos(event.target.files));
+    $('ai-photos').addEventListener('change',event=>addAIPhotos(event.target.files));$('ai-paste-photo').addEventListener('click',pasteAIPhoto);document.addEventListener('paste',handleAIImagePaste);
     document.querySelectorAll('[data-tips-tab]').forEach(button=>button.addEventListener('click',()=>{if(tipsActiveTab===button.dataset.tipsTab)return;resetTips();clearAIWork();tipsActiveTab=button.dataset.tipsTab;document.querySelectorAll('[data-tips-tab]').forEach(b=>{const active=b.dataset.tipsTab===tipsActiveTab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});$('tips-standard-pane').hidden=tipsActiveTab!=='templates';$('tips-ai-pane').hidden=tipsActiveTab!=='ai';renderAIProfile();}));
+    $('ai-stop').addEventListener('click',()=>{aiRevision++;cloudApi?.cancelAIReply?.();aiBusy=false;$('ai-copy').disabled=!$('ai-reply').value.trim();$('ai-generation-status').textContent=$('ai-reply').value.trim()?'Generación detenida. El texto mostrado es un borrador incompleto.':'Generación detenida. Se conservan tu consulta y las imágenes.';renderAIProfile();});
     $('ai-clear').addEventListener('click',clearAIWork);$('ai-generate').addEventListener('click',generateAIResponse);
     for(const id of ['ai-client-message','ai-case-context'])$(id).addEventListener('input',()=>{aiRevision++;cloudApi?.cancelAIReply?.();aiBusy=false;aiPhotoLoading=false;$('ai-reply').value='';$('ai-copy').disabled=true;$('ai-generation-status').textContent='';renderAIProfile();});
-    $('ai-reply').addEventListener('input',()=>{$('ai-copy').disabled=!$('ai-reply').value.trim();});
+    $('ai-reply').addEventListener('input',()=>{if(aiBusy){aiRevision++;cloudApi?.cancelAIReply?.();aiBusy=false;$('ai-generation-status').textContent='Borrador editado manualmente. Generación detenida.';renderAIProfile();}$('ai-copy').disabled=!$('ai-reply').value.trim();});
     $('ai-copy').addEventListener('click',async()=>{const value=$('ai-reply').value.trim();if(value&&await copy(value))toast('Respuesta copiada');});
     $('ai-protocol').addEventListener('input',()=>{aiProtocolDirty=true;});
     $('ai-protocol-save').addEventListener('click',async()=>{const api=cloudApi,protocol=$('ai-protocol').value.trim();if(!api||!protocol)return;const revision=aiRevision;$('ai-protocol-save').disabled=true;try{await api.saveLibraryItem('aiProfiles','oasis',{protocol,updatedAt:new Date().toISOString()});if(api!==cloudApi||revision!==aiRevision)return;libraryChanges.aiProfiles={...libraryChanges.aiProfiles,oasis:{...aiProfile(),protocol}};aiProtocolDirty=false;renderAIProfile();$('ai-protocol-status').textContent='Protocolo guardado en tu cuenta.';}catch(e){if(api===cloudApi)$('ai-protocol-status').textContent='No se pudo guardar. Se conserva el texto para volver a intentarlo.';}finally{$('ai-protocol-save').disabled=false;}});
@@ -2876,10 +2890,10 @@ if(valid){
     const remoteApi=uid=>({
       get aiReady(){return aiReady();},
       cancelAIReply(){localAIGateway?.cancel();},
-      async generateAIReply({instructions,client,context,images=[],refineInstructions,onProgress}){
+      async generateAIReply({instructions,client,context,images=[],refineInstructions,onPartial,onProgress}){
         assertSession(uid);if(typeof client!=='string'||!client.trim()||client.length>12000||typeof context!=='string'||context.length>4000||typeof instructions!=='string'||instructions.length>30000)throw Error('Solicitud no válida');
         if(!Array.isArray(images)||images.length>3||images.some(image=>!(image instanceof Blob)||image.size>8*1024*1024||!['image/jpeg','image/png','image/webp'].includes(image.type)))throw Error('Imágenes no válidas');
-        localAIGateway ||= await import('./local-ai.js');assertSession(uid);const result=await localAIGateway.generateReply({instructions,client,context,images,refineInstructions:notes=>{assertSession(uid);return typeof refineInstructions==='function'?refineInstructions(notes):instructions;},onProgress});assertSession(uid);return result;
+        localAIGateway ||= await import('./local-ai.js?v=20261220-paste-1');assertSession(uid);const result=await localAIGateway.generateReply({instructions,client,context,images,refineInstructions:notes=>{assertSession(uid);return typeof refineInstructions==='function'?refineInstructions(notes):instructions;},onPartial,onProgress});assertSession(uid);return result;
       },
       async recordAIUse(keys){assertSession(uid);const allowed=['short_paragraphs','empathetic_opening','direct_resolution','avoid_repetition'];const counts=Object.fromEntries([...new Set(keys)].filter(key=>allowed.includes(key)).slice(0,3).map(key=>[key,increment(1)]));await setDoc(libraryPath(uid),{aiProfiles:{oasis:{learningCounts:counts,generationCount:increment(1),updatedAt:new Date().toISOString()}}},{merge:true});},
 
