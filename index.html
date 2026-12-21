@@ -2241,7 +2241,7 @@ Preferencias de estilo: ${learned||'Tono claro y cercano'}.
 PROTOCOLO:
 ${relevantAIProtocol(client)}`;
   }
-  function normalizeAIReply(value){return String(value||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/\*\*/g,'').replace(/^Hola\s+Marta[,:]?\s*/i,'Hola,\n\n').replace(/\[Nombre (?:del )?cliente\]/gi,'').replace(/\s*(?:Un saludo|Saludos(?: cordiales)?|Atentamente)[,\s]*Marta(?: de Oasis)?[.!]?\s*$/i,'').trim().replace(/\s*¿[^¿?]*\?\s*$/,'').trim().slice(0,14800)+'\n\nUn saludo\nMarta de Oasis';}
+  function normalizeAIReply(value){return String(value||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/\*\*/g,'').replace(/^Hola\s+Marta[,:]?\s*/i,'Hola,\n\n').replace(/\[Nombre (?:del )?cliente\]/gi,'').replace(/\s*(?:Un saludo|Saludos(?: cordiales)?|Atentamente)[,\s]*(?:y\s+)?Marta(?: de Oasis)?[.!]?\s*$/i,'').trim().replace(/\s*¿[^¿?]*\?\s*$/,'').trim().slice(0,14800)+'\n\nUn saludo\nMarta de Oasis';}
   async function generateAIResponse(){
     const api=cloudApi,client=$('ai-client-message').value.trim(),context=$('ai-case-context').value.trim();if(!client&&!aiPhotos.length){$('ai-generation-status').textContent='Pega el mensaje del cliente o adjunta una imagen.';return;}if(!api?.aiReady||aiBusy)return;
     const revision=++aiRevision;aiBusy=true;$('ai-reply').value='';$('ai-copy').disabled=true;$('ai-generation-status').textContent='Preparando el borrador…';renderAIProfile();
@@ -2251,7 +2251,7 @@ ${relevantAIProtocol(client)}`;
       if(typeof parsed?.reply!=='string'||!parsed.reply.trim())throw Error('La IA no devolvió una respuesta válida.');
       $('ai-reply').value=normalizeAIReply(parsed.reply);$('ai-copy').disabled=false;$('ai-generation-status').textContent='Borrador listo. Revisa los datos antes de copiarlo.';
       const hints=[...new Set(Array.isArray(parsed.styleHints)?parsed.styleHints:[])].filter(key=>Object.hasOwn(aiStyles,key)).slice(0,3);
-      try{await api.recordAIUse(hints);}catch(e){if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent='Borrador listo. No se pudieron guardar los ajustes de estilo.';}
+      Promise.resolve().then(()=>api.recordAIUse(hints)).catch(()=>{if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent='Borrador listo. No se pudieron guardar los ajustes de estilo.';});
     }catch(e){console.warn('Desk AI local: '+String(e?.message||'Error del navegador'));if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=e?.userMessage||'No se pudo ejecutar la IA gratuita. Comprueba la conexión y el espacio disponible, o utiliza Chrome o Edge actualizados.';}
     finally{if(revision===aiRevision&&api===cloudApi){aiBusy=false;renderAIProfile();}}
   }
