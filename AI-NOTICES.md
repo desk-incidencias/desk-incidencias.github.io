@@ -15,3 +15,5 @@ Modelo: qwen/qwen3.8-27b, sin razonamiento adicional y con salida breve.
 Documentación: https://console.groq.com/docs/vision y https://console.groq.com/docs/rate-limits
 
 La carpeta de servidor se mantiene separada del repositorio público de GitHub. Los archivos antiguos de IA local no se cargan en el modo de servidor.
+
+La conexión es compartida para toda la aplicación. Solo la cuenta administradora verificada puede configurar o revocar la clave cifrada. Los demás usuarios no necesitan una cuenta ni una clave de Groq. La app no impone un cupo diario propio; aplica límites de solicitudes por minuto, además de los límites del plan del proveedor. La cuota gratuita no garantiza disponibilidad durante una jornada completa.
