@@ -294,7 +294,7 @@
 </div>
 <div id="tips-ai-pane" role="tabpanel" aria-labelledby="tips-tab-ai" hidden>
  <div class="ai-intro"><div><h2>Respuestas IA</h2><p>Prepara una respuesta de Marta de Oasis a partir de la consulta del cliente.</p></div><span id="ai-connection-status" class="optional-tag" role="status">IA en servidor · Groq</span></div>
- 
+
  <div class="ai-workspace">
   <article class="card-panel ai-card">
    <h3>Consulta del cliente</h3>
@@ -1296,8 +1296,6 @@
       clearTransactionForm(true);
       state.historySearch='';state.historyBrand='';state.historyType='';state.historyDate='';state.historyLimit=100;
       state.cashDate=today();state.moneyTab='dia';$('order-search-form').reset();clearOrderReportBatch();moneyTabChange('dia');
-    }else if(page==='tips'){
-      resetTips();clearAIWork();
     }else if(page==='tiendas'){
       $('stores-select').value='';editingStoreId=null;renderStores();
     }else if(page==='resumen'){
@@ -2254,7 +2252,7 @@ ${aiPhotos.length?String(aiProfile().protocol||defaultAIProtocol).slice(0,24000)
     const api=cloudApi,client=$('ai-client-message').value.trim(),context=$('ai-case-context').value.trim();if(!client&&!aiPhotos.length){$('ai-generation-status').textContent='Pega el mensaje del cliente o adjunta una imagen.';return;}if(!api?.aiReady||aiBusy)return;
     const revision=++aiRevision;aiBusy=true;$('ai-reply').value='';$('ai-copy').disabled=true;$('ai-generation-status').textContent='Preparando el borrador…';renderAIProfile();
     try{
-      const result=await api.generateAIReply({instructions:aiInstructions(client),client:client||'Prepara una respuesta al cliente a partir de las imágenes adjuntas.',context,images:aiPhotos.map(photo=>photo.blob),refineInstructions:notes=>aiInstructions(client+' '+notes),onPartial:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-reply').value=String(text).replace(/<think>[\s\S]*?(?:<\/think>|$)/gi,'').replace(/\*\*/g,'').trimStart();},onProgress:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=text;}});if(revision!==aiRevision||api!==cloudApi||tipsActiveTab!=='ai')return;
+      const result=await api.generateAIReply({instructions:aiInstructions(client),client:client||'Prepara una respuesta al cliente a partir de las imágenes adjuntas.',context,images:aiPhotos.map(photo=>photo.blob),refineInstructions:notes=>aiInstructions(client+' '+notes),onPartial:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-reply').value=String(text).replace(/<think>[\s\S]*?(?:<\/think>|$)/gi,'').replace(/\*\*/g,'').trimStart();},onProgress:text=>{if(revision===aiRevision&&api===cloudApi)$('ai-generation-status').textContent=text;}});if(revision!==aiRevision||api!==cloudApi)return;
       const parsed=typeof result==='string'?JSON.parse(result.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')):result;
       if(typeof parsed?.reply!=='string'||!parsed.reply.trim())throw Error('La IA no devolvió una respuesta válida.');
       $('ai-reply').value=normalizeAIReply(parsed.reply);$('ai-copy').disabled=false;$('ai-generation-status').textContent='Borrador listo. Revisa los datos antes de copiarlo.';
@@ -2266,7 +2264,7 @@ ${aiPhotos.length?String(aiProfile().protocol||defaultAIProtocol).slice(0,24000)
   function bindAIResponses(){
     $('ai-cloud-save').addEventListener('click',configureAIConnection);$('ai-settings-open').addEventListener('click',()=>{if(aiConnectionState.canConfigure)$('ai-settings-dialog').showModal();});$('ai-settings-close').addEventListener('click',()=>{$('ai-cloud-key').value='';$('ai-cloud-consent').checked=false;$('ai-settings-dialog').close();});$('ai-settings-dialog').addEventListener('close',()=>{$('ai-cloud-key').value='';$('ai-cloud-consent').checked=false;});
     $('ai-photos').addEventListener('change',event=>addAIPhotos(event.target.files));$('ai-paste-photo').addEventListener('click',pasteAIPhoto);document.addEventListener('paste',handleAIImagePaste);
-    document.querySelectorAll('[data-tips-tab]').forEach(button=>button.addEventListener('click',()=>{if(tipsActiveTab===button.dataset.tipsTab)return;resetTips();clearAIWork();tipsActiveTab=button.dataset.tipsTab;document.querySelectorAll('[data-tips-tab]').forEach(b=>{const active=b.dataset.tipsTab===tipsActiveTab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});$('tips-standard-pane').hidden=tipsActiveTab!=='templates';$('tips-ai-pane').hidden=tipsActiveTab!=='ai';renderAIProfile();}));
+    document.querySelectorAll('[data-tips-tab]').forEach(button=>button.addEventListener('click',()=>{if(tipsActiveTab===button.dataset.tipsTab)return;tipsActiveTab=button.dataset.tipsTab;document.querySelectorAll('[data-tips-tab]').forEach(b=>{const active=b.dataset.tipsTab===tipsActiveTab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});$('tips-standard-pane').hidden=tipsActiveTab!=='templates';$('tips-ai-pane').hidden=tipsActiveTab!=='ai';renderAIProfile();}));
     $('ai-stop').addEventListener('click',()=>{aiRevision++;cloudApi?.cancelAIReply?.();aiBusy=false;$('ai-copy').disabled=!$('ai-reply').value.trim();$('ai-generation-status').textContent=$('ai-reply').value.trim()?'Generación detenida. El texto mostrado es un borrador incompleto.':'Generación detenida. Se conservan tu consulta y las imágenes.';renderAIProfile();});
     $('ai-clear').addEventListener('click',clearAIWork);$('ai-generate').addEventListener('click',generateAIResponse);
     for(const id of ['ai-client-message','ai-case-context'])$(id).addEventListener('input',()=>{aiRevision++;cloudApi?.cancelAIReply?.();aiBusy=false;aiPhotoLoading=false;$('ai-reply').value='';$('ai-copy').disabled=true;$('ai-generation-status').textContent='';renderAIProfile();});
