@@ -1296,6 +1296,8 @@
       clearTransactionForm(true);
       state.historySearch='';state.historyBrand='';state.historyType='';state.historyDate='';state.historyLimit=100;
       state.cashDate=today();state.moneyTab='dia';$('order-search-form').reset();clearOrderReportBatch();moneyTabChange('dia');
+    }else if(page==='tips'){
+      $('tips-brand').value=activeStores()[0]?.id||'';$('tips-translation-language').selectedIndex=0;resetTips();clearAIWork();
     }else if(page==='tiendas'){
       $('stores-select').value='';editingStoreId=null;renderStores();
     }else if(page==='resumen'){
